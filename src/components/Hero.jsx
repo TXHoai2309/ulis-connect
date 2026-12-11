@@ -115,15 +115,16 @@ export default function Hero({ onOpenVoice }) {
               <span className="font-semibold tracking-[0.06em] text-cocoa-muted sm:tracking-[0.14em]">A podcast space for ULIS students</span>
             </p>
 
-            <p className="mt-3 text-sm font-extrabold uppercase tracking-[0.22em] text-cocoa sm:mt-4 sm:text-lg">ULIS Connect.</p>
-            <h1 className="mt-2 text-[2.125rem] font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.125rem]">
+            <h1 className="mt-4 text-[2.125rem] sm:mt-5 font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.125rem]">
               <span className="font-accent font-semibold italic text-rosy-deep">Your Voice,</span>
               <br />
               Our Connection.
             </h1>
 
-            <p className="mt-3 text-lg font-bold text-rosy-deep sm:mt-5 sm:text-xl lg:mt-4">{projectInfo.slogan}</p>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-cocoa sm:mt-3 sm:text-base lg:text-cocoa-muted">{projectInfo.heroIntro}</p>
+            {/* Khẩu hiệu gộp vào đầu đoạn giới thiệu (in đậm) cho phần đầu trang bớt rối */}
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-cocoa sm:mt-5 sm:text-base lg:text-cocoa-muted">
+              <strong className="font-bold text-rosy-deep">{projectInfo.slogan}</strong> {projectInfo.heroIntro}
+            </p>
 
             <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3 lg:mt-6">
               <a href="#podcast" className="btn-primary !px-4 sm:!px-6">
