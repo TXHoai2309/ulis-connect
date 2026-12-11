@@ -10,7 +10,6 @@ import Activities from './components/Activities';
 import VoiceBox from './components/VoiceBox';
 import Footer from './components/Footer';
 import MiniPlayerBar from './components/MiniPlayerBar';
-import VoiceSheet from './components/VoiceSheet';
 import RegistrationSheet from './components/RegistrationSheet';
 import Toast from './components/ui/Toast';
 import { PlayerProvider, usePlayer } from './lib/player';
@@ -19,7 +18,6 @@ import useReveal from './lib/useReveal';
 
 function Page() {
   const { miniVisible } = usePlayer();
-  const [voiceOpen, setVoiceOpen] = useState(false);
   const [registerOpen, setRegisterOpen] = useState(false);
   const [registerDefault, setRegisterDefault] = useState(undefined);
   const [detailEpisode, setDetailEpisode] = useState(null);
@@ -45,7 +43,14 @@ function Page() {
     return () => io.disconnect();
   }, []);
 
-  const openVoice = useCallback(() => setVoiceOpen(true), []);
+  // Form Gửi tâm sự nằm sẵn trong HÒM THƯ LẮNG NGHE: mọi nút "Gửi tâm sự" chỉ cuộn tới đó và đặt con trỏ vào ô viết thư
+  const openVoice = useCallback(() => {
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => {
+      document.getElementById('voice-box')?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      setTimeout(() => document.getElementById('voice-content')?.focus({ preventScroll: true }), smooth ? 700 : 50);
+    }, 60); // chờ menu / cửa sổ đang mở đóng lại
+  }, []);
   const openRegister = useCallback((activity) => {
     setRegisterDefault(typeof activity === 'string' ? activity : undefined);
     setRegisterOpen(true);
@@ -75,7 +80,7 @@ function Page() {
         {/* 5. Cảm nhận ULISers */}
         <ConnectionWall onOpenVoice={openVoice} />
         {/* 6. Gửi tâm sự */}
-        <VoiceBox onOpenVoice={openVoice} />
+        <VoiceBox />
       </main>
 
       {/* 7. Liên hệ */}
@@ -97,7 +102,6 @@ function Page() {
       {miniVisible && <div className="h-28 bg-cocoa" aria-hidden="true" />}
 
       <MiniPlayerBar onOpenEpisode={openEpisode} />
-      <VoiceSheet open={voiceOpen} onClose={() => setVoiceOpen(false)} />
       <RegistrationSheet open={registerOpen} onClose={() => setRegisterOpen(false)} defaultActivity={registerDefault} />
       <Toast />
     </div>

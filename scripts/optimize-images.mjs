@@ -73,6 +73,17 @@ async function run() {
     console.log(`✓ hero-mic.webp  ${kb(out)}`);
   }
 
+  // Ảnh đầu trang dạng ngang, phủ toàn bộ phần đầu trang: góc phòng thu tông hồng be (anh tạo bằng AI, 11/12/2026).
+  // Nửa trái là tường trống để đặt chữ, micro + tai nghe bên phải.
+  const heroWide = path.join(SRC_OLD, 'ai-goc-phong-thu-hong-be.webp');
+  if (fs.existsSync(heroWide)) {
+    for (const [w, name] of [[1920, 'hero-wide.webp'], [960, 'hero-wide-sm.webp']]) {
+      const out = path.join(OUT, name);
+      await sharp(heroWide).resize(w).webp({ quality: 80 }).toFile(out);
+      console.log(`✓ ${name}  ${kb(out)}`);
+    }
+  }
+
   // Ảnh tập thể: cắt bỏ phần sân trống phía dưới, giữ 7 bạn + chữ ULIS (tỉ lệ 4:3)
   const group = path.join(SRC_GROUP, 'anh-tap-the.jpg');
   if (fs.existsSync(group)) {
