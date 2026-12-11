@@ -94,9 +94,9 @@ Khai báo **một lần** làm token trong `tailwind.config.js`; component chỉ
 
 ### 5.4 Điện thoại
 - Thiết kế cho màn 375px trước.
-- Nút **"Gửi tâm sự" nổi** cố định cuối màn hình.
+- Nút **"Gửi tâm sự" nổi** (tròn, biểu tượng thư) cố định góc dưới.
 - Menu mở dạng tấm trượt từ dưới lên.
-- Thẻ thành viên, thẻ podcast **vuốt ngang**.
+- Thẻ thành viên, thẻ podcast, giấy note **vuốt ngang**, có mũi tên + số thứ tự (vd 1/7). Thẻ Lợi ích và Hoạt động **xếp dọc**.
 - Vùng bấm ≥ 44×44px. Không tràn ngang.
 - Trang ngắn hơn rõ rệt so với bản cũ (~17 màn hình).
 
@@ -127,7 +127,7 @@ Menu (thứ tự bắt buộc): **Trang chủ | Về dự án | Lợi ích | Cá
 - **Đội ngũ 7 thành viên:** ảnh tròn thật, họ tên, vai trò, ngành; nhóm trưởng có huy hiệu. **Không hiện MSSV.**
 
 ### 6.4 Lợi ích — "Bạn nhận được gì tại đây?" (bento 4 ô)
-1. Không gian an toàn & Bảo mật tuyệt đối (ẩn danh 100%)
+1. Không gian an toàn & Bảo mật (ẩn danh nếu bạn chọn) — file Ý kiến ghi "bảo mật tuyệt đối / ẩn danh 100%"; nói nhẹ lại 11/12 vì web không bảo đảm được mức tuyệt đối
 2. Được lắng nghe & Thấu hiểu không phán xét
 3. Góc nhìn đồng hành từ Chuyên gia & Cộng đồng (Khoa TL-GDKP, Trung tâm UPC)
 4. Trải nghiệm Phòng thu Podcast thực tế (Tầng 3 – Tòa A6) → **nút "Đăng ký trải nghiệm"** mở Form Đăng ký (§6.6b)
@@ -187,8 +187,8 @@ Menu (thứ tự bắt buộc): **Trang chủ | Về dự án | Lợi ích | Cá
 - Nén ảnh: tổng ảnh trang < 1,5 MB (bản cũ 3,7 MB); ảnh dưới màn đầu tải trễ (lazy).
 
 - Khung hỗ trợ khẩn cấp (§6.6a).
-- **"Hôm nay bạn thấy thế nào?"**: chọn cảm xúc (áp lực học, cô đơn, lo tương lai, chuyện bạn bè/tình cảm…) → gợi ý tập podcast hợp tâm trạng + nút Gửi tâm sự.
-- **Góc hít thở 1 phút**: vòng tròn phồng/xẹp hướng dẫn thở 4-7-8 (gắn với nội dung tập 02).
+- **"Hôm nay bạn thấy thế nào?"**: chọn cảm xúc (áp lực học, cô đơn, lo tương lai, chuyện bạn bè/tình cảm…) → gợi ý tập podcast hợp tâm trạng. **Nằm trong phần Podcast Room** (không còn là phần riêng).
+- **Góc hít thở 1 phút**: vòng tròn phồng/xẹp hướng dẫn thở 4-7-8, mở bằng nút "Dành một phút cho chính mình" trong Podcast Room.
 
 > Khách 11/12 (09:51): *"bạn giúp mình làm sáng tạo nhé miễn là phù hợp với page"* → **đồng ý cả 2 ý thêm** và cho phép sáng tạo thêm, miễn hợp không khí ấm áp, chữa lành của trang. Các ý trên làm **tặng**, không tính phí. Ý sáng tạo mới phải giữ đúng §5 và không làm trang dài/rối thêm trên điện thoại.
 
