@@ -27,10 +27,10 @@ function Mailbox({ dropping }) {
         <rect x="92" y="110" width="16" height="70" rx="3" fill="#8A5A5A" />
         <path d="M40 60 Q40 30 75 30 L135 30 Q170 30 170 60 L170 118 L40 118 Z" fill="#BC8F8F" />
         <path d="M40 60 Q40 30 75 30 L80 30 Q48 30 48 62 L48 118 L40 118 Z" fill="#8A5A5A" opacity="0.35" />
-        <rect x="70" y="52" width="70" height="9" rx="4.5" fill="#4A3434" />
+        <rect x="64" y="52" width="70" height="9" rx="4.5" fill="#4A3434" />
         <rect x="150" y="44" width="5" height="38" rx="2" fill="#4A3434" />
         <path d="M155 44 L178 50 L155 58 Z" fill="#D9776A" />
-        <text x="105" y="98" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FFF5EE" fontFamily="Be Vietnam Pro, sans-serif">
+        <text x="99" y="98" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFF5EE" fontFamily="Be Vietnam Pro, sans-serif">
           ULIS CONNECT
         </text>
       </svg>

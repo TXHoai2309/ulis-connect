@@ -12,16 +12,16 @@ export default function VoiceBox({ onOpenVoice }) {
           <div className="absolute inset-6 rounded-full bg-sand blur-2xl" aria-hidden="true" />
           <svg viewBox="0 0 320 340" className="relative w-full drop-shadow-xl" role="img" aria-label="Minh hoạ hòm thư lắng nghe với những lá thư">
             <ellipse cx="160" cy="322" rx="120" ry="12" fill="#4A3434" opacity="0.12" />
-            <rect x="148" y="190" width="24" height="130" rx="5" fill="#8A5A5A" />
+            <rect x="150" y="190" width="24" height="130" rx="5" fill="#8A5A5A" />
             <path d="M60 110 Q60 60 115 60 L215 60 Q270 60 270 110 L270 215 L60 215 Z" fill="#BC8F8F" />
             <path d="M60 110 Q60 60 115 60 L124 60 Q74 60 74 112 L74 215 L60 215 Z" fill="#8A5A5A" opacity="0.3" />
-            <rect x="105" y="95" width="120" height="14" rx="7" fill="#4A3434" />
+            <rect x="102" y="95" width="120" height="14" rx="7" fill="#4A3434" />
             <rect x="250" y="80" width="7" height="62" rx="3" fill="#4A3434" />
             <path d="M257 80 L292 90 L257 102 Z" fill="#D9776A" />
-            <text x="165" y="168" textAnchor="middle" fontSize="19" fontWeight="800" fill="#FFF5EE" fontFamily="Be Vietnam Pro, sans-serif" letterSpacing="2">
+            <text x="162" y="168" textAnchor="middle" fontSize="17" fontWeight="800" fill="#FFF5EE" fontFamily="Be Vietnam Pro, sans-serif" letterSpacing="1.5">
               ULIS CONNECT
             </text>
-            <text x="165" y="192" textAnchor="middle" fontSize="12" fill="#FFF5EE" opacity="0.9" fontFamily="Be Vietnam Pro, sans-serif">
+            <text x="162" y="192" textAnchor="middle" fontSize="12" fill="#FFF5EE" opacity="0.9" fontFamily="Be Vietnam Pro, sans-serif">
               Hòm thư lắng nghe
             </text>
             <g transform="translate(118 18) rotate(-10)">
