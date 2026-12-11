@@ -11,7 +11,7 @@ import { focusField } from '../lib/focusField';
 import { trackEvent } from '../lib/analytics';
 import { voiceTopics, voiceTypes } from '../data/projectData';
 
-const empty = { type: voiceTypes[0], topic: voiceTopics[0], content: '', identity: 'Ẩn danh', name: '', email: '', wantsReply: false, consent: false, allowStory: false, website: '' };
+const empty = { type: voiceTypes[0], topic: voiceTopics[0], content: '', identity: 'Ẩn danh', name: '', email: '', consent: false, allowStory: false, website: '' };
 
 function Mailbox({ dropping }) {
   return (
@@ -66,12 +66,11 @@ export default function VoiceSheet({ open, onClose }) {
 
   const set = (k, v) => {
     setForm((f) => ({ ...f, [k]: v }));
-    // điền lại ô nào thì báo lỗi của ô đó tắt ngay; bỏ chọn nhận phản hồi thì lỗi email cũng tắt
-    const key = k === 'wantsReply' ? 'email' : k;
+    // điền lại ô nào thì báo lỗi của ô đó tắt ngay
     setErrors((e) => {
-      if (!e[key]) return e;
+      if (!e[k]) return e;
       const next = { ...e };
-      delete next[key];
+      delete next[k];
       return next;
     });
   };
@@ -81,10 +80,7 @@ export default function VoiceSheet({ open, onClose }) {
     if (form.website) return; // chặn máy spam
     const errs = {};
     if (form.content.trim().length < 10) errs.content = 'Bạn viết thêm một chút nữa nhé (ít nhất 10 ký tự).';
-    if (form.wantsReply) {
-      if (!form.email.trim()) errs.email = 'Bạn cho nhóm xin email để trả lời nhé.';
-      else if (!isEmail(form.email)) errs.email = 'Email chưa đúng, bạn xem lại giúp nhóm nhé (VD: ten@vnu.edu.vn).';
-    }
+    if (form.email.trim() && !isEmail(form.email)) errs.email = 'Email chưa đúng, bạn xem lại giúp nhóm nhé (VD: ten@vnu.edu.vn).';
     if (!form.consent) errs.consent = 'Bạn cần đồng ý thì nhóm mới đọc được lá thư.';
     setErrors(errs);
     if (Object.keys(errs).length) {
@@ -98,7 +94,7 @@ export default function VoiceSheet({ open, onClose }) {
       noiDung: form.content.trim(),
       danhTinh: form.identity,
       ten: form.name.trim(),
-      email: form.wantsReply ? form.email.trim() : '',
+      email: form.email.trim(),
       choKe: form.allowStory ? 'Có' : 'Không',
     });
     if (result === 'sent') trackEvent('gui-tam-su', 'Gửi tâm sự');
@@ -232,22 +228,16 @@ export default function VoiceSheet({ open, onClose }) {
                   : 'Tên của bạn chỉ nhóm thực hiện đọc được, không hiện ở đâu trên web.'}
               </p>
 
-              <label className="flex cursor-pointer items-start gap-3 text-sm text-cocoa">
-                <input id="voice-reply" type="checkbox" className="check" checked={form.wantsReply} onChange={(e) => set('wantsReply', e.target.checked)} />
-                <span>Mình muốn nhóm trả lời qua email</span>
-              </label>
-              {form.wantsReply && (
-                <div className="animate-fadeIn">
-                  <label htmlFor="voice-email" className="field-label">
-                    Email nhận phản hồi <span className="text-rosy-deep">*</span>
-                  </label>
-                  <input id="voice-email" type="email" className="field" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="ten@vnu.edu.vn" autoComplete="email" inputMode="email" aria-describedby="voice-email-note" aria-invalid={!!errors.email} />
-                  <FieldError>{errors.email}</FieldError>
-                  <p id="voice-email-note" className="mt-1.5 text-xs leading-relaxed text-cocoa-muted">
-                    Nhóm sẽ thấy địa chỉ email này để trả lời bạn, nên lá thư không còn ẩn danh với nhóm. Email không dùng vào việc khác.
-                  </p>
-                </div>
-              )}
+              <div>
+                <label htmlFor="voice-email" className="field-label">
+                  Email nhận phản hồi <span className="font-normal text-cocoa-muted">(không bắt buộc)</span>
+                </label>
+                <input id="voice-email" type="email" className="field" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="ten@vnu.edu.vn" autoComplete="email" inputMode="email" aria-describedby="voice-email-note" aria-invalid={!!errors.email} />
+                <FieldError>{errors.email}</FieldError>
+                <p id="voice-email-note" className="mt-1.5 text-xs leading-relaxed text-cocoa-muted">
+                  Chỉ điền nếu bạn muốn nhóm trả lời. Khi để lại email, nhóm sẽ thấy địa chỉ này nên lá thư không còn ẩn danh với nhóm.
+                </p>
+              </div>
             </div>
 
             <input type="text" name="website" value={form.website} onChange={(e) => set('website', e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
