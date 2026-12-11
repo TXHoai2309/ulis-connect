@@ -83,7 +83,7 @@ export default function VoiceSheet({ open, onClose }) {
     if (!form.consent) errs.consent = 'Bạn cần đồng ý thì nhóm mới đọc được lá thư.';
     setErrors(errs);
     if (Object.keys(errs).length) {
-      focusField(errs.content ? 'voice-content' : errs.email ? 'voice-email' : 'voice-consent');
+      focusField(errs.email ? 'voice-email' : errs.content ? 'voice-content' : 'voice-consent');
       return;
     }
 
@@ -133,77 +133,44 @@ export default function VoiceSheet({ open, onClose }) {
             Nơi mọi tâm sự đều sẵn sàng được lắng nghe. Đừng ngần ngại chia sẻ bất cứ điều gì đang khiến mình băn khoăn, những câu hỏi chưa có lời giải đáp với chúng mình nhé!
           </p>
 
-          <fieldset>
-            <legend className="field-label">Bạn muốn gửi điều gì?</legend>
-            <div className="grid grid-cols-3 gap-2">
-              {voiceTypes.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => set('type', t)}
-                  aria-pressed={form.type === t}
-                  className={`min-h-[44px] rounded-2xl border text-sm font-semibold lg:min-h-[40px] transition-colors ${form.type === t ? 'border-rosy-deep bg-rosy-deep text-white' : 'border-line bg-white text-cocoa hover:border-rosy'}`}
-                >
-                  {t}
-                </button>
-              ))}
+          {/* 1. Gửi gì, về chuyện gì: hai ô chọn thả xuống cạnh nhau cho gọn */}
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="voice-type" className="field-label">Bạn muốn gửi</label>
+              <select id="voice-type" className="field" value={form.type} onChange={(e) => set('type', e.target.value)}>
+                {voiceTypes.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
             </div>
-          </fieldset>
-
-          <fieldset>
-            <legend className="field-label">Chủ đề</legend>
-            <div className="flex flex-wrap gap-2">
-              {voiceTopics.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => set('topic', t)}
-                  aria-pressed={form.topic === t}
-                  className={`min-h-[40px] rounded-full border px-4 lg:min-h-[36px] text-sm font-medium transition-colors ${form.topic === t ? 'border-rosy-deep bg-blush text-cocoa' : 'border-line bg-white text-cocoa-muted hover:border-rosy'}`}
-                >
-                  {t}
-                </button>
-              ))}
+            <div>
+              <label htmlFor="voice-topic" className="field-label">Chủ đề</label>
+              <select id="voice-topic" className="field" value={form.topic} onChange={(e) => set('topic', e.target.value)}>
+                {voiceTopics.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
             </div>
-          </fieldset>
-
-          <div>
-            <div className="mb-1.5 flex items-baseline justify-between gap-3">
-              <label htmlFor="voice-content" className="text-sm font-semibold text-cocoa">
-                Nội dung <span className="text-rosy-deep">*</span>
-              </label>
-              <span className="text-xs text-cocoa-muted" data-tabular-nums>{form.content.length}/4000</span>
-            </div>
-            <textarea
-              id="voice-content"
-              rows={5}
-              maxLength={4000}
-              className="field resize-y lg:h-28"
-              value={form.content}
-              onChange={(e) => set('content', e.target.value)}
-              placeholder="Hãy viết điều bạn muốn nói…"
-              aria-invalid={!!errors.content}
-            />
-            <FieldError>{errors.content}</FieldError>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <fieldset>
-              <legend className="field-label">Danh tính</legend>
-              <div className="grid grid-cols-2 gap-2">
+          {/* 2. Ai gửi: ẩn danh là mặc định (khách muốn phần ẩn danh nằm phía trên) */}
+          <div className="grid gap-4 lg:grid-cols-3 lg:gap-3">
+            <div role="group" aria-labelledby="voice-identity-label">
+              <p id="voice-identity-label" className="field-label">Danh tính</p>
+              <div className="grid grid-cols-2 gap-1 rounded-full bg-blush p-1">
                 {['Ẩn danh', 'Để lại tên'].map((o) => (
                   <button
                     key={o}
                     type="button"
                     onClick={() => set('identity', o)}
                     aria-pressed={form.identity === o}
-                    className={`min-h-[44px] rounded-2xl border text-sm font-semibold lg:min-h-[40px] transition-colors ${form.identity === o ? 'border-rosy-deep bg-blush text-cocoa' : 'border-line bg-white text-cocoa-muted hover:border-rosy'}`}
+                    className={`min-h-[44px] rounded-full px-3 text-sm font-semibold transition-colors lg:min-h-[38px] ${form.identity === o ? 'bg-paper text-cocoa shadow-soft' : 'text-cocoa-muted hover:text-cocoa'}`}
                   >
                     {o}
                   </button>
                 ))}
               </div>
-            </fieldset>
+            </div>
             <div>
               <label htmlFor="voice-name" className="field-label">
                 {form.identity === 'Ẩn danh' ? 'Nickname' : 'Tên của bạn'} <span className="font-normal text-cocoa-muted">(không bắt buộc)</span>
@@ -216,15 +183,35 @@ export default function VoiceSheet({ open, onClose }) {
                 placeholder={form.identity === 'Ẩn danh' ? 'VD: Mây nhỏ K60' : 'VD: Minh Anh'}
               />
             </div>
+            <div>
+              <label htmlFor="voice-email" className="field-label">
+                Email <span className="font-normal text-cocoa-muted">(không bắt buộc)</span>
+              </label>
+              <input id="voice-email" type="email" className="field" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="ten@vnu.edu.vn" autoComplete="email" inputMode="email" aria-describedby="voice-email-note" aria-invalid={!!errors.email} />
+              <FieldError>{errors.email}</FieldError>
+            </div>
+            <p id="voice-email-note" className="-mt-2 text-xs text-cocoa-muted lg:col-span-3 lg:-mt-1">Email chỉ để nhóm trả lời lá thư nếu bạn muốn, không dùng vào việc khác.</p>
           </div>
 
+          {/* 3. Nội dung */}
           <div>
-            <label htmlFor="voice-email" className="field-label">
-              Email <span className="font-normal text-cocoa-muted">(không bắt buộc)</span>
-            </label>
-            <input id="voice-email" type="email" className="field" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="ten@vnu.edu.vn" autoComplete="email" inputMode="email" aria-describedby="voice-email-note" aria-invalid={!!errors.email} />
-            <FieldError>{errors.email}</FieldError>
-            <p id="voice-email-note" className="mt-1 text-xs text-cocoa-muted">Chỉ để lại nếu bạn muốn nhóm trả lời. Nhóm dùng email này để phản hồi lá thư, không dùng vào việc khác.</p>
+            <div className="mb-1.5 flex items-baseline justify-between gap-3">
+              <label htmlFor="voice-content" className="text-sm font-semibold text-cocoa">
+                Nội dung <span className="text-rosy-deep">*</span>
+              </label>
+              <span className="text-xs text-cocoa-muted" data-tabular-nums>{form.content.length}/4000</span>
+            </div>
+            <textarea
+              id="voice-content"
+              rows={5}
+              maxLength={4000}
+              className="field resize-y lg:h-32"
+              value={form.content}
+              onChange={(e) => set('content', e.target.value)}
+              placeholder="Hãy viết điều bạn muốn nói…"
+              aria-invalid={!!errors.content}
+            />
+            <FieldError>{errors.content}</FieldError>
           </div>
 
           <input type="text" name="website" value={form.website} onChange={(e) => set('website', e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />

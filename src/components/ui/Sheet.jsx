@@ -74,7 +74,7 @@ export default function Sheet({ open, onClose, title, eyebrow, children, size = 
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         tabIndex={-1}
-        className={`relative w-full ${SIZES[size]} max-h-[92dvh] scroll-pb-36 scroll-pt-28 overflow-y-auto overscroll-contain rounded-t-[1.75rem] bg-shell shadow-lift outline-none animate-sheetUp sm:rounded-[1.75rem]`}
+        className={`relative w-full ${SIZES[size]} max-h-[92dvh] scroll-pb-36 scroll-pt-36 overflow-y-auto overscroll-contain rounded-t-[1.75rem] bg-shell shadow-lift outline-none animate-sheetUp sm:rounded-[1.75rem]`}
       >
         {/* Tiêu đề + nút đóng luôn nằm trên cùng khi cuộn nội dung dài */}
         {!hideHeader && (
