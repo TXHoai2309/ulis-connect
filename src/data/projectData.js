@@ -11,7 +11,7 @@ export const projectInfo = {
   slogan: 'Mỗi tiếng nói, một kết nối.',
   tagline: 'Lắng nghe – Chia sẻ – Kết nối',
   heroIntro:
-    'Có những điều bạn muốn nói nhưng chưa biết bắt đầu từ đâu. Có những câu chuyện bạn muốn kể nhưng chưa tìm được người lắng nghe. U-Podcast ở đây để cùng bạn chia sẻ.',
+    'Có những điều bạn muốn nói nhưng chưa biết bắt đầu từ đâu. Có những câu chuyện bạn muốn kể nhưng chưa tìm được người lắng nghe. U\u2060-\u2060Podcast ở đây để cùng bạn chia sẻ.',
   group: 'Nhóm 14 – Lớp Công nghệ thông tin và truyền thông (ULIS - VNU)',
   location: {
     studio: 'Tầng 3 – Tòa A6, Trường Đại học Ngoại ngữ – ĐHQGHN',
@@ -92,10 +92,10 @@ export const coreValues = [
 
 // Số liệu — lấy từ mục 6 bản Đề xuất (khảo sát 70 sinh viên ULIS).
 export const surveyStats = {
-  source: 'Nguồn: Khảo sát 70 sinh viên ULIS của dự án.',
+  source: 'Nguồn: Khảo sát 70 sinh viên ULIS.',
   highlights: [
-    { value: '91,4%', label: 'Sinh viên cho biết học tập là một trong những nguồn gây áp lực.' },
-    { value: '67,2%', label: 'Sinh viên thường xuyên hoặc rất thường xuyên có nhu cầu được lắng nghe, chia sẻ cảm xúc khi chịu áp lực.' },
+    { value: '91,4%', label: 'xem học tập là một nguồn gây áp lực.' },
+    { value: '67,2%', label: 'thường xuyên cần được lắng nghe, chia sẻ khi chịu áp lực.' },
   ],
   charts: [
     { title: 'Câu 1: "Tôi thường xuyên gặp áp lực/căng thẳng trong cuộc sống đại học"', note: '65,7% đồng ý hoặc hoàn toàn đồng ý', img: './assets/survey-pressure.webp' },
@@ -146,6 +146,7 @@ export const benefitsList = [
 ];
 
 // 4 số podcast — tên, chủ đề, ngày phát lấy theo bản Đề xuất (mục 8).
+// dateConfirmed: false = chưa hiện ngày lên web. Nhóm chốt lịch thì sửa releaseDate rồi đổi thành true.
 // audio: đường dẫn file trong public/audio/, để '' khi chưa có → nút phát hiện "Sắp lên sóng".
 // Không ghi host/khách mời: nhóm chưa mời chuyên gia (khách dặn 11/12).
 export const podcastEpisodes = [
@@ -157,6 +158,7 @@ export const podcastEpisodes = [
     isFeatured: true,
     title: 'Tân sinh viên: Những lần đầu mới mẻ hay lạc lõng?',
     releaseDate: '09/10/2026',
+    dateConfirmed: false,
     theme: 'Hòa nhập môi trường đại học',
     coverImg: './assets/ep1.webp',
     imgPos: 'object-[center_80%]',
@@ -174,6 +176,7 @@ export const podcastEpisodes = [
     badge: 'Số 02',
     title: 'Họ ổn, còn mình thì sao?',
     releaseDate: '25/10/2026',
+    dateConfirmed: false,
     theme: 'Áp lực học tập & so sánh bản thân',
     coverImg: './assets/ep2.webp',
     audio: '',
@@ -190,6 +193,7 @@ export const podcastEpisodes = [
     badge: 'Số 03',
     title: 'Tuy gần mà xa…?',
     releaseDate: '02/11/2026',
+    dateConfirmed: false,
     theme: 'Tình bạn, tình cảm & kết nối',
     coverImg: './assets/ep3.webp',
     audio: '',
@@ -206,6 +210,7 @@ export const podcastEpisodes = [
     badge: 'Số 04',
     title: 'Gia nhập thị trường lao động sớm có phải là điều đúng đắn?',
     releaseDate: '10/11/2026',
+    dateConfirmed: false,
     theme: 'Định hướng nghề nghiệp & đi làm thêm',
     coverImg: './assets/ep4.webp',
     imgPos: 'object-top',
@@ -220,19 +225,21 @@ export const podcastEpisodes = [
 
 // "Hôm nay bạn thấy thế nào?" → gợi ý tập podcast (khách đồng ý 11/12).
 export const moods = [
-  { key: 'study', emoji: '📚', label: 'Áp lực học hành', reply: 'Deadline, điểm số, thi cử… bạn đã cố gắng nhiều rồi đấy. Thử nghe tập này nhé:' },
-  { key: 'compare', emoji: '🌫️', label: 'Thấy mình tụt lại', reply: 'Mỗi người có một nhịp riêng. Tập này dành cho những lúc thấy "ai cũng ổn, trừ mình":' },
+  { key: 'study', emoji: '📚', label: 'Áp lực học', reply: 'Deadline, điểm số, thi cử… bạn đã cố gắng nhiều rồi đấy. Thử nghe tập này nhé:' },
+  { key: 'compare', emoji: '🍃', label: 'Thấy tụt lại', reply: 'Mỗi người có một nhịp riêng. Tập này dành cho những lúc thấy "ai cũng ổn, trừ mình":' },
   { key: 'lonely', emoji: '🫧', label: 'Hơi cô đơn', reply: 'Cô đơn giữa giảng đường đông người là cảm giác nhiều ULISers từng trải qua. Nghe cùng tụi mình nhé:' },
-  { key: 'relationship', emoji: '💬', label: 'Chuyện bạn bè, tình cảm', reply: 'Những khoảng cách trong các mối quan hệ đôi khi chỉ cần một cuộc trò chuyện. Gợi ý cho bạn:' },
-  { key: 'future', emoji: '🧭', label: 'Lo về tương lai', reply: 'Chưa rõ hướng đi cũng không sao cả. Tập này có thể giúp bạn nhìn rõ hơn:' },
-  { key: 'new', emoji: '🌱', label: 'Mới vào đại học', reply: 'Chào mừng bạn đến ULIS! Những bỡ ngỡ đầu tiên ai cũng từng có:' },
+  { key: 'relationship', emoji: '💬', label: 'Mối quan hệ', reply: 'Những khoảng cách trong các mối quan hệ đôi khi chỉ cần một cuộc trò chuyện. Gợi ý cho bạn:' },
+  { key: 'future', emoji: '🧭', label: 'Lo tương lai', reply: 'Chưa rõ hướng đi cũng không sao cả. Tập này có thể giúp bạn nhìn rõ hơn:' },
+  { key: 'new', emoji: '🌱', label: 'Tân sinh viên', reply: 'Chào mừng bạn đến ULIS! Những bỡ ngỡ đầu tiên ai cũng từng có:' },
 ];
 
-// Connection Wall — 5 thẻ theo file Ý kiến (nội dung tạm, nhóm có thể thay bằng cảm nhận thật).
+// Connection Wall — 5 thẻ theo file Ý kiến. isSample: true = web ghi rõ "Minh hoạ".
+// Có cảm nhận thật (người viết đồng ý cho đăng) thì thay chữ rồi xoá dòng isSample của thẻ đó.
 // Thẻ chuyên gia / giảng viên: chỉ ghi chức danh chung, không ghi họ tên.
 export const testimonialsData = [
   {
     id: 'fb-1',
+    isSample: true,
     author: 'Sinh viên ẩn danh – K60',
     badge: 'Đã gửi tâm sự ẩn danh',
     rating: 5,
@@ -243,6 +250,7 @@ export const testimonialsData = [
   },
   {
     id: 'fb-2',
+    isSample: true,
     author: 'Sinh viên ẩn danh – K60',
     badge: 'Đã gửi tâm sự ẩn danh',
     rating: 5,
@@ -253,6 +261,7 @@ export const testimonialsData = [
   },
   {
     id: 'fb-3',
+    isSample: true,
     author: 'Nguyễn Minh Hằng – K59',
     badge: 'Tập yêu thích: Số 02',
     rating: 5,
@@ -263,6 +272,7 @@ export const testimonialsData = [
   },
   {
     id: 'fb-4',
+    isSample: true,
     author: 'Góc nhìn chuyên gia tâm lý',
     badge: 'Góc nhìn chuyên gia',
     rating: 5,
@@ -274,6 +284,7 @@ export const testimonialsData = [
   },
   {
     id: 'fb-5',
+    isSample: true,
     author: 'Giảng viên Khoa Tâm lý – Giáo dục khai phóng',
     badge: 'Góc nhìn giảng viên',
     rating: 5,
@@ -287,7 +298,7 @@ export const testimonialsData = [
 
 // Thẻ số liệu tách riêng ở Connection Wall — số liệu khảo sát thật (khách chốt 11/12).
 export const wallStats = [
-  { value: '70', label: 'sinh viên ULIS tham gia khảo sát nhu cầu của dự án' },
+  { value: '70', isSampleSize: true, label: 'sinh viên ULIS tham gia khảo sát nhu cầu của dự án' },
   { value: '67,2%', label: 'thường xuyên cần được lắng nghe, chia sẻ khi gặp áp lực' },
   { value: '47,1%', label: 'sẵn sàng dành thời gian nghe các số podcast' },
 ];
@@ -298,7 +309,7 @@ export const activities = [
     id: 'talkshow',
     badge: 'Talkshow',
     title: 'Talkshow ULIS Connect — Cùng trò chuyện, cùng lắng nghe',
-    time: 'Thời gian: sẽ thông báo trên fanpage của dự án',
+    time: 'Thời gian: nhóm sẽ thông báo sớm',
     venue: 'Trường Đại học Ngoại ngữ – ĐHQGHN, Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội',
     img: './assets/talkshow.webp',
     description: 'Buổi trò chuyện, giao lưu trực tiếp để sinh viên ULIS gặp gỡ, chia sẻ và kết nối cùng nhóm thực hiện dự án.',

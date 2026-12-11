@@ -131,7 +131,7 @@ export default function MoodBar({ onOpenEpisode }) {
                   trackEvent(`tam-trang-${m.key}`, `Chọn tâm trạng: ${m.label}`);
                 }}
                 aria-pressed={mood?.key === m.key}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-2xl border px-3 py-1.5 text-left text-sm font-medium leading-snug transition-all sm:rounded-full sm:px-4 ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl border px-2.5 py-1.5 text-left text-sm font-medium leading-snug transition-all sm:gap-2 sm:rounded-full sm:px-3.5 ${
                   mood?.key === m.key ? 'border-rosy-deep bg-rosy-deep text-white shadow-button' : 'border-line bg-white text-cocoa hover:border-rosy hover:bg-blush'
                 }`}
               >

@@ -43,6 +43,10 @@ Gần như toàn bộ chữ nằm trong **một file**: `src/data/projectData.js
    Đoạn **Miêu tả dự án** nằm ở `projectIntro` → `audio: './audio/gioi-thieu.mp3',`
 4. **Commit changes**. Sau 1–2 phút, nhãn "Sắp lên sóng" tự đổi thành "On Air" và bấm nghe được.
 
+**Ngày phát sóng:** web **không hiện ngày** cho tới khi nhóm chốt lịch. Chốt rồi thì ở số podcast đó sửa `releaseDate` và đổi `dateConfirmed: false` thành `dateConfirmed: true`.
+
+**Thẻ cảm nhận (Connection Wall):** thẻ có dòng `isSample: true` sẽ hiện nhãn **"Minh hoạ"**. Khi có cảm nhận thật (người viết đồng ý cho đăng), thay chữ trong thẻ rồi xoá dòng `isSample: true,`.
+
 ## 3. Thay ảnh
 
 - **Ảnh thành viên:** upload ảnh vuông (khuyên dùng 480×480, dạng `.jpg` hoặc `.webp`) vào `public/assets/team/`, rồi trong `members` sửa `photo: './assets/team/ten-file.jpg'`. Để `photo: ''` thì web hiện chữ viết tắt.

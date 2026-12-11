@@ -20,7 +20,7 @@ export default function SupportBox({ className = '' }) {
             <span>
               <span className="font-semibold text-cocoa">{c.name}: </span>
               {c.href ? (
-                <a href={c.href} className="font-semibold text-rosy-deep underline underline-offset-2">
+                <a href={c.href} className="-my-3 inline-block py-3 font-semibold text-rosy-deep underline underline-offset-2">
                   {c.detail}
                 </a>
               ) : (

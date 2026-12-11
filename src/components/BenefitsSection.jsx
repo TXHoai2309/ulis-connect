@@ -43,7 +43,7 @@ export default function BenefitsSection({ onOpenRegister }) {
                 role="button"
                 tabIndex={0}
                 onClick={() => setOpen(item)}
-                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen(item))}
+                onKeyDown={(e) => e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen(item))}
                 className={`tappable flex flex-col justify-between gap-3 rounded-[1.75rem] border p-5 shadow-soft sm:gap-6 sm:p-8 ${span} ${t.card}`}
               >
                 <div>

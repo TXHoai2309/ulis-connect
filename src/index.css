@@ -74,11 +74,21 @@
   }
 
   .field {
-    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-[15px] text-cocoa placeholder:text-cocoa-muted/70 transition-colors focus:border-rosy-deep focus:outline-none focus:ring-2 focus:ring-rosy/25;
+    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-base text-cocoa placeholder:text-cocoa-muted/70 transition-colors focus:border-rosy-deep focus:outline-none focus:ring-2 focus:ring-rosy/25 sm:text-[15px]; /* điện thoại phải ≥16px, nếu không iPhone tự phóng to khi gõ */
   }
 
   .field-label {
     @apply mb-1.5 block text-sm font-semibold text-cocoa;
+  }
+
+  /* Chân form dính đáy cửa sổ. Màn thấp (điện thoại xoay ngang, bàn phím mở) thì thả về cuối form. */
+  .sheet-footer {
+    @apply border-t border-line bg-shell/95 py-3 backdrop-blur;
+  }
+  @media (min-height: 520px) {
+    .sheet-footer {
+      @apply sticky bottom-0 z-10;
+    }
   }
 
   /* Thẻ bấm được để mở cửa sổ nhỏ ("Ấn vào mỗi mục ra 1 TAB nhỏ") */

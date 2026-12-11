@@ -4,6 +4,8 @@ import { podcastEpisodes } from '../data/projectData';
 import { siteConfig } from '../config';
 import { usePlayer } from '../lib/player';
 import { trackEvent } from '../lib/analytics';
+import { isOnAir, releaseLabel } from '../lib/episodes';
+import { shareLink } from '../lib/share';
 import SoundWave from './ui/SoundWave';
 import Sheet from './ui/Sheet';
 import CarouselDots from './ui/CarouselDots';
@@ -33,13 +35,25 @@ function PlayButton({ ep, size = 'md' }) {
 }
 
 function StatusPill({ ep }) {
-  return ep.audio ? (
+  return isOnAir(ep) ? (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rosy-deep">
       <span className="h-1.5 w-1.5 rounded-full bg-coral animate-onair" />
       On Air
     </span>
   ) : (
-    <span className="inline-flex items-center rounded-full bg-sand px-3 py-1 text-xs font-bold uppercase tracking-wider text-cocoa-muted">Sắp lên sóng</span>
+    <span className="inline-flex items-center rounded-full bg-sand px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-cocoa-muted">Sắp lên sóng</span>
+  );
+}
+
+/** Ngày phát: chỉ hiện khi nhóm đã xác nhận; `fallback` = hiện trạng thái thay cho ngày. */
+function ReleaseDate({ ep, fallback = false }) {
+  const label = releaseLabel(ep);
+  if (!label) return fallback ? <StatusPill ep={ep} /> : null;
+  return (
+    <span className="inline-flex items-center gap-1.5 text-sm text-cocoa-muted">
+      <CalendarDays className="h-4 w-4" />
+      {label}
+    </span>
   );
 }
 
@@ -62,16 +76,9 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
     const url = `${siteConfig.siteUrl}${epHash(ep)}`;
     const text = `ULIS Connect · Số ${ep.episodeNumber}: ${ep.title}`;
     trackEvent(`chia-se-so-${ep.episodeNumber}`, `Chia sẻ Số ${ep.episodeNumber}`);
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: text, url });
-        return;
-      }
-      await navigator.clipboard.writeText(`${text} — ${url}`);
-      notify('Đã sao chép liên kết — dán vào Zalo hoặc Messenger để chia sẻ nhé!');
-    } catch {
-      // người dùng tự huỷ chia sẻ
-    }
+    const result = await shareLink({ title: text, url });
+    if (result === 'copied') notify('Đã sao chép liên kết — dán vào Zalo hoặc Messenger để chia sẻ nhé!');
+    if (result === 'failed') notify(`Trình duyệt không cho sao chép. Bạn chép tay liên kết này nhé: ${url}`);
   };
 
   const featuredPlaying = isCurrent(featured) && isPlaying;
@@ -99,7 +106,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
             role="button"
             tabIndex={0}
             onClick={() => setDetailEpisode(featured)}
-            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setDetailEpisode(featured))}
+            onKeyDown={(e) => e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setDetailEpisode(featured))}
             className="card tappable reveal group overflow-hidden lg:col-span-7"
           >
             <div className="relative px-5 pt-5 sm:px-7 sm:pt-7">
@@ -124,7 +131,8 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
             <div className="p-5 sm:p-7">
               <p className="text-sm font-semibold text-rosy-deep">{featured.theme}</p>
               <h3 className="mt-1.5 text-xl font-bold leading-snug sm:text-[1.7rem]">{featured.title}</h3>
-              <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-cocoa-muted sm:line-clamp-none">{featured.description}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-cocoa-muted sm:hidden">{featured.shortDesc}</p>
+              <p className="mt-3 hidden text-[15px] leading-relaxed text-cocoa-muted sm:block">{featured.description}</p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 {featured.audio && <PlayButton ep={featured} size="lg" />}
                 <button
@@ -138,10 +146,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
                   {featured.audio ? 'Chi tiết tập' : 'Xem giới thiệu'}
                   <ArrowRight className="h-4 w-4" />
                 </button>
-                <span className="inline-flex items-center gap-1.5 text-sm text-cocoa-muted">
-                  <CalendarDays className="h-4 w-4" />
-                  {featured.releaseDate}
-                </span>
+                <ReleaseDate ep={featured} />
               </div>
             </div>
           </article>
@@ -155,19 +160,19 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
                 role="button"
                 tabIndex={0}
                 onClick={() => setDetailEpisode(ep)}
-                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setDetailEpisode(ep))}
-                className={`card tappable group w-[17rem] shrink-0 overflow-hidden sm:w-80 lg:flex lg:w-auto lg:flex-1 lg:items-center lg:gap-4 lg:p-4 ${isCurrent(ep) ? 'ring-2 ring-rosy-deep' : ''}`}
+                onKeyDown={(e) => e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setDetailEpisode(ep))}
+                className={`card tappable group flex w-[82%] shrink-0 flex-col overflow-hidden sm:w-80 lg:w-auto lg:flex-1 lg:flex-row lg:items-center lg:gap-4 lg:p-4 ${isCurrent(ep) ? 'ring-2 ring-rosy-deep' : ''}`}
               >
-                <div className="relative aspect-[16/10] overflow-hidden lg:aspect-square lg:w-28 lg:shrink-0 lg:rounded-2xl">
+                <div className="relative aspect-[16/9] overflow-hidden lg:aspect-square lg:w-32 lg:shrink-0 xl:w-40 lg:rounded-2xl">
                   <img src={ep.coverImg} alt={ep.title} className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${ep.imgPos || ''}`} loading="lazy" />
                   <span className="absolute left-2 top-2 rounded-full bg-rosy-deep px-2.5 py-0.5 text-xs font-bold text-white lg:hidden">{ep.badge}</span>
                 </div>
                 <div className="flex flex-1 items-start gap-3 p-4 lg:p-0">
-                  <div className="min-w-0 flex-1">
+                  <div className="flex h-full min-w-0 flex-1 flex-col lg:h-auto">
                     <p className="hidden text-xs font-bold uppercase tracking-wider text-rosy-deep lg:block">{ep.badge}</p>
                     <h3 className="text-base font-bold leading-snug">{ep.title}</h3>
                     <p className="mt-1 text-sm text-cocoa-muted">{ep.theme}</p>
-                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-2.5 sm:gap-x-3">
                       <StatusPill ep={ep} />
                       {!ep.audio && (
                         <span className="inline-flex items-center gap-1 text-sm font-semibold text-rosy-deep">
@@ -203,10 +208,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
             </div>
             <div className="space-y-6 p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 text-sm text-cocoa-muted">
-                  <CalendarDays className="h-4 w-4" />
-                  Phát sóng: {detailEpisode.releaseDate}
-                </span>
+                <ReleaseDate ep={detailEpisode} fallback />
                 <button type="button" onClick={() => share(detailEpisode)} className="btn-ghost !px-4 !py-2.5">
                   <Share2 className="h-4 w-4" />
                   Chia sẻ tập này

@@ -10,13 +10,21 @@
 var SHEETS = {
   'tam-su': {
     name: 'Tâm sự',
-    headers: ['Thời gian', 'Loại', 'Chủ đề', 'Nội dung', 'Danh tính', 'Nickname / Tên', 'Email', 'Đã đọc'],
-    fields: ['loai', 'chuDe', 'noiDung', 'danhTinh', 'ten', 'email'],
+    headers: ['Thời gian', 'Loại', 'Chủ đề', 'Nội dung', 'Danh tính', 'Nickname / Tên', 'Email (chỉ để phản hồi)', 'Cho kể trên podcast', 'Đã đọc'],
+    fields: ['loai', 'chuDe', 'noiDung', 'danhTinh', 'ten', 'email', 'choKe'],
+    valid: function (p) {
+      var mail = trim_(p.email);
+      return trim_(p.noiDung).length >= 10 && (!mail || isEmail_(mail));
+    },
   },
   'dang-ky': {
     name: 'Đăng ký',
     headers: ['Thời gian', 'Họ tên', 'Khoa / Ngành', 'Email hoặc SĐT', 'Hoạt động', 'Ghi chú', 'Đã liên hệ'],
     fields: ['hoTen', 'khoa', 'lienHe', 'hoatDong', 'ghiChu'],
+    valid: function (p) {
+      var contact = trim_(p.lienHe);
+      return !!trim_(p.hoTen) && (isEmail_(contact) || isPhone_(contact));
+    },
   },
 };
 
@@ -24,13 +32,17 @@ var MAX_LEN = 4000;
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
-  lock.tryLock(10000);
+  var hasLock = false;
   try {
     var p = (e && e.parameter) || {};
     if (p.website) return text_('ok'); // bẫy máy spam: người thật không điền ô này
 
     var cfg = SHEETS[p.sheet];
     if (!cfg) return text_('unknown sheet');
+    if (!cfg.valid(p)) return text_('invalid'); // sai định dạng: web báo người gửi xem lại
+
+    hasLock = lock.tryLock(10000); // xếp hàng khi nhiều người gửi cùng lúc
+    if (!hasLock) return text_('busy');
 
     var sheet = getSheet_(cfg);
     var row = [new Date()];
@@ -44,7 +56,7 @@ function doPost(e) {
   } catch (err) {
     return text_('error');
   } finally {
-    lock.releaseLock();
+    if (hasLock) lock.releaseLock();
   }
 }
 
@@ -66,11 +78,26 @@ function getSheet_(cfg) {
   return sheet;
 }
 
-// Cắt độ dài + chặn công thức độc hại (ô bắt đầu bằng = + - @)
+// Cắt độ dài + ép mọi ô thành CHỮ (dấu ' ở đầu, Sheet không hiện ra):
+//  - số điện thoại giữ được số 0 đầu
+//  - không ô nào bị hiểu thành công thức hay ngày tháng
 function clean_(v) {
-  var s = String(v == null ? '' : v).slice(0, MAX_LEN);
-  if (/^[=+\-@]/.test(s)) s = "'" + s;
-  return s;
+  var s = trim_(v).slice(0, MAX_LEN);
+  return s ? "'" + s : '';
+}
+
+function trim_(v) {
+  return String(v == null ? '' : v).trim();
+}
+
+// Hai hàm dưới phải khớp với src/lib/validate.js
+function isEmail_(s) {
+  return /^[^\s@,;]+@[^\s@.,;]+(\.[^\s@.,;]+)*\.[^\s@.,;]{2,}$/.test(s) && !/\.\.|^\.|\.@/.test(s);
+}
+
+function isPhone_(v) {
+  var s = v.replace(/[\s.\-()]/g, '');
+  return /^(?:\+?84|0)(?:[35789]\d{8}|2\d{9})$/.test(s) || /^\+(?!84)\d{8,15}$/.test(s);
 }
 
 function text_(s) {

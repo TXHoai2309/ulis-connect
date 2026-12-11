@@ -93,6 +93,9 @@ function Page() {
         <Mail className="h-5 w-5" />
       </button>
 
+      {/* Chừa chỗ để thanh phát mini không che cuối trang */}
+      {miniVisible && <div className="h-28 bg-cocoa" aria-hidden="true" />}
+
       <MiniPlayerBar onOpenEpisode={openEpisode} />
       <VoiceSheet open={voiceOpen} onClose={() => setVoiceOpen(false)} />
       <RegistrationSheet open={registerOpen} onClose={() => setRegisterOpen(false)} defaultActivity={registerDefault} />

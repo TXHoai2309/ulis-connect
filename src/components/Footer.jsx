@@ -65,13 +65,13 @@ export default function Footer({ onOpenRegister }) {
               </li>
               <li className="flex gap-3">
                 <Phone className="mt-0.5 h-5 w-5 shrink-0 text-rosy-soft" />
-                <a href={projectInfo.leader.phoneHref} className="hover:text-white">
+                <a href={projectInfo.leader.phoneHref} className="-my-2.5 py-2.5 hover:text-white">
                   Hotline / Zalo: <strong className="font-semibold text-white">{projectInfo.leader.phone}</strong>
                 </a>
               </li>
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-5 w-5 shrink-0 text-rosy-soft" />
-                <a href={`mailto:${projectInfo.leader.email}`} className="break-all hover:text-white">
+                <a href={`mailto:${projectInfo.leader.email}`} className="-my-2.5 break-all py-2.5 hover:text-white">
                   Email: <strong className="font-semibold text-white">{projectInfo.leader.email}</strong>
                 </a>
               </li>

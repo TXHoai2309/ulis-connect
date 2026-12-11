@@ -145,11 +145,15 @@ Menu (thứ tự bắt buộc): **Trang chủ | Về dự án | Lợi ích | Cá
 - **Thanh phát mini** cố định cuối màn hình khi đang nghe; nghe tiếp khi cuộn sang phần khác.
 - **Trình phát thật** (`<audio>`): phát/dừng, tua, thời lượng thật, tốc độ, tắt tiếng. **Bỏ hẳn** giọng máy đọc và tiếng ù tạo bằng code của bản cũ.
 
+- **Ngày phát sóng** chỉ hiện khi `dateConfirmed: true`; tập chưa có audio không bao giờ hiện ngày đã qua.
+
 ### 6.6 Cảm nhận ULISers — "THE CONNECTION WALL: YOU ARE NOT ALONE."
 - Phụ đề: *"Bạn không phải người duy nhất đang trải qua những điều đó."* — nhãn trên: *"Sau những số ON AIR, ULISers và Chuyên gia nói gì?"*
 - Kiểu **giấy note pastel ghim trên nền vải lanh sáng** (theo ảnh mẫu Dribbble trong file Ý kiến), mỗi tờ nghiêng nhẹ, rê chuột thì nhấc lên.
 - 5 thẻ đúng file Ý kiến: 2 sinh viên ẩn danh K60 (5 sao + nhãn "Đã gửi tâm sự ẩn danh"), 1 sinh viên K59 có tên (5 sao, nêu tập yêu thích), 1 góc nhìn chuyên gia, 1 góc nhìn giảng viên Khoa TL-GDKP / UPC. Hai thẻ chuyên gia/giảng viên **chỉ ghi chức danh chung, không ghi họ tên**.
 - **Thẻ số liệu tách riêng:** dùng **số liệu khảo sát thật** ở mục 6 bản Đề xuất (khách chốt 11/12), ví dụ: 70 sinh viên tham gia khảo sát · 67,2% cần được lắng nghe · 47,1% sẵn sàng nghe podcast. **Bỏ** số bịa của bản cũ (1.450+ lượt nghe, 86+ thư, 98,6% hài lòng).
+
+- Thẻ chưa phải cảm nhận thật có `isSample: true` → web ghi nhãn "Minh hoạ".
 
 ### 6.6a Hòm thư lắng nghe (Gửi tâm sự)
 - Tiêu đề **"HÒM THƯ LẮNG NGHE"**; phụ đề theo file Ý kiến; hình minh hoạ hòm thư một bên, nội dung một bên.

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Star, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
+import { Star, ShieldCheck, ArrowRight, Sparkles, Info } from 'lucide-react';
 import { testimonialsData, wallStats, surveyStats } from '../data/projectData';
 import Sheet from './ui/Sheet';
 import CarouselDots from './ui/CarouselDots';
@@ -11,12 +11,15 @@ const noteColors = {
   paper: 'bg-paper',
 };
 
+// Thẻ chưa phải cảm nhận thật thì ghi rõ "Minh hoạ", không gắn nhãn xác thực.
+const badgeOf = (card) => (card.isSample ? (card.isExpert ? 'Góc nhìn minh hoạ' : 'Cảm nhận minh hoạ') : card.badge);
+
 function NoteCard({ card, onOpen }) {
   return (
     <button
       type="button"
       onClick={() => onOpen(card)}
-      className={`group relative flex h-full w-full flex-col justify-between gap-5 rounded-md p-6 pt-9 text-left shadow-note transition-all duration-300 hover:-translate-y-2 hover:rotate-0 hover:shadow-lift ${noteColors[card.note]} ${card.rotate}`}
+      className={`group relative flex h-full w-full flex-col justify-between gap-4 rounded-md p-6 pt-9 text-left shadow-note transition-all duration-300 hover:-translate-y-2 hover:rotate-0 hover:shadow-lift ${noteColors[card.note]} ${card.rotate}`}
     >
       <span className="pin absolute left-1/2 top-3 h-4 w-4 -translate-x-1/2 rounded-full" aria-hidden="true" />
       <div>
@@ -27,11 +30,14 @@ function NoteCard({ card, onOpen }) {
             ))}
           </span>
           <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${card.isExpert ? 'bg-rosy-deep text-white' : 'bg-white/80 text-cocoa'}`}>
-            <ShieldCheck className="h-3.5 w-3.5" />
-            {card.badge}
+            {card.isSample ? <Info className="h-3.5 w-3.5" /> : <ShieldCheck className="h-3.5 w-3.5" />}
+            {badgeOf(card)}
           </span>
         </div>
-        <p className="mt-4 line-clamp-5 text-[15px] leading-relaxed text-cocoa">“{card.quote}”</p>
+        <p className="mt-4 line-clamp-5 lg:line-clamp-none text-[15px] leading-relaxed text-cocoa">“{card.quote}”</p>
+        <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-rosy-deep lg:hidden">
+          Đọc đầy đủ <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </span>
       </div>
       <p className="border-t border-cocoa/10 pt-3 font-accent text-base italic text-cocoa">— {card.author}</p>
     </button>
@@ -86,10 +92,10 @@ export default function ConnectionWall({ onOpenVoice }) {
               <h3 className="mt-2 text-2xl font-bold leading-snug text-white sm:text-3xl">Những con số kể câu chuyện của ULISers</h3>
               <p className="mt-2 text-sm text-white/80">{surveyStats.source}</p>
             </div>
-            <div className="grid grid-cols-3 gap-3 sm:gap-6 lg:col-span-8 lg:border-l lg:border-white/20 lg:pl-10">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:col-span-8 lg:border-l lg:border-white/20 lg:pl-10">
               {wallStats.map((s) => (
-                <div key={s.label}>
-                  <p className="text-[1.75rem] font-extrabold tracking-tight text-white sm:text-5xl" data-tabular-nums>
+                <div key={s.label} className={s.isSampleSize ? 'hidden sm:block' : ''}>
+                  <p className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl" data-tabular-nums>
                     {s.value}
                   </p>
                   <p className="mt-1.5 text-sm leading-snug text-white/90 sm:mt-2 sm:text-[15px]">{s.label}</p>
@@ -100,7 +106,7 @@ export default function ConnectionWall({ onOpenVoice }) {
         </div>
       </div>
 
-      <Sheet open={!!open} onClose={() => setOpen(null)} eyebrow={open?.badge} title={open?.author} size="md">
+      <Sheet open={!!open} onClose={() => setOpen(null)} eyebrow={open && badgeOf(open)} title={open?.author} size="md">
         {open && (
           <>
             <span className="flex gap-0.5 text-rosy-deep" aria-label={`Đánh giá ${open.rating} sao`}>
@@ -109,6 +115,7 @@ export default function ConnectionWall({ onOpenVoice }) {
               ))}
             </span>
             <p className="mt-4 font-accent text-xl italic leading-relaxed text-cocoa">“{open.quote}”</p>
+            {open.isSample && <p className="mt-4 rounded-xl bg-sand px-3 py-2 text-sm text-cocoa">Đây là nội dung minh hoạ. Nhóm sẽ thay bằng cảm nhận thật của người nghe.</p>}
             <button
               type="button"
               className="btn-primary mt-6"

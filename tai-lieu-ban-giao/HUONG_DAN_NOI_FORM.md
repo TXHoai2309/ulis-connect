@@ -49,6 +49,7 @@ Bên làm web dán link vào web là xong. Lần đầu có người gửi form,
 - Mở Google Sheet để đọc thư. Cột cuối có ô ✅ **"Đã đọc" / "Đã liên hệ"** để nhóm đánh dấu.
 - Muốn cả nhóm cùng đọc: bấm **Chia sẻ** trên Sheet, thêm Gmail của từng bạn (quyền *Người xem* hoặc *Người chỉnh sửa*).
 - **Đừng đổi tên 2 tab "Tâm sự" và "Đăng ký"**, và đừng xoá dòng tiêu đề đầu tiên.
+- Cột **"Cho kể trên podcast"**: chỉ kể lại câu chuyện của người ghi **Có**, và luôn ẩn thông tin cá nhân. Email chỉ dùng để trả lời lá thư.
 - Nội dung tâm sự là **thông tin nhạy cảm**: chỉ chia sẻ Sheet cho người trong nhóm.
 
 ## Nếu sửa đoạn mã sau này

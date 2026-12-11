@@ -74,12 +74,12 @@ export default function Sheet({ open, onClose, title, eyebrow, children, size = 
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         tabIndex={-1}
-        className={`relative w-full ${SIZES[size]} max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[1.75rem] bg-shell shadow-lift outline-none animate-sheetUp sm:rounded-[1.75rem]`}
+        className={`relative w-full ${SIZES[size]} max-h-[92dvh] scroll-pb-36 scroll-pt-28 overflow-y-auto overscroll-contain rounded-t-[1.75rem] bg-shell shadow-lift outline-none animate-sheetUp sm:rounded-[1.75rem]`}
       >
         {/* Tiêu đề + nút đóng luôn nằm trên cùng khi cuộn nội dung dài */}
         {!hideHeader && (
-          <div className="sticky top-0 z-20 border-b border-line bg-shell/95 backdrop-blur">
-          <span className="mx-auto mt-2.5 block h-1.5 w-12 rounded-full bg-rosy-soft sm:hidden" aria-hidden="true" />
+          <div className="sticky top-0 z-20 border-b pt-2.5 sm:pt-0 border-line bg-shell/95 backdrop-blur">
+          <span className="mx-auto block h-1.5 w-12 rounded-full bg-rosy-soft sm:hidden" aria-hidden="true" />
           <div className="flex items-start justify-between gap-4 px-6 pb-4 pt-3 sm:px-8 sm:pt-6">
             <div>
               {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}

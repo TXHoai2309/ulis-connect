@@ -50,7 +50,7 @@ export default function PlayerControls({ track }) {
               type="button"
               onClick={() => setRate(r)}
               aria-pressed={rate === r}
-              className={`min-h-[36px] rounded-full px-2.5 text-sm font-semibold transition-colors ${rate === r ? 'bg-rosy-deep text-white' : 'text-cocoa-muted hover:text-cocoa'}`}
+              className={`min-h-[44px] min-w-[44px] rounded-full px-2 text-sm font-semibold transition-colors ${rate === r ? 'bg-rosy-deep text-white' : 'text-cocoa-muted hover:text-cocoa'}`}
             >
               {r}x
             </button>
