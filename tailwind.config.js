@@ -19,6 +19,10 @@ export default {
           DEFAULT: '#4A3434', // tiêu đề & chữ chính
           muted: '#6E5454', // chữ phụ (≥ 6:1 trên shell)
         },
+        danger: {
+          DEFAULT: '#B0413E', // chữ báo thiếu/sai thông tin — đỏ đất, cùng họ với coral, tương phản ≥ 5:1
+          soft: '#FDF0EE', // nền ô đang báo lỗi
+        },
         coral: '#D9776A', // chỉ cho đèn ON AIR, chấm nhấp nháy, icon phát — không dùng làm nền chữ
         line: '#EAD6CF', // viền mảnh
         paper: '#FFFBF8', // nền thẻ/giấy

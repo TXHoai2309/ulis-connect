@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Play, Pause, Mail, ArrowDown, Music2, BookOpenText, Loader2, MapPin } from 'lucide-react';
+import { Play, Pause, Mail, Music2, BookOpenText, Loader2, MapPin } from 'lucide-react';
 import { projectInfo, projectIntro } from '../data/projectData';
 import { usePlayer, formatTime } from '../lib/player';
 import { isAmbientRunning, onAmbientChange, toggleAmbient } from '../lib/ambient';
@@ -62,7 +62,7 @@ export default function Hero({ onOpenVoice }) {
       <div className="pointer-events-none absolute -right-32 -top-24 h-[30rem] w-[30rem] rounded-full bg-blush blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-40 -left-24 h-[26rem] w-[26rem] rounded-full bg-sand blur-3xl" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-4 pb-9 pt-5 sm:gap-10 sm:px-6 sm:pb-10 sm:pt-12 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-14 lg:pt-16">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-4 pb-9 pt-5 sm:gap-10 sm:px-6 sm:pb-10 sm:pt-12 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-7 lg:pt-7">
         {/* Bên trái: nội dung */}
         <div className="lg:col-span-7">
           <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-3xl border border-line bg-paper/80 px-4 py-2 shadow-soft backdrop-blur">
@@ -74,17 +74,17 @@ export default function Hero({ onOpenVoice }) {
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-cocoa-muted">A podcast space for ULIS students</span>
           </div>
 
-          <p className="mt-4 text-base font-extrabold sm:mt-6 uppercase tracking-[0.22em] text-cocoa sm:text-lg">ULIS Connect.</p>
-          <h1 className="mt-2 text-[2.65rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.4rem]">
+          <p className="mt-4 text-base font-extrabold sm:mt-6 lg:mt-5 uppercase tracking-[0.22em] text-cocoa sm:text-lg">ULIS Connect.</p>
+          <h1 className="mt-2 text-[2.65rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[3.5rem]">
             <span className="font-accent font-semibold italic text-rosy-deep">Your Voice,</span>
             <br />
             Our Connection.
           </h1>
 
-          <p className="mt-3 text-lg font-bold text-rosy-deep sm:mt-5 sm:text-xl">{projectInfo.slogan}</p>
+          <p className="mt-3 text-lg font-bold text-rosy-deep sm:mt-5 sm:text-xl lg:mt-4">{projectInfo.slogan}</p>
           <p className="mt-2 max-w-xl text-[15px] sm:mt-3 leading-relaxed text-cocoa-muted sm:text-base">{projectInfo.heroIntro}</p>
 
-          <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
+          <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3 lg:mt-6">
             <a href="#podcast" className="btn-primary !px-4 sm:!px-6">
               Khám phá các số podcast
               <Play className="hidden h-4 w-4 fill-current sm:block" />
@@ -95,13 +95,9 @@ export default function Hero({ onOpenVoice }) {
             </button>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8">
-            <a href="#about" className="hidden items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-cocoa-muted transition-colors hover:text-cocoa sm:inline-flex">
-              Cuộn để khám phá
-              <ArrowDown className="h-4 w-4 animate-bounce text-rosy-deep" />
-            </a>
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8 lg:mt-5">
             <div className="flex items-center gap-3">
-              <SoundWave active={isPlaying} bars={18} className="h-7" />
+              <SoundWave active={isPlaying} bars={18} className="h-7 lg:hidden" />
               <button
                 type="button"
                 onClick={() => setAmbientOn(toggleAmbient())}
@@ -112,13 +108,15 @@ export default function Hero({ onOpenVoice }) {
               >
                 <Music2 className="h-3.5 w-3.5" />
                 {ambientOn ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
+                {/* Máy tính: sóng âm nằm gọn trong nút, chỉ nhảy khi nhạc đang bật */}
+                <SoundWave active={isPlaying} bars={8} className="wave-static ml-1 hidden h-4 lg:flex" barClassName={ambientOn ? 'bg-white' : 'bg-rosy'} />
               </button>
             </div>
           </div>
         </div>
 
         {/* Bên phải: ảnh phòng thu trong khung vòm */}
-        <div className="relative mx-auto w-full max-w-sm sm:max-w-md lg:col-span-5 lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-sm sm:max-w-md lg:col-span-5 lg:mr-6 lg:max-w-[min(24rem,52vh)]">
           <div className="relative aspect-[4/5] max-h-[19rem] w-full overflow-hidden rounded-t-full rounded-b-[2.5rem] border-[6px] border-paper shadow-lift sm:max-h-none">
             <img src="./assets/hero-mic.webp" alt="Micro thu âm podcast trên nền vàng be ấm áp" className="h-full w-full object-cover" fetchpriority="high" />
             <div className="absolute inset-0 bg-gradient-to-t from-cocoa/30 via-transparent to-rosy/10" aria-hidden="true" />
@@ -141,7 +139,7 @@ export default function Hero({ onOpenVoice }) {
       </div>
 
       {/* Miêu tả dự án (thay cho thanh phát "Số 01" — khách xác nhận 11/12) */}
-      <div className="relative mx-auto max-w-6xl px-4 pb-10 sm:px-6 lg:px-8 lg:pb-14">
+      <div className="relative mx-auto max-w-6xl px-4 pb-10 sm:px-6 lg:px-8 lg:pb-10">
         <div className="card flex flex-col gap-4 p-4 sm:p-5 md:flex-row md:items-center md:gap-6">
           <div className="flex min-w-0 items-center gap-3.5 md:w-[42%]">
             <img src={projectIntro.coverImg} alt="Nhóm 14 thực hiện dự án ULIS Connect" className="h-14 w-14 shrink-0 rounded-2xl object-cover" loading="lazy" />

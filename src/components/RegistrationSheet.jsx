@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { CalendarHeart, CheckCircle2, Info, Loader2, Send } from 'lucide-react';
 import Sheet from './ui/Sheet';
+import FieldError, { ErrorSummary } from './ui/FieldError';
 import { useFormSheet } from '../lib/useFormSheet';
 import { isEmail, isPhone } from '../lib/validate';
 import { focusField } from '../lib/focusField';
@@ -30,7 +31,17 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, defaultActivity]);
 
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
+  const set = (k) => (e) => {
+    const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    setForm((f) => ({ ...f, [k]: value }));
+    // điền lại ô nào thì báo lỗi của ô đó tắt ngay
+    setErrors((prev) => {
+      if (!prev[k]) return prev;
+      const next = { ...prev };
+      delete next[k];
+      return next;
+    });
+  };
 
   const validate = () => {
     const e = {};
@@ -87,7 +98,7 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
           </button>
         </div>
       ) : (
-        <form onSubmit={onSubmit} noValidate className="space-y-4">
+        <form onSubmit={onSubmit} noValidate className="space-y-4 lg:space-y-3.5">
           <p className="text-[15px] text-cocoa-muted">Trải nghiệm thu âm tại Tầng 3 – Tòa A6, tham dự talkshow, hoặc gửi câu chuyện của bạn lên sóng.</p>
 
           <div>
@@ -95,7 +106,7 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
               Họ và tên <span className="text-rosy-deep">*</span>
             </label>
             <input id="reg-name" className="field" value={form.fullName} onChange={set('fullName')} placeholder="VD: Nguyễn Minh Anh" autoComplete="name" aria-invalid={!!errors.fullName} />
-            {errors.fullName && <p className="mt-1 text-sm text-rosy-deep">{errors.fullName}</p>}
+            <FieldError>{errors.fullName}</FieldError>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -113,8 +124,8 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
               <label htmlFor="reg-contact" className="field-label">
                 Email hoặc SĐT <span className="text-rosy-deep">*</span>
               </label>
-              <input id="reg-contact" className="field" value={form.contact} onChange={set('contact')} placeholder="ten@vnu.edu.vn hoặc 0912 345 678" autoComplete="email" aria-invalid={!!errors.contact} />
-              {errors.contact && <p className="mt-1 text-sm text-rosy-deep">{errors.contact}</p>}
+              <input id="reg-contact" className="field" value={form.contact} onChange={set('contact')} placeholder="Email hoặc số điện thoại" autoComplete="email" aria-invalid={!!errors.contact} />
+              <FieldError>{errors.contact}</FieldError>
             </div>
           </div>
 
@@ -139,15 +150,16 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
           {/* Bẫy máy spam: người thật không thấy ô này */}
           <input type="text" name="website" value={form.website} onChange={set('website')} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-          <label className="flex cursor-pointer items-start gap-3 text-sm text-cocoa">
-            <input id="reg-consent" type="checkbox" checked={form.consent} onChange={set('consent')} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
+          <label className={`flex cursor-pointer items-start gap-3 rounded-xl text-sm text-cocoa ${errors.consent ? '-mx-3 bg-danger-soft p-3 ring-1 ring-danger' : ''}`}>
+            <input id="reg-consent" aria-invalid={!!errors.consent} type="checkbox" checked={form.consent} onChange={set('consent')} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
             <span>Mình đồng ý để Nhóm 14 dùng thông tin trên <strong className="font-semibold">chỉ để liên hệ</strong> sắp xếp hoạt động. <span className="text-rosy-deep">*</span></span>
           </label>
-          {errors.consent && <p className="-mt-2 text-sm text-rosy-deep">{errors.consent}</p>}
+          <FieldError className="!mt-1">{errors.consent}</FieldError>
 
-          <div className="sheet-footer -mx-6 -mb-6 px-6 sm:-mx-8 sm:-mb-8 sm:px-8">
+          <div className="sheet-footer -mx-6 -mb-6 px-6 sm:-mx-8 sm:-mb-8 sm:px-8 lg:-mb-6">
+            <ErrorSummary count={Object.keys(errors).length} />
             {status === 'error' && <p className="mb-2 rounded-xl bg-sand px-3 py-2 text-sm text-cocoa" role="alert">{errorText}</p>}
-            <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70">
+            <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70 lg:!py-2.5">
               {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               {status === 'sending' ? 'Đang gửi…' : 'Xác nhận đăng ký'}
             </button>

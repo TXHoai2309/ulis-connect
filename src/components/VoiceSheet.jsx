@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Lock, Loader2, Send, Mail, Info } from 'lucide-react';
 import Sheet from './ui/Sheet';
 import SupportBox from './SupportBox';
+import FieldError, { ErrorSummary } from './ui/FieldError';
 import { useFormSheet } from '../lib/useFormSheet';
 import { isEmail } from '../lib/validate';
 import { focusField } from '../lib/focusField';
@@ -62,7 +63,16 @@ export default function VoiceSheet({ open, onClose }) {
     };
   }, [finished]);
 
-  const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+  const set = (k, v) => {
+    setForm((f) => ({ ...f, [k]: v }));
+    // điền lại ô nào thì báo lỗi của ô đó tắt ngay
+    setErrors((e) => {
+      if (!e[k]) return e;
+      const next = { ...e };
+      delete next[k];
+      return next;
+    });
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -118,7 +128,7 @@ export default function VoiceSheet({ open, onClose }) {
           </div>
         </div>
       ) : (
-        <form onSubmit={onSubmit} noValidate className="space-y-5">
+        <form onSubmit={onSubmit} noValidate className="space-y-5 lg:space-y-4">
           <p className="text-[15px] leading-relaxed text-cocoa-muted">
             Nơi mọi tâm sự đều sẵn sàng được lắng nghe. Đừng ngần ngại chia sẻ bất cứ điều gì đang khiến mình băn khoăn, những câu hỏi chưa có lời giải đáp với chúng mình nhé!
           </p>
@@ -132,7 +142,7 @@ export default function VoiceSheet({ open, onClose }) {
                   type="button"
                   onClick={() => set('type', t)}
                   aria-pressed={form.type === t}
-                  className={`min-h-[44px] rounded-2xl border text-sm font-semibold transition-colors ${form.type === t ? 'border-rosy-deep bg-rosy-deep text-white' : 'border-line bg-white text-cocoa hover:border-rosy'}`}
+                  className={`min-h-[44px] rounded-2xl border text-sm font-semibold lg:min-h-[40px] transition-colors ${form.type === t ? 'border-rosy-deep bg-rosy-deep text-white' : 'border-line bg-white text-cocoa hover:border-rosy'}`}
                 >
                   {t}
                 </button>
@@ -149,7 +159,7 @@ export default function VoiceSheet({ open, onClose }) {
                   type="button"
                   onClick={() => set('topic', t)}
                   aria-pressed={form.topic === t}
-                  className={`min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors ${form.topic === t ? 'border-rosy-deep bg-blush text-cocoa' : 'border-line bg-white text-cocoa-muted hover:border-rosy'}`}
+                  className={`min-h-[40px] rounded-full border px-4 lg:min-h-[36px] text-sm font-medium transition-colors ${form.topic === t ? 'border-rosy-deep bg-blush text-cocoa' : 'border-line bg-white text-cocoa-muted hover:border-rosy'}`}
                 >
                   {t}
                 </button>
@@ -168,13 +178,13 @@ export default function VoiceSheet({ open, onClose }) {
               id="voice-content"
               rows={5}
               maxLength={4000}
-              className="field resize-y"
+              className="field resize-y lg:h-28"
               value={form.content}
               onChange={(e) => set('content', e.target.value)}
               placeholder="Hãy viết điều bạn muốn nói…"
               aria-invalid={!!errors.content}
             />
-            {errors.content && <p className="mt-1 text-sm text-rosy-deep">{errors.content}</p>}
+            <FieldError>{errors.content}</FieldError>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -187,7 +197,7 @@ export default function VoiceSheet({ open, onClose }) {
                     type="button"
                     onClick={() => set('identity', o)}
                     aria-pressed={form.identity === o}
-                    className={`min-h-[44px] rounded-2xl border text-sm font-semibold transition-colors ${form.identity === o ? 'border-rosy-deep bg-blush text-cocoa' : 'border-line bg-white text-cocoa-muted hover:border-rosy'}`}
+                    className={`min-h-[44px] rounded-2xl border text-sm font-semibold lg:min-h-[40px] transition-colors ${form.identity === o ? 'border-rosy-deep bg-blush text-cocoa' : 'border-line bg-white text-cocoa-muted hover:border-rosy'}`}
                   >
                     {o}
                   </button>
@@ -213,19 +223,19 @@ export default function VoiceSheet({ open, onClose }) {
               Email <span className="font-normal text-cocoa-muted">(không bắt buộc)</span>
             </label>
             <input id="voice-email" type="email" className="field" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="ten@vnu.edu.vn" autoComplete="email" inputMode="email" aria-describedby="voice-email-note" aria-invalid={!!errors.email} />
-            {errors.email && <p className="mt-1 text-sm text-rosy-deep">{errors.email}</p>}
+            <FieldError>{errors.email}</FieldError>
             <p id="voice-email-note" className="mt-1 text-xs text-cocoa-muted">Chỉ để lại nếu bạn muốn nhóm trả lời. Nhóm dùng email này để phản hồi lá thư, không dùng vào việc khác.</p>
           </div>
 
           <input type="text" name="website" value={form.website} onChange={(e) => set('website', e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-          <label className="flex cursor-pointer items-start gap-3 text-sm text-cocoa">
-            <input id="voice-consent" type="checkbox" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
+          <label className={`flex cursor-pointer items-start gap-3 rounded-xl text-sm text-cocoa ${errors.consent ? '-mx-3 bg-danger-soft p-3 ring-1 ring-danger' : ''}`}>
+            <input id="voice-consent" aria-invalid={!!errors.consent} type="checkbox" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
             <span>
               Mình đồng ý để nhóm ULIS Connect <strong className="font-semibold">đọc</strong> lá thư này. <span className="text-rosy-deep">*</span>
             </span>
           </label>
-          {errors.consent && <p className="!mt-1 text-sm text-rosy-deep">{errors.consent}</p>}
+          <FieldError className="!mt-1">{errors.consent}</FieldError>
           <label className="!mt-3 flex cursor-pointer items-start gap-3 text-sm text-cocoa">
             <input id="voice-story" type="checkbox" checked={form.allowStory} onChange={(e) => set('allowStory', e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
             <span>
@@ -235,8 +245,9 @@ export default function VoiceSheet({ open, onClose }) {
 
           {/* Nút gửi luôn trong tầm nhìn khi form dài */}
           <div className="sheet-footer -mx-6 px-6 sm:-mx-8 sm:px-8">
+            <ErrorSummary count={Object.keys(errors).length} />
             {status === 'error' && <p className="mb-2 rounded-xl bg-sand px-3 py-2 text-sm text-cocoa" role="alert">{errorText}</p>}
-            <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70">
+            <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70 lg:!py-2.5">
               {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               {status === 'sending' ? 'Đang gửi…' : 'Bỏ thư vào hòm'}
             </button>

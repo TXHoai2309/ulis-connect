@@ -12,7 +12,7 @@ const SIZES = {
   xl: 'sm:max-w-4xl',
 };
 
-export default function Sheet({ open, onClose, title, eyebrow, children, size = 'md', bodyClassName = 'p-6 sm:p-8', hideHeader = false, scrollKey }) {
+export default function Sheet({ open, onClose, title, eyebrow, children, size = 'md', bodyClassName = 'p-6 sm:p-8 lg:py-6', hideHeader = false, scrollKey }) {
   const panelRef = useRef(null);
   const titleId = useId();
 
@@ -80,7 +80,7 @@ export default function Sheet({ open, onClose, title, eyebrow, children, size = 
         {!hideHeader && (
           <div className="sticky top-0 z-20 border-b pt-2.5 sm:pt-0 border-line bg-shell/95 backdrop-blur">
           <span className="mx-auto block h-1.5 w-12 rounded-full bg-rosy-soft sm:hidden" aria-hidden="true" />
-          <div className="flex items-start justify-between gap-4 px-6 pb-4 pt-3 sm:px-8 sm:pt-6">
+          <div className="flex items-start justify-between gap-4 px-6 pb-4 pt-3 sm:px-8 sm:pt-6 lg:pb-3 lg:pt-5">
             <div>
               {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
               {title && (
