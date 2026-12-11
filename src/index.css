@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ULIS Connect — nền sáng Seashell, chữ Be Vietnam Pro. Xem SPEC.md §5. */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-shell font-sans text-cocoa;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-cocoa;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: rgba(188, 143, 143, 0.35);
+    color: #4a3434;
+  }
+
+  input, textarea, select {
+    caret-color: #8a5a5a;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #8a5a5a;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  [data-tabular-nums] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Nhãn nhỏ phía trên tiêu đề mỗi phần */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-rosy-deep;
+  }
+
+  .section-title {
+    @apply font-display font-bold tracking-tight text-cocoa text-[1.9rem] leading-[1.15] sm:text-4xl lg:text-[2.6rem];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-rosy-deep px-6 py-3.5 text-sm font-semibold text-white shadow-button transition-all duration-200 hover:bg-rosy-ink active:scale-[0.97] min-h-[44px];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-rosy/60 bg-paper/70 px-6 py-3.5 text-sm font-semibold text-rosy-deep backdrop-blur transition-all duration-200 hover:border-rosy-deep hover:bg-paper active:scale-[0.97] min-h-[44px];
+  }
+
+  .card {
+    @apply rounded-3xl border border-line bg-paper shadow-soft;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-[15px] text-cocoa placeholder:text-cocoa-muted/70 transition-colors focus:border-rosy-deep focus:outline-none focus:ring-2 focus:ring-rosy/25;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-cocoa;
+  }
+
+  /* Thẻ bấm được để mở cửa sổ nhỏ ("Ấn vào mỗi mục ra 1 TAB nhỏ") */
+  .tappable {
+    @apply cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-card;
+  }
+}
+
+/* Lớp nhiễu giấy rất nhẹ cho cảm giác ấm, thủ công */
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.4 0 0 0 0 0.4 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Nền vải lanh sáng cho Connection Wall */
+.linen {
+  background-color: #f5e8d0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(138, 90, 90, 0.045) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(138, 90, 90, 0.04) 0 1px, transparent 1px 5px);
+}
+
+/* Băng dính washi trên giấy note / polaroid */
+.washi {
+  background: rgba(232, 207, 203, 0.85);
+  box-shadow: 0 1px 2px rgba(74, 52, 52, 0.12);
+}
+
+/* Ghim tròn trên giấy note */
+.pin {
+  background: radial-gradient(circle at 35% 30%, #f1a99f 0 25%, #d9776a 55%, #a65449 100%);
+  box-shadow: 0 3px 4px rgba(74, 52, 52, 0.35);
+}
+
+/* Sóng âm */
+@keyframes soundWaveBar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.sound-bar {
+  transform-origin: bottom;
+  animation: soundWaveBar 1.1s ease-in-out infinite;
+}
+.sound-bar-idle {
+  transform-origin: bottom;
+  transform: scaleY(0.35);
+  transition: transform 0.3s ease;
+}
+
+/* Hiện dần khi cuộn tới */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Thanh trượt (range) dùng chung cho trình phát */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #8a5a5a var(--progress, 0%), #e8cfcb var(--progress, 0%));
+  cursor: pointer;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid #8a5a5a;
+  box-shadow: 0 1px 3px rgba(74, 52, 52, 0.3);
+}
+.range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid #8a5a5a;
+}
+.range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Thanh cuộn */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f6e4de; }
+::-webkit-scrollbar-thumb { background: #bc8f8f; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #8a5a5a; }
+
+/* Vuốt ngang trên điện thoại */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.snap-row::-webkit-scrollbar { display: none; }
+.snap-row > * { scroll-snap-align: start; }
+
+/* Máy bật "giảm chuyển động" → tắt mọi hiệu ứng */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

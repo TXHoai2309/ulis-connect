@@ -1,0 +1,225 @@
+import React, { useEffect } from 'react';
+import { Play, Pause, Share2, CalendarDays, ArrowRight, Loader2, Sparkles } from 'lucide-react';
+import { podcastEpisodes } from '../data/projectData';
+import { siteConfig } from '../config';
+import { usePlayer } from '../lib/player';
+import { trackEvent } from '../lib/analytics';
+import SoundWave from './ui/SoundWave';
+import Sheet from './ui/Sheet';
+import PlayerControls from './PlayerControls';
+
+const epHash = (ep) => `#so-${ep.episodeNumber}`;
+
+function PlayButton({ ep, size = 'md' }) {
+  const { playTrack, isCurrent, isPlaying, isLoading } = usePlayer();
+  const current = isCurrent(ep);
+  const playing = current && isPlaying;
+  const dim = size === 'lg' ? 'h-14 w-14' : 'h-12 w-12';
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        playTrack(ep);
+      }}
+      className={`grid ${dim} shrink-0 place-items-center rounded-full shadow-button transition-transform active:scale-95 ${ep.audio ? 'bg-rosy-deep text-white hover:bg-rosy-ink' : 'bg-paper text-rosy-deep ring-1 ring-rosy/50'}`}
+      aria-label={playing ? `Tạm dừng Số ${ep.episodeNumber}` : `Nghe Số ${ep.episodeNumber}`}
+    >
+      {current && isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : playing ? <Pause className="h-5 w-5 fill-current" /> : <Play className="ml-0.5 h-5 w-5 fill-current" />}
+    </button>
+  );
+}
+
+function StatusPill({ ep }) {
+  return ep.audio ? (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-coral/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rosy-deep">
+      <span className="h-1.5 w-1.5 rounded-full bg-coral animate-onair" />
+      On Air
+    </span>
+  ) : (
+    <span className="inline-flex items-center rounded-full bg-paper/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cocoa-muted">Sắp lên sóng</span>
+  );
+}
+
+export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
+  const { isCurrent, isPlaying, notify } = usePlayer();
+  const featured = podcastEpisodes.find((e) => e.isFeatured) || podcastEpisodes[0];
+  const others = podcastEpisodes.filter((e) => e.id !== featured.id);
+
+  // Mở thẳng một tập khi link chia sẻ có dạng ...#so-02
+  useEffect(() => {
+    const match = podcastEpisodes.find((ep) => window.location.hash === epHash(ep));
+    if (match) {
+      setDetailEpisode(match);
+      setTimeout(() => document.getElementById('podcast')?.scrollIntoView(), 50);
+    }
+  }, [setDetailEpisode]);
+
+  const share = async (ep) => {
+    const url = `${siteConfig.siteUrl}${epHash(ep)}`;
+    const text = `ULIS Connect · Số ${ep.episodeNumber}: ${ep.title}`;
+    trackEvent(`chia-se-so-${ep.episodeNumber}`, `Chia sẻ Số ${ep.episodeNumber}`);
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: text, url });
+        return;
+      }
+      await navigator.clipboard.writeText(`${text} — ${url}`);
+      notify('Đã sao chép liên kết — dán vào Zalo hoặc Messenger để chia sẻ nhé!');
+    } catch {
+      // người dùng tự huỷ chia sẻ
+    }
+  };
+
+  const featuredPlaying = isCurrent(featured) && isPlaying;
+
+  return (
+    <section id="podcast" className="relative bg-blush py-14 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="reveal mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow">
+              <span className="h-2 w-2 rounded-full bg-coral animate-onair" />
+              Các số Podcast
+            </p>
+            <h2 className="section-title mt-3">THE PODCAST ROOM</h2>
+            <p className="mt-3 max-w-2xl text-base text-cocoa-muted">Những câu chuyện gần gũi, những tâm tư chưa từng được kể.</p>
+          </div>
+          <SoundWave active={isPlaying} bars={20} className="h-9" barClassName="bg-rosy" />
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-12">
+          {/* Số 01 — tập nổi bật nhất */}
+          <article
+            role="button"
+            tabIndex={0}
+            onClick={() => setDetailEpisode(featured)}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setDetailEpisode(featured))}
+            className="card tappable reveal group overflow-hidden lg:col-span-7"
+          >
+            <div className="relative px-5 pt-5 sm:px-7 sm:pt-7">
+              <div className="relative">
+                {/* Đĩa than ló ra phía sau, quay khi đang phát */}
+                <div
+                  className={`absolute -right-3 top-1/2 hidden h-[78%] aspect-square -translate-y-1/2 rounded-full shadow-soft sm:block ${featuredPlaying ? 'animate-spinSlow' : ''}`}
+                  style={{ backgroundImage: 'repeating-radial-gradient(circle, #4a3434 0 2px, #5c4242 2px 4px)' }}
+                  aria-hidden="true"
+                >
+                  <span className="absolute left-1/2 top-1/2 h-1/3 w-1/3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-rosy" />
+                </div>
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl sm:w-[88%]">
+                  <img src={featured.coverImg} alt={featured.title} className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${featured.imgPos || ''}`} loading="lazy" />
+                  <div className="absolute left-3 top-3 flex flex-wrap gap-2">
+                    <span className="rounded-full bg-rosy-deep px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Số 01 · Tập nổi bật</span>
+                    <StatusPill ep={featured} />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="p-5 sm:p-7">
+              <p className="text-sm font-semibold text-rosy-deep">{featured.theme}</p>
+              <h3 className="mt-1.5 text-2xl font-bold leading-snug sm:text-[1.7rem]">{featured.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-cocoa-muted">{featured.description}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <PlayButton ep={featured} size="lg" />
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setDetailEpisode(featured);
+                  }}
+                  className="btn-ghost !py-3"
+                >
+                  Chi tiết tập
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <span className="inline-flex items-center gap-1.5 text-sm text-cocoa-muted">
+                  <CalendarDays className="h-4 w-4" />
+                  {featured.releaseDate}
+                </span>
+              </div>
+            </div>
+          </article>
+
+          {/* Số 02 – 04 */}
+          <div className="snap-row -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 lg:col-span-5 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
+            {others.map((ep) => (
+              <article
+                key={ep.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => setDetailEpisode(ep)}
+                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setDetailEpisode(ep))}
+                className={`card tappable reveal group w-[17rem] shrink-0 overflow-hidden sm:w-80 lg:flex lg:w-auto lg:flex-1 lg:items-center lg:gap-4 lg:p-4 ${isCurrent(ep) ? 'ring-2 ring-rosy-deep' : ''}`}
+              >
+                <div className="relative aspect-[16/10] overflow-hidden lg:aspect-square lg:w-28 lg:shrink-0 lg:rounded-2xl">
+                  <img src={ep.coverImg} alt={ep.title} className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${ep.imgPos || ''}`} loading="lazy" />
+                  <span className="absolute left-2 top-2 rounded-full bg-rosy-deep px-2.5 py-0.5 text-xs font-bold text-white lg:hidden">{ep.badge}</span>
+                </div>
+                <div className="flex flex-1 items-start gap-3 p-4 lg:p-0">
+                  <div className="min-w-0 flex-1">
+                    <p className="hidden text-xs font-bold uppercase tracking-wider text-rosy-deep lg:block">{ep.badge}</p>
+                    <h3 className="text-base font-bold leading-snug">{ep.title}</h3>
+                    <p className="mt-1 text-sm text-cocoa-muted">{ep.theme}</p>
+                    <div className="mt-2">
+                      <StatusPill ep={ep} />
+                    </div>
+                  </div>
+                  <PlayButton ep={ep} />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+        <p className="mt-2 text-xs text-cocoa-muted lg:hidden">← Vuốt ngang để xem các số tiếp theo →</p>
+      </div>
+
+      {/* Cửa sổ chi tiết tập: ảnh bìa, tên, mô tả, thanh phát, chia sẻ */}
+      <Sheet open={!!detailEpisode} onClose={() => setDetailEpisode(null)} hideHeader size="lg" bodyClassName="">
+        {detailEpisode && (
+          <div>
+            <div className="relative aspect-[16/8] overflow-hidden">
+              <img src={detailEpisode.coverImg} alt={detailEpisode.title} className={`h-full w-full object-cover ${detailEpisode.imgPos || ''}`} />
+              <div className="absolute inset-0 bg-gradient-to-t from-cocoa/80 via-cocoa/20 to-transparent" />
+              <div className="absolute bottom-4 left-5 right-5 sm:bottom-6 sm:left-8 sm:right-8">
+                <div className="mb-2 flex flex-wrap gap-2">
+                  <span className="rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-rosy-deep">{detailEpisode.badge}</span>
+                  <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{detailEpisode.theme}</span>
+                </div>
+                <h3 className="text-2xl font-bold leading-snug text-white sm:text-3xl">{detailEpisode.title}</h3>
+              </div>
+            </div>
+            <div className="space-y-6 p-6 sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 text-sm text-cocoa-muted">
+                  <CalendarDays className="h-4 w-4" />
+                  Phát sóng: {detailEpisode.releaseDate}
+                </span>
+                <button type="button" onClick={() => share(detailEpisode)} className="btn-ghost !px-4 !py-2.5">
+                  <Share2 className="h-4 w-4" />
+                  Chia sẻ tập này
+                </button>
+              </div>
+              <PlayerControls track={detailEpisode} />
+              <p className="text-[15px] leading-relaxed text-cocoa">{detailEpisode.description}</p>
+              <div>
+                <p className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-rosy-deep">
+                  <Sparkles className="h-4 w-4" />
+                  Trong số này
+                </p>
+                <ul className="grid gap-2.5 sm:grid-cols-3">
+                  {detailEpisode.points.map((p, i) => (
+                    <li key={p} className="flex gap-2.5 rounded-2xl bg-blush/60 p-3.5 text-sm leading-snug text-cocoa">
+                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-rosy-deep text-xs font-bold text-white">{i + 1}</span>
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
+      </Sheet>
+    </section>
+  );
+}

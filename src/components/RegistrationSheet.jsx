@@ -1,0 +1,155 @@
+// Form Đăng ký tham gia hoạt động — tiêu chí chấm điểm số 7 (SPEC §6.6b).
+// Dữ liệu → Google Sheet, tab "Đăng ký". Không hỏi MSSV.
+import React, { useEffect, useState } from 'react';
+import { CalendarHeart, CheckCircle2, Loader2, Send } from 'lucide-react';
+import Sheet from './ui/Sheet';
+import { submitForm } from '../lib/forms';
+import { trackEvent } from '../lib/analytics';
+import { facultyOptions, registrationOptions } from '../data/projectData';
+
+const empty = { fullName: '', faculty: facultyOptions[0], contact: '', activity: registrationOptions[0], note: '', consent: false, website: '' };
+
+export default function RegistrationSheet({ open, onClose, defaultActivity }) {
+  const [form, setForm] = useState(empty);
+  const [status, setStatus] = useState('idle'); // idle | sending | done | error
+  const [demo, setDemo] = useState(false);
+  const [errors, setErrors] = useState({});
+
+  // Mở từ thẻ Talkshow → chọn sẵn hoạt động tương ứng
+  useEffect(() => {
+    if (open && defaultActivity && status === 'idle') setForm((f) => ({ ...f, activity: defaultActivity }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, defaultActivity]);
+
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
+
+  const close = () => {
+    onClose();
+    setTimeout(() => {
+      setStatus('idle');
+      setErrors({});
+      setForm({ ...empty, activity: defaultActivity || registrationOptions[0] });
+    }, 300);
+  };
+
+  const validate = () => {
+    const e = {};
+    if (!form.fullName.trim()) e.fullName = 'Bạn cho nhóm xin họ tên nhé.';
+    if (!form.contact.trim()) e.contact = 'Cần email hoặc số điện thoại để nhóm liên hệ xác nhận.';
+    else if (!/@/.test(form.contact) && !/^[0-9+\s.]{8,15}$/.test(form.contact.trim())) e.contact = 'Email hoặc số điện thoại chưa đúng định dạng.';
+    if (!form.consent) e.consent = 'Bạn cần đồng ý để nhóm liên hệ lại.';
+    setErrors(e);
+    return !Object.keys(e).length;
+  };
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    if (form.website) return; // chặn máy spam
+    if (!validate()) return;
+    setStatus('sending');
+    const res = await submitForm('dang-ky', {
+      hoTen: form.fullName.trim(),
+      khoa: form.faculty,
+      lienHe: form.contact.trim(),
+      hoatDong: form.activity,
+      ghiChu: form.note.trim(),
+    });
+    if (res.ok) {
+      setDemo(!!res.demo);
+      setStatus('done');
+      trackEvent('dang-ky-tham-gia', 'Gửi form đăng ký');
+    } else {
+      setStatus('error');
+    }
+  };
+
+  return (
+    <Sheet open={open} onClose={close} eyebrow="Đăng ký tham gia hoạt động" title="Ghé phòng thu cùng ULIS Connect" size="md">
+      {status === 'done' ? (
+        <div className="py-4 text-center">
+          <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-blush text-rosy-deep">
+            <CheckCircle2 className="h-8 w-8" />
+          </span>
+          <h4 className="mt-5 text-2xl font-bold">Đăng ký thành công!</h4>
+          <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-cocoa-muted">
+            Cảm ơn <strong className="text-cocoa">{form.fullName}</strong>. Nhóm 14 đã ghi nhận đăng ký <em>{form.activity}</em> và sẽ liên hệ xác nhận qua <strong className="text-cocoa">{form.contact}</strong>.
+          </p>
+          {demo && <p className="mx-auto mt-4 max-w-sm rounded-xl bg-sand px-3 py-2 text-xs text-cocoa">Bản demo: form chưa nối Google Sheet nên dữ liệu chưa được gửi đi.</p>}
+          <button type="button" onClick={close} className="btn-primary mt-6">
+            Hoàn tất
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={onSubmit} noValidate className="space-y-4">
+          <p className="text-[15px] text-cocoa-muted">Trải nghiệm thu âm tại Tầng 3 – Tòa A6, tham dự talkshow, hoặc gửi câu chuyện của bạn lên sóng.</p>
+
+          <div>
+            <label htmlFor="reg-name" className="field-label">
+              Họ và tên <span className="text-rosy-deep">*</span>
+            </label>
+            <input id="reg-name" className="field" value={form.fullName} onChange={set('fullName')} placeholder="VD: Nguyễn Minh Anh" autoComplete="name" aria-invalid={!!errors.fullName} />
+            {errors.fullName && <p className="mt-1 text-sm text-rosy-deep">{errors.fullName}</p>}
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="reg-faculty" className="field-label">
+                Khoa / Ngành
+              </label>
+              <select id="reg-faculty" className="field" value={form.faculty} onChange={set('faculty')}>
+                {facultyOptions.map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="reg-contact" className="field-label">
+                Email hoặc SĐT <span className="text-rosy-deep">*</span>
+              </label>
+              <input id="reg-contact" className="field" value={form.contact} onChange={set('contact')} placeholder="ten@vnu.edu.vn" autoComplete="email" aria-invalid={!!errors.contact} />
+              {errors.contact && <p className="mt-1 text-sm text-rosy-deep">{errors.contact}</p>}
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="reg-activity" className="field-label">
+              Hoạt động muốn tham gia
+            </label>
+            <select id="reg-activity" className="field" value={form.activity} onChange={set('activity')}>
+              {registrationOptions.map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="reg-note" className="field-label">
+              Ghi chú <span className="font-normal text-cocoa-muted">(không bắt buộc)</span>
+            </label>
+            <textarea id="reg-note" rows={3} className="field resize-y" value={form.note} onChange={set('note')} placeholder="Khung giờ bạn rảnh, chủ đề bạn muốn chia sẻ…" />
+          </div>
+
+          {/* Bẫy máy spam: người thật không thấy ô này */}
+          <input type="text" name="website" value={form.website} onChange={set('website')} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+          <label className="flex cursor-pointer items-start gap-3 text-sm text-cocoa">
+            <input type="checkbox" checked={form.consent} onChange={set('consent')} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
+            <span>Mình đồng ý để Nhóm 14 dùng thông tin trên để liên hệ sắp xếp hoạt động.</span>
+          </label>
+          {errors.consent && <p className="-mt-2 text-sm text-rosy-deep">{errors.consent}</p>}
+
+          {status === 'error' && <p className="rounded-xl bg-sand px-3 py-2 text-sm text-cocoa">Chưa gửi được, có thể do mạng. Bạn thử lại sau ít phút nhé.</p>}
+
+          <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70">
+            {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+            {status === 'sending' ? 'Đang gửi…' : 'Xác nhận đăng ký'}
+          </button>
+          <p className="flex items-center justify-center gap-1.5 text-xs text-cocoa-muted">
+            <CalendarHeart className="h-3.5 w-3.5" />
+            Nhóm sẽ liên hệ xác nhận lịch trong vài ngày.
+          </p>
+        </form>
+      )}
+    </Sheet>
+  );
+}
