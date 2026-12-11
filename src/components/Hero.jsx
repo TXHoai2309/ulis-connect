@@ -120,7 +120,7 @@ export default function Hero({ onOpenVoice }) {
         {/* Bên phải: ảnh phòng thu trong khung vòm */}
         <div className="relative mx-auto w-full max-w-sm sm:max-w-md lg:col-span-5 lg:max-w-none">
           <div className="relative aspect-[4/5] max-h-[19rem] w-full overflow-hidden rounded-t-full rounded-b-[2.5rem] border-[6px] border-paper shadow-lift sm:max-h-none">
-            <img src="./assets/hero-studio.webp" alt="Góc phòng thu podcast ấm cúng với micro và tai nghe" className="h-full w-full object-cover object-[60%_center]" fetchpriority="high" />
+            <img src="./assets/hero-mic.webp" alt="Micro thu âm podcast trên nền vàng be ấm áp" className="h-full w-full object-cover" fetchpriority="high" />
             <div className="absolute inset-0 bg-gradient-to-t from-cocoa/30 via-transparent to-rosy/10" aria-hidden="true" />
           </div>
 

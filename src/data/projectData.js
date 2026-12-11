@@ -309,7 +309,7 @@ export const activities = [
     title: 'Trải nghiệm phòng thu Podcast',
     time: 'Theo lịch hẹn — đăng ký trước để nhóm sắp xếp',
     venue: 'Tầng 3 – Tòa A6, Trường Đại học Ngoại ngữ – ĐHQGHN',
-    img: './assets/moment-3.webp',
+    img: './assets/studio-talk.webp',
     description: 'Ngồi trước micro, kể câu chuyện của chính bạn hoặc cùng nhóm thu một đoạn chia sẻ ngắn.',
   },
 ];

@@ -7,8 +7,8 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const W = 1200;
 const H = 630;
 
-const photo = await sharp(path.join(ROOT, 'public/assets/hero-studio.webp'))
-  .resize(470, 560, { fit: 'cover', position: 'right' })
+const photo = await sharp(path.join(ROOT, 'public/assets/hero-mic.webp'))
+  .resize(470, 560, { fit: 'cover', position: 'centre' })
   .toBuffer();
 const mask = Buffer.from(
   `<svg width="470" height="560"><path d="M0 235 A235 235 0 0 1 470 235 L470 520 Q470 560 430 560 L40 560 Q0 560 0 520 Z" fill="#fff"/></svg>`

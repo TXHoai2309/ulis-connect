@@ -28,13 +28,13 @@ const members = [
 
 // Ảnh cũ của web: chỉ nén lại (giữ tỉ lệ), giới hạn chiều rộng.
 const oldImages = [
-  ['hero_studio.jpg', 'hero-studio.webp', 1600],
   ['ulis_ep1.jpg', 'ep1.webp', 1100],
   ['ulis_ep2.jpg', 'ep2.webp', 1100],
   ['ulis_ep3.jpg', 'ep3.webp', 1100],
   ['ulis_ep4.jpg', 'ep4.webp', 1100],
-  ['ulis_moment_3.jpg', 'moment-3.webp', 900],
   ['ulis_talkshow.jpg', 'talkshow.webp', 1000],
+  // Ảnh Unsplash (giấy phép miễn phí, dùng thương mại được) — anh chọn 11/12/2026
+  ['unsplash-PdKvBaN44UM-phong-thu-sang.jpg', 'studio-talk.webp', 1100], // thẻ "Trải nghiệm phòng thu"
   ['survey_pressure.png', 'survey-pressure.webp', 1200],
   ['survey_causes.png', 'survey-causes.webp', 1200],
   ['survey_listening_need.png', 'survey-listening-need.webp', 1400],
@@ -58,6 +58,19 @@ async function run() {
       .webp({ quality: 80 })
       .toFile(out);
     console.log(`✓ team/${m.out}  ${kb(out)}`);
+  }
+
+  // Ảnh đầu trang: micro trên nền vàng be (Unsplash DjGSoA8ubzo), cắt dọc 4:5 quanh micro cho khung vòm
+  const heroSrc = path.join(SRC_OLD, 'unsplash-DjGSoA8ubzo-micro-vang-be.jpg');
+  if (fs.existsSync(heroSrc)) {
+    const out = path.join(OUT, 'hero-mic.webp');
+    await sharp(heroSrc)
+      .rotate()
+      .extract({ left: 860, top: 0, width: 1066, height: 1333 })
+      .resize(880, 1100)
+      .webp({ quality: 80 })
+      .toFile(out);
+    console.log(`✓ hero-mic.webp  ${kb(out)}`);
   }
 
   // Ảnh tập thể: cắt bỏ phần sân trống phía dưới, giữ 7 bạn + chữ ULIS (tỉ lệ 4:3)
