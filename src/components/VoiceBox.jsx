@@ -1,5 +1,5 @@
 // Phần "HÒM THƯ LẮNG NGHE" (file Ý kiến, Section 6): hình hòm thư một bên, form viết thư một bên.
-// Form hiện sẵn ngay trong phần này (anh chốt 11/12); các nút "Gửi tâm sự" khác chỉ cuộn tới đây.
+// Form hiện sẵn ngay trong phần này (anh chốt 11/12); các nút "Gửi tâm sự" khác mở cùng form này trong cửa sổ bật lên.
 import React from 'react';
 import VoiceForm from './VoiceForm';
 

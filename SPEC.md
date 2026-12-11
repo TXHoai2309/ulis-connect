@@ -157,7 +157,7 @@ Menu (thứ tự bắt buộc): **Trang chủ | Về dự án | Lợi ích | Cá
 - Thẻ chưa phải cảm nhận thật có `isSample: true` → web ghi nhãn "Minh hoạ".
 
 ### 6.6a Hòm thư lắng nghe
-- **Form hiện sẵn trong phần** (anh chốt 11/12): trái là tiêu đề + hình hòm thư + khung hỗ trợ, phải là form; các nút "Gửi tâm sự" khác cuộn tới form. Gửi xong: lá thư rơi vào hòm + lời cảm ơn + nút "Viết thư khác". (Gửi tâm sự)
+- **Form hiện sẵn trong phần** (anh chốt 11/12): trái là tiêu đề + hình hòm thư + khung hỗ trợ, phải là form; các nút "Gửi tâm sự" khác **mở cùng form đó trong cửa sổ bật lên**, không cuộn trang. Gửi xong: lá thư rơi vào hòm + lời cảm ơn + nút "Viết thư khác". (Gửi tâm sự)
 - Tiêu đề **"HÒM THƯ LẮNG NGHE"**; phụ đề theo file Ý kiến; hình minh hoạ hòm thư một bên, nội dung một bên.
 - Bấm nút → mở form riêng:
 
