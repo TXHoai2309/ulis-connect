@@ -41,7 +41,7 @@ function MailboxArt({ className = '' }) {
 
 export default function VoiceBox() {
   return (
-    <section id="voice-box" className="grain relative overflow-clip bg-blush pb-8 pt-11 sm:pb-12 sm:pt-24">
+    <section id="voice-box" className="grain relative overflow-clip bg-blush py-11 sm:py-24">
       <div className="relative mx-auto grid max-w-6xl items-start gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div className="reveal lg:col-span-5">
           <p className="eyebrow">
