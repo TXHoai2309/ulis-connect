@@ -92,7 +92,7 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
             <Info className="h-8 w-8" />
           </span>
           <h4 className="mt-5 text-2xl font-bold">Bản xem thử: chưa gửi đăng ký</h4>
-          <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-cocoa-muted" role="status">
+          <p className="mx-auto mt-2 max-w-sm text-sm sm:text-[15px] leading-relaxed text-cocoa-muted" role="status">
             Web chưa nối Google Sheet nên thông tin vừa điền <strong className="text-cocoa">chưa được gửi đi đâu</strong>. Khi nối xong, người đăng ký sẽ thấy lời xác nhận ở đây.
           </p>
           <button type="button" onClick={close} className="btn-primary mt-6">
@@ -105,7 +105,7 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
             <CheckCircle2 className="h-8 w-8" />
           </span>
           <h4 className="mt-5 text-2xl font-bold">Đăng ký thành công!</h4>
-          <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-cocoa-muted">
+          <p className="mx-auto mt-2 max-w-sm text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">
             Cảm ơn <strong className="text-cocoa">{form.fullName}</strong>. Nhóm 14 đã ghi nhận đăng ký <em>{form.activity}</em> và sẽ liên hệ xác nhận qua <strong className="text-cocoa">{form.contact}</strong>.
           </p>
           <button type="button" onClick={close} className="btn-primary mt-6">
@@ -114,7 +114,7 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
         </div>
       ) : (
         <form id="reg-form" onSubmit={onSubmit} noValidate className="space-y-4 lg:space-y-3.5">
-          <p className="text-[15px] text-cocoa-muted">Trải nghiệm thu âm tại Tầng 3 – Tòa A6, tham dự talkshow, hoặc gửi câu chuyện của bạn lên sóng.</p>
+          <p className="text-sm sm:text-[15px] text-cocoa-muted">Trải nghiệm thu âm tại Tầng 3 – Tòa A6, tham dự talkshow, hoặc gửi câu chuyện của bạn lên sóng.</p>
 
           <div>
             <label htmlFor="reg-name" className="field-label">

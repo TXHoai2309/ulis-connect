@@ -39,7 +39,7 @@ export default function Sheet({
   footer,
   children,
   size = 'md',
-  bodyClassName = 'p-6 sm:p-8 lg:py-6',
+  bodyClassName = 'p-6 sm:p-7 lg:py-6',
   hideHeader = false,
   scrollKey,
 }) {

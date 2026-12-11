@@ -58,7 +58,7 @@
   }
 
   .section-title {
-    @apply font-display font-bold tracking-tight text-cocoa text-[1.9rem] leading-[1.15] sm:text-4xl lg:text-[2.6rem];
+    @apply font-display font-bold tracking-tight text-cocoa text-[1.625rem] leading-[1.18] sm:text-[2rem] lg:text-[2.25rem];
   }
 
   .btn-primary {

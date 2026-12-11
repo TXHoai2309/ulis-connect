@@ -35,8 +35,8 @@ export default {
       fontFamily: {
         sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         display: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
-        // Chỉ cho chữ trang trí (quote, "Your Voice,") — không dùng cho đoạn văn
-        accent: ['"Playfair Display"', 'Georgia', 'serif'],
+        // Chữ trang trí (quote, "Your Voice,"): cũng là Be Vietnam Pro, dùng kèm in nghiêng (anh chốt 11/12)
+        accent: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         // Cỡ nhỏ nhất của trang là 12px (SPEC §5.2)

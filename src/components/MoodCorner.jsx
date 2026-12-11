@@ -67,7 +67,7 @@ function Breathing() {
 
   return (
     <div className="flex flex-col items-center text-center">
-      <p className="max-w-sm text-[15px] text-cocoa-muted">
+      <p className="max-w-sm text-sm sm:text-[15px] text-cocoa-muted">
         Nhịp thở 4-7-8: hít vào 4 giây, giữ 7 giây, thở ra 8 giây. Làm 3 vòng, khoảng một phút. Đây là bài thư giãn nhẹ, không thay thế tư vấn tâm lý.
       </p>
 

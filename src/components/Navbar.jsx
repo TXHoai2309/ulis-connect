@@ -52,7 +52,7 @@ export default function Navbar({ onOpenVoice, onOpenRegister }) {
             <img src="./assets/logo-rosy.svg" alt="" className="h-12 w-auto transition-transform duration-300 group-hover:scale-105" />
             <span className="flex flex-col leading-tight">
               <span className="flex items-center gap-1.5">
-                <span className="text-[15px] font-extrabold uppercase tracking-wide text-cocoa">ULIS Connect</span>
+                <span className="text-sm sm:text-[15px] font-extrabold uppercase tracking-wide text-cocoa">ULIS Connect</span>
                 <span className="hidden rounded-full border border-rosy/50 bg-blush px-2 py-0.5 text-xs font-semibold text-rosy-deep sm:inline-block lg:hidden 2xl:inline-block">
                   U-Podcast
                 </span>

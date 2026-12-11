@@ -5,7 +5,7 @@ import { activities, registrationOptions } from '../data/projectData';
 
 export default function Activities({ onOpenRegister }) {
   return (
-    <section id="events" className="relative bg-shell py-11 sm:py-24">
+    <section id="events" className="relative bg-shell py-9 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="reveal mb-6 flex sm:mb-10 flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -14,7 +14,7 @@ export default function Activities({ onOpenRegister }) {
               Hoạt động trực tiếp
             </p>
             <h2 className="section-title mt-3">Không chỉ dừng lại trên màn hình</h2>
-            <p className="mt-3 max-w-2xl text-base text-cocoa-muted">Gặp nhau ngoài đời, ngồi trước micro và kể câu chuyện của chính mình.</p>
+            <p className="mt-3 max-w-2xl text-sm sm:text-base text-cocoa-muted">Gặp nhau ngoài đời, ngồi trước micro và kể câu chuyện của chính mình.</p>
           </div>
           <button type="button" onClick={() => onOpenRegister()} className="btn-primary !hidden shrink-0 self-start md:!inline-flex md:self-auto">
             <CalendarHeart className="h-4 w-4" />
@@ -32,8 +32,8 @@ export default function Activities({ onOpenRegister }) {
               <div className="flex flex-1 flex-col justify-between gap-5 p-5 sm:p-7">
                 <div>
                   <h3 className="text-xl font-bold leading-snug sm:text-2xl">{a.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-cocoa-muted">{a.description}</p>
-                  <ul className="mt-4 space-y-2 text-[15px] text-cocoa">
+                  <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">{a.description}</p>
+                  <ul className="mt-4 space-y-2 text-sm sm:text-[15px] text-cocoa">
                     <li className="flex gap-2.5">
                       <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-rosy-deep" />
                       {a.time}

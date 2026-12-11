@@ -79,11 +79,12 @@ Khai báo **một lần** làm token trong `tailwind.config.js`; component chỉ
 - Chữ thường trên nền phải đạt tương phản **≥ 4,5:1**; chữ lớn ≥ 3:1. `rosy` gốc (~2,6 trên `shell`) **không** dùng cho chữ nhỏ.
 
 ### 5.2 Chữ
+- **11/12 (anh chốt): toàn trang chỉ dùng Be Vietnam Pro**; chữ trang trí ("Your Voice,", trích dẫn) dùng Be Vietnam Pro in nghiêng, không còn Playfair Display.
 - Tiêu đề: **Be Vietnam Pro** (600–800) — khách yêu cầu.
 - Nội dung: Be Vietnam Pro 400–500 (một họ chữ cho cả trang).
 - Chữ trang trí (quote, "Your Voice,"): **một** kiểu nghiêng có chân (gợi từ ảnh bảng màu khách gửi). Không dùng cho đoạn văn.
 - **Tối đa 2 kiểu chữ** toàn trang (bản cũ 6). Bỏ chữ máy đánh (mono) cho nhãn.
-- Cỡ nhỏ nhất **12px**; nội dung chính ≥ 14px (điện thoại ≥ 15px).
+- Cỡ nhỏ nhất **12px**; nội dung chính ≥ 14px (11/12: điện thoại dùng 14px cho gọn, anh chốt).
 
 ### 5.3 Phong cách
 - Ấm, sáng, thủ công: lớp nhiễu giấy rất nhẹ; góc bo mềm; giấy note, băng dính washi, khung polaroid.

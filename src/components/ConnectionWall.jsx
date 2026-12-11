@@ -34,12 +34,12 @@ function NoteCard({ card, onOpen }) {
             {badgeOf(card)}
           </span>
         </div>
-        <p className="mt-4 line-clamp-5 lg:line-clamp-none text-[15px] leading-relaxed text-cocoa">“{card.quote}”</p>
+        <p className="mt-4 line-clamp-5 lg:line-clamp-none text-sm sm:text-[15px] leading-relaxed text-cocoa">“{card.quote}”</p>
         <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-rosy-deep lg:hidden">
           Đọc đầy đủ <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </span>
       </div>
-      <p className="border-t border-cocoa/10 pt-3 font-accent text-base italic text-cocoa">— {card.author}</p>
+      <p className="border-t border-cocoa/10 pt-3 font-accent text-sm sm:text-base italic text-cocoa">— {card.author}</p>
     </button>
   );
 }
@@ -51,7 +51,7 @@ export default function ConnectionWall({ onOpenVoice }) {
   const experts = testimonialsData.filter((c) => c.isExpert);
 
   return (
-    <section id="connection-wall" className="linen relative py-11 sm:py-24">
+    <section id="connection-wall" className="linen relative py-9 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="reveal mb-7 flex sm:mb-12 flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-3xl">

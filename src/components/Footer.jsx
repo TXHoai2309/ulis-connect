@@ -25,10 +25,10 @@ export default function Footer({ onOpenRegister }) {
                   ULIS Connect
                   <span className="rounded-full border border-white/30 px-2 py-0.5 text-xs font-semibold normal-case tracking-normal text-white/90">U-Podcast</span>
                 </p>
-                <p className="font-accent text-base italic text-rosy-soft">Your Voice, Our Connection.</p>
+                <p className="font-accent text-sm sm:text-base italic text-rosy-soft">Your Voice, Our Connection.</p>
               </div>
             </div>
-            <dl className="mt-6 space-y-4 text-base leading-relaxed text-white/90 lg:mt-5 lg:space-y-3 lg:text-[15px]">
+            <dl className="mt-6 space-y-4 text-sm leading-relaxed text-white/90 sm:text-base lg:mt-5 lg:space-y-3 lg:text-[15px]">
               <div>
                 <dt className="font-semibold text-white">Đơn vị thực hiện</dt>
                 <dd>{projectInfo.group}</dd>
@@ -49,7 +49,7 @@ export default function Footer({ onOpenRegister }) {
           {/* Cột 2 — Liên lạc trực tiếp */}
           <div className="md:col-span-4">
             <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Thông tin liên lạc</h3>
-            <ul className="mt-5 space-y-4 text-base leading-relaxed text-white/90 lg:mt-4 lg:space-y-3 lg:text-[15px]">
+            <ul className="mt-5 space-y-4 text-sm leading-relaxed text-white/90 sm:text-base lg:mt-4 lg:space-y-3 lg:text-[15px]">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-rosy-soft" />
                 <span>

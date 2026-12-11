@@ -91,19 +91,19 @@ export default function Hero({ onOpenVoice }) {
     <section id="hero" className="grain relative overflow-x-clip bg-shell">
       {/* Cao đủ một màn hình (trừ thanh menu). Ảnh phủ toàn bộ làm nền, chữ đè lên ảnh ở mọi cỡ màn hình;
           thanh phát Miêu tả dự án nằm sát đáy như thanh Số 01 của bản cũ. */}
-      <div className="relative flex min-h-[calc(100svh-4rem)] flex-col sm:min-h-[calc(100svh-4.5rem)]">
+      <div className="relative flex flex-col lg:min-h-[calc(100svh-4.5rem)]">
         <img
           src="./assets/hero-wide.webp"
           srcSet="./assets/hero-wide-sm.webp 960w, ./assets/hero-wide.webp 1920w"
           sizes="(min-width: 1024px) 100vw, 200vw"
           alt="Góc phòng thu podcast ấm áp với micro, tai nghe và tách trà bên cửa sổ"
-          className="absolute inset-0 h-full w-full object-cover object-[70%_50%] sm:object-[78%_55%] lg:object-[50%_72%]"
+          className="absolute inset-0 h-full w-full object-cover object-[72%_70%] sm:object-[80%_70%] lg:object-[50%_72%]"
           fetchpriority="high"
         />
         {/* Điện thoại, máy tính bảng: lớp Seashell phủ đều để chữ đè lên ảnh vẫn đọc rõ */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,245,238,0.86)_0%,rgba(255,245,238,0.7)_55%,rgba(255,245,238,0.25)_100%)] lg:hidden" aria-hidden="true" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,245,238,0.88)_0%,rgba(255,245,238,0.78)_52%,rgba(255,245,238,0)_74%)] lg:hidden" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-4 pb-8 pt-6 sm:px-6 sm:pt-12 lg:justify-center lg:px-8 lg:py-10">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-4 pt-6 sm:px-6 sm:pt-10 lg:justify-center lg:px-8 lg:py-10">
           <div className="lg:max-w-[38rem]">
             <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-3xl border border-line bg-paper/80 px-4 py-2 shadow-soft backdrop-blur">
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-rosy-deep">
@@ -114,15 +114,15 @@ export default function Hero({ onOpenVoice }) {
               <span className="text-xs font-semibold uppercase tracking-[0.14em] text-cocoa-muted">A podcast space for ULIS students</span>
             </div>
 
-            <p className="mt-4 text-base font-extrabold uppercase tracking-[0.22em] text-cocoa sm:mt-6 sm:text-lg lg:mt-5">ULIS Connect.</p>
-            <h1 className="mt-2 text-[2.65rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[3.5rem]">
+            <p className="mt-4 text-sm font-extrabold uppercase tracking-[0.22em] text-cocoa sm:mt-6 sm:text-lg lg:mt-5">ULIS Connect.</p>
+            <h1 className="mt-2 text-[2.125rem] font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.125rem]">
               <span className="font-accent font-semibold italic text-rosy-deep">Your Voice,</span>
               <br />
               Our Connection.
             </h1>
 
             <p className="mt-3 text-lg font-bold text-rosy-deep sm:mt-5 sm:text-xl lg:mt-4">{projectInfo.slogan}</p>
-            <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-cocoa sm:mt-3 sm:text-base lg:text-cocoa-muted">{projectInfo.heroIntro}</p>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-cocoa sm:mt-3 sm:text-base lg:text-cocoa-muted">{projectInfo.heroIntro}</p>
 
             <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3 lg:mt-6">
               <a href="#podcast" className="btn-primary !px-4 sm:!px-6">
@@ -137,6 +137,9 @@ export default function Hero({ onOpenVoice }) {
           </div>
         </div>
 
+        {/* Điện thoại / máy tính bảng: dải ảnh rõ (micro, tai nghe) giữa hai nút và thanh phát */}
+        <div className="h-[46vw] sm:h-[30vw] lg:hidden" aria-hidden="true" />
+
         {/* Thanh phát Miêu tả dự án — dài, thon, sát đáy phần đầu trang */}
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-4 sm:px-6 sm:pb-6 lg:px-8">
           <IntroBar onRead={() => setIntroOpen(true)} />
@@ -150,7 +153,7 @@ export default function Hero({ onOpenVoice }) {
             <IntroPlayer compact />
           </div>
         )}
-        <div className="space-y-4 text-[15px] leading-relaxed text-cocoa">
+        <div className="space-y-4 text-sm sm:text-[15px] leading-relaxed text-cocoa">
           {projectIntro.paragraphs.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}

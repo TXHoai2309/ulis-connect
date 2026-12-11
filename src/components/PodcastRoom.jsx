@@ -84,7 +84,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
   const featuredPlaying = isCurrent(featured) && isPlaying;
 
   return (
-    <section id="podcast" className="relative bg-blush py-11 sm:py-24">
+    <section id="podcast" className="relative bg-blush py-9 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="reveal mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -93,7 +93,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
               Các số Podcast
             </p>
             <h2 className="section-title mt-3">THE PODCAST ROOM</h2>
-            <p className="mt-3 max-w-2xl text-base text-cocoa-muted">Những câu chuyện gần gũi, những tâm tư chưa từng được kể.</p>
+            <p className="mt-3 max-w-2xl text-sm sm:text-base text-cocoa-muted">Những câu chuyện gần gũi, những tâm tư chưa từng được kể.</p>
           </div>
           <SoundWave active={isPlaying} bars={20} className="hidden h-9 md:flex" barClassName="bg-rosy" />
         </div>
@@ -131,8 +131,8 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
             <div className="p-5 sm:p-7">
               <p className="text-sm font-semibold text-rosy-deep">{featured.theme}</p>
               <h3 className="mt-1.5 text-xl font-bold leading-snug sm:text-[1.7rem]">{featured.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-cocoa-muted sm:hidden">{featured.shortDesc}</p>
-              <p className="mt-3 hidden text-[15px] leading-relaxed text-cocoa-muted sm:block">{featured.description}</p>
+              <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted sm:hidden">{featured.shortDesc}</p>
+              <p className="mt-3 hidden text-sm sm:text-[15px] leading-relaxed text-cocoa-muted sm:block">{featured.description}</p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 {featured.audio && <PlayButton ep={featured} size="lg" />}
                 <button
@@ -206,7 +206,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
                 <h3 className="text-2xl font-bold leading-snug text-white sm:text-3xl">{detailEpisode.title}</h3>
               </div>
             </div>
-            <div className="space-y-6 p-6 sm:p-8">
+            <div className="space-y-6 p-6 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <ReleaseDate ep={detailEpisode} fallback />
                 <button type="button" onClick={() => share(detailEpisode)} className="btn-ghost !px-4 !py-2.5">
@@ -215,7 +215,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
                 </button>
               </div>
               <PlayerControls track={detailEpisode} />
-              <p className="text-[15px] leading-relaxed text-cocoa">{detailEpisode.description}</p>
+              <p className="text-sm sm:text-[15px] leading-relaxed text-cocoa">{detailEpisode.description}</p>
               <div>
                 <p className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-rosy-deep">
                   <Sparkles className="h-4 w-4" />
