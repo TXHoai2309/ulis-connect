@@ -8,6 +8,7 @@ import PodcastRoom from './components/PodcastRoom';
 import ConnectionWall from './components/ConnectionWall';
 import Activities from './components/Activities';
 import VoiceBox from './components/VoiceBox';
+import SupportSection from './components/SupportSection';
 import Footer from './components/Footer';
 import MiniPlayerBar from './components/MiniPlayerBar';
 import RegistrationSheet from './components/RegistrationSheet';
@@ -81,6 +82,8 @@ function Page() {
         <ConnectionWall onOpenVoice={openVoice} />
         {/* 6. Gửi tâm sự */}
         <VoiceBox />
+        {/* Hỗ trợ khẩn cấp (nhóm thêm, không có trong file Ý kiến) */}
+        <SupportSection />
       </main>
 
       {/* 7. Liên hệ */}

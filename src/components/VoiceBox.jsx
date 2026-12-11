@@ -1,7 +1,6 @@
 // Phần "HÒM THƯ LẮNG NGHE" (file Ý kiến, Section 6): hình hòm thư một bên, form viết thư một bên.
 // Form hiện sẵn ngay trong phần này (anh chốt 11/12); các nút "Gửi tâm sự" khác chỉ cuộn tới đây.
 import React from 'react';
-import SupportBox from './SupportBox';
 import VoiceForm from './VoiceForm';
 
 function MailboxArt({ className = '' }) {
@@ -42,27 +41,25 @@ function MailboxArt({ className = '' }) {
 
 export default function VoiceBox() {
   return (
-    <section id="voice-box" className="grain relative overflow-clip bg-blush py-11 sm:py-24">
+    <section id="voice-box" className="grain relative overflow-clip bg-blush pb-8 pt-11 sm:pb-12 sm:pt-24">
       <div className="relative mx-auto grid max-w-6xl items-start gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        <div className="reveal lg:sticky lg:top-24 lg:col-span-5">
+        <div className="reveal lg:col-span-5">
           <p className="eyebrow">
             <span className="h-2 w-2 rounded-full bg-coral" />
             Gửi tâm sự
           </p>
-          <h2 className="section-title mt-3">HÒM THƯ LẮNG NGHE</h2>
+          <h2 className="section-title mt-3 !leading-[1.22]">HÒM THƯ LẮNG NGHE</h2>
           <p className="mt-4 font-accent text-xl italic text-rosy-deep sm:text-2xl">Nơi mọi tâm sự đều sẵn sàng được lắng nghe.</p>
           <p className="mt-3 text-base leading-relaxed text-cocoa-muted">
             Đừng ngần ngại chia sẻ bất cứ điều gì đang khiến mình băn khoăn, những câu hỏi chưa có lời giải đáp với chúng mình nhé!
           </p>
           <MailboxArt className="mx-auto mt-6 w-full max-w-[9rem] sm:max-w-[14rem] lg:mx-0 lg:mt-8 lg:max-w-[15rem]" />
-          <SupportBox className="mt-8 hidden lg:block" />
         </div>
 
         <div className="lg:col-span-7">
-          <div className="rounded-[1.75rem] border border-line bg-shell p-5 shadow-soft sm:p-8">
+          <div className="rounded-[1.75rem] border border-line bg-shell p-5 shadow-soft sm:p-7">
             <VoiceForm />
           </div>
-          <SupportBox className="mt-6 lg:hidden" />
         </div>
       </div>
     </section>

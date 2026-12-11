@@ -1,9 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { Play, Pause, Mail, Music2, BookOpenText, Loader2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { Play, Pause, Mail, BookOpenText, Loader2 } from 'lucide-react';
 import { projectInfo, projectIntro } from '../data/projectData';
 import { usePlayer, formatTime } from '../lib/player';
-import { isAmbientRunning, onAmbientChange, toggleAmbient } from '../lib/ambient';
-import SoundWave from './ui/SoundWave';
 import Sheet from './ui/Sheet';
 
 function IntroPlayer({ compact = false }) {
@@ -50,20 +48,16 @@ function IntroPlayer({ compact = false }) {
 }
 
 export default function Hero({ onOpenVoice }) {
-  const { isPlaying } = usePlayer();
-  const [ambientOn, setAmbientOn] = useState(isAmbientRunning());
   const [introOpen, setIntroOpen] = useState(false);
-
-  useEffect(() => onAmbientChange(setAmbientOn), []);
 
   return (
     <section id="hero" className="grain relative overflow-x-clip bg-shell">
-      {/* Máy tính: ảnh phủ toàn bộ phần đầu trang, chữ nằm trên nền vàng trống bên trái.
+      {/* Máy tính: ảnh phủ toàn bộ phần đầu trang, chữ nằm trên nửa tường trống bên trái.
           Điện thoại: ảnh thành dải tràn hai mép ngay dưới chữ. Một ảnh dùng chung cho cả hai. */}
       <div className="relative flex flex-col lg:min-h-[calc(100svh-9.25rem)] lg:justify-center">
         <div className="pointer-events-none absolute -right-32 -top-24 h-[30rem] w-[30rem] rounded-full bg-blush blur-3xl lg:hidden" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-5 sm:px-6 sm:pt-12 lg:px-8 lg:pb-20 lg:pt-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-5 sm:px-6 sm:pt-12 lg:px-8 lg:pb-14 lg:pt-8">
           <div className="lg:max-w-[38rem]">
               <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-3xl border border-line bg-paper/80 px-4 py-2 shadow-soft backdrop-blur">
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-rosy-deep">
@@ -95,23 +89,28 @@ export default function Hero({ onOpenVoice }) {
                 </button>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8 lg:mt-5">
-                <div className="flex items-center gap-3">
-                  <SoundWave active={isPlaying} bars={18} className="h-7 lg:hidden" />
-                  <button
-                    type="button"
-                    onClick={() => setAmbientOn(toggleAmbient())}
-                    aria-pressed={ambientOn}
-                    className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors ${
-                      ambientOn ? 'border-rosy-deep bg-rosy-deep text-white' : 'border-line bg-paper/80 text-cocoa-muted hover:border-rosy hover:text-cocoa'
-                    }`}
-                  >
-                    <Music2 className="h-3.5 w-3.5" />
-                    {ambientOn ? 'Tắt nhạc nền' : 'Bật nhạc nền'}
-                    {/* Máy tính: sóng âm nằm gọn trong nút, chỉ nhảy khi nhạc đang bật */}
-                    <SoundWave active={isPlaying} bars={8} className="wave-static ml-1 hidden h-4 lg:flex" barClassName={ambientOn ? 'bg-white' : 'bg-rosy'} />
-                  </button>
+              {/* Thẻ miêu tả dự án (thay cho thanh phát "Số 01" — khách xác nhận 11/12): nằm gọn trong phần đầu trang */}
+              <div className="mt-6 flex max-w-xl items-center gap-3 rounded-2xl border border-line bg-paper/90 p-2.5 shadow-soft backdrop-blur sm:mt-8 sm:gap-4 sm:p-3 lg:mt-7">
+                <img src={projectIntro.coverImg} alt="Nhóm 14 thực hiện dự án ULIS Connect" className="h-12 w-12 shrink-0 rounded-xl object-cover sm:h-14 sm:w-14" loading="lazy" />
+                <div className="min-w-0 flex-1">
+                  <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-rosy-deep">
+                    <span className="h-1.5 w-1.5 rounded-full bg-coral animate-onair" />
+                    {projectIntro.badge}
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold leading-snug text-cocoa">{projectIntro.title}</p>
+                  {projectIntro.audio ? (
+                    <div className="mt-2">
+                      <IntroPlayer compact />
+                    </div>
+                  ) : (
+                    <p className="text-xs text-cocoa-muted">Audio sắp lên sóng, mời bạn đọc trước nhé.</p>
+                  )}
                 </div>
+                <button type="button" onClick={() => setIntroOpen(true)} className="btn-primary shrink-0 !px-4 !py-2.5">
+                  <BookOpenText className="h-4 w-4" />
+                  <span className="hidden sm:inline">Đọc giới thiệu</span>
+                  <span className="sm:hidden">Đọc</span>
+                </button>
               </div>
           </div>
         </div>
@@ -125,36 +124,6 @@ export default function Hero({ onOpenVoice }) {
             className="aspect-[5/4] w-full object-cover object-[88%_70%] sm:aspect-[2/1] sm:object-[80%_70%] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:object-[50%_72%]"
             fetchpriority="high"
           />
-        </div>
-      </div>
-
-      {/* Miêu tả dự án (thay cho thanh phát "Số 01" — khách xác nhận 11/12) */}
-      <div className="relative z-10 mx-auto mt-4 max-w-6xl px-4 pb-10 sm:-mt-16 sm:px-6 lg:px-8 lg:pb-10">
-        <div className="card flex flex-col gap-4 p-4 sm:p-5 md:flex-row md:items-center md:gap-6">
-          <div className="flex min-w-0 items-center gap-3.5 md:w-[42%]">
-            <img src={projectIntro.coverImg} alt="Nhóm 14 thực hiện dự án ULIS Connect" className="h-14 w-14 shrink-0 rounded-2xl object-cover" loading="lazy" />
-            <div className="min-w-0">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-rosy-deep">
-                <span className="h-2 w-2 rounded-full bg-coral animate-onair" />
-                {projectIntro.badge}
-              </p>
-              <p className="mt-0.5 text-[15px] font-semibold leading-snug text-cocoa">{projectIntro.title}</p>
-            </div>
-          </div>
-          <div className="flex flex-1 items-center gap-3">
-            <div className="min-w-0 flex-1">
-              {projectIntro.audio ? <IntroPlayer /> : <p className="text-sm leading-snug text-cocoa-muted">Bản audio sắp lên sóng — mời bạn đọc trước nhé.</p>}
-            </div>
-            <button
-              type="button"
-              onClick={() => setIntroOpen(true)}
-              className={projectIntro.audio ? 'btn-ghost shrink-0 !px-4 !py-2.5' : 'btn-primary shrink-0 !px-4 !py-2.5'}
-            >
-              <BookOpenText className="h-4 w-4" />
-              <span className="hidden sm:inline">Đọc lời giới thiệu</span>
-              <span className="sm:hidden">Đọc</span>
-            </button>
-          </div>
         </div>
       </div>
 

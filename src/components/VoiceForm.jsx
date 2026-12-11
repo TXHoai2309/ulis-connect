@@ -1,6 +1,6 @@
 // Form "Gửi tâm sự" đặt thẳng trong phần HÒM THƯ LẮNG NGHE (không còn cửa sổ bật lên, anh chốt 11/12).
 // Đủ các trường theo file Ý kiến (SPEC §6.6a). Gửi xong: lá thư rơi vào hòm → lời cảm ơn → khung hỗ trợ.
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Lock, Loader2, Send, Mail, Info, PenLine } from 'lucide-react';
 import FieldError, { ErrorSummary } from './ui/FieldError';
 import { useFormSheet } from '../lib/useFormSheet';
@@ -52,6 +52,17 @@ export default function VoiceForm() {
   const demo = status === 'demo';
   const dropping = finished && !landed;
   const anonymous = form.identity === 'Ẩn danh';
+  const letterRef = useRef(null);
+
+  // Ô viết thư ngắn lúc đầu, viết tới đâu giãn tới đó (tối đa ~14 dòng, sau đó mới cuộn bên trong)
+  useLayoutEffect(() => {
+    const el = letterRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    const max = 360;
+    el.style.height = Math.min(el.scrollHeight + 2, max) + 'px';
+    el.style.overflowY = el.scrollHeight > max ? 'auto' : 'hidden';
+  }, [form.content, finished]);
 
   useEffect(() => {
     if (!finished) return undefined;
@@ -155,9 +166,10 @@ export default function VoiceForm() {
           </div>
           <textarea
             id="voice-content"
-            rows={7}
+            ref={letterRef}
+            rows={4}
             maxLength={4000}
-            className="field min-h-[10rem] resize-y !leading-relaxed lg:min-h-[11rem]"
+            className="field resize-none !leading-relaxed"
             value={form.content}
             onChange={(e) => set('content', e.target.value)}
             placeholder="Cứ viết tự nhiên như đang kể với một người bạn. Điều gì đang khiến bạn bận lòng?"
@@ -198,11 +210,6 @@ export default function VoiceForm() {
               />
             </div>
           </div>
-          <p className="text-xs leading-relaxed text-cocoa-muted">
-            {anonymous
-              ? 'Nhóm sẽ không biết bạn là ai. Nickname chỉ để nhóm gọi bạn khi nhắc tới lá thư.'
-              : 'Tên của bạn chỉ nhóm thực hiện đọc được, không hiện ở đâu trên web.'}
-          </p>
 
           <div>
             <label htmlFor="voice-email" className="field-label">
@@ -211,7 +218,7 @@ export default function VoiceForm() {
             <input id="voice-email" type="email" className="field" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="ten@vnu.edu.vn" autoComplete="email" inputMode="email" aria-describedby="voice-email-note" aria-invalid={!!errors.email} />
             <FieldError>{errors.email}</FieldError>
             <p id="voice-email-note" className="mt-1.5 text-xs leading-relaxed text-cocoa-muted">
-              Chỉ điền nếu bạn muốn nhóm trả lời. Khi để lại email, nhóm sẽ thấy địa chỉ này nên lá thư không còn ẩn danh với nhóm.
+              Chỉ điền nếu muốn nhóm trả lời. Khi để lại email, nhóm sẽ thấy địa chỉ này nên thư không còn ẩn danh với nhóm.
             </p>
           </div>
         </div>
