@@ -95,14 +95,32 @@
     @apply mb-1.5 block text-sm font-semibold text-cocoa;
   }
 
-  /* Chân form dính đáy cửa sổ. Màn thấp (điện thoại xoay ngang, bàn phím mở) thì thả về cuối form. */
-  .sheet-footer {
-    @apply border-t border-line bg-shell/95 py-3 backdrop-blur lg:py-2.5;
+  /* Chân cửa sổ (nút gửi form): chừa vùng an toàn của iPhone ở cạnh dưới */
+  .sheet-foot {
+    padding-top: 0.75rem;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
-  @media (min-height: 520px) {
-    .sheet-footer {
-      @apply sticky bottom-0 z-10;
-    }
+
+  /* Ô tick theo bộ màu của web, thay ô mặc định của trình duyệt */
+  .check {
+    @apply mt-0.5 h-5 w-5 shrink-0 cursor-pointer appearance-none rounded-md border-[1.5px] border-rosy bg-white transition-colors;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 0.8rem;
+  }
+  .check:hover {
+    @apply border-rosy-deep;
+  }
+  .check:checked {
+    @apply border-rosy-deep bg-rosy-deep;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  }
+  .check:focus-visible {
+    outline: 2px solid #8a5a5a;
+    outline-offset: 2px;
+  }
+  .check[aria-invalid='true'] {
+    @apply border-danger bg-danger-soft;
   }
 
   /* Thẻ bấm được để mở cửa sổ nhỏ ("Ấn vào mỗi mục ra 1 TAB nhỏ") */
@@ -227,3 +245,13 @@
 
 /* Sóng âm nhỏ trong nút nhạc nền: lúc đứng yên vẫn ra hình sóng, không thành dấu chấm */
 .wave-static .sound-bar-idle { transform: scaleY(0.8); }
+
+/* Thanh cuộn trong cửa sổ: mảnh, nằm gọn bên trong, không phá đường bo góc */
+.sheet-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #e8cfcb transparent;
+}
+.sheet-scroll::-webkit-scrollbar { width: 6px; }
+.sheet-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
+.sheet-scroll::-webkit-scrollbar-thumb { background: #e8cfcb; border-radius: 9999px; }
+.sheet-scroll::-webkit-scrollbar-thumb:hover { background: #bc8f8f; }

@@ -69,8 +69,23 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
     if (result === 'sent') trackEvent('dang-ky-tham-gia', 'Gửi form đăng ký');
   };
 
+  const footer = (
+    <>
+      <ErrorSummary count={Object.keys(errors).length} />
+      {status === 'error' && <p className="mb-2 rounded-xl bg-sand px-3 py-2 text-sm text-cocoa" role="alert">{errorText}</p>}
+      <button type="submit" form="reg-form" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70 lg:!py-2.5">
+        {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+        {status === 'sending' ? 'Đang gửi…' : 'Xác nhận đăng ký'}
+      </button>
+      <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-cocoa-muted">
+        <CalendarHeart className="h-3.5 w-3.5" />
+        Nhóm sẽ liên hệ xác nhận lịch qua email hoặc số bạn để lại.
+      </p>
+    </>
+  );
+
   return (
-    <Sheet scrollKey={finished} open={open} onClose={close} eyebrow="Đăng ký tham gia hoạt động" title="Ghé phòng thu cùng ULIS Connect" size="md">
+    <Sheet scrollKey={finished} open={open} onClose={close} eyebrow="Đăng ký tham gia hoạt động" title="Ghé phòng thu cùng ULIS Connect" footer={finished || status === 'demo' ? undefined : footer} size="md">
       {status === 'demo' ? (
         <div className="py-4 text-center">
           <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sand text-rosy-deep">
@@ -98,7 +113,7 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
           </button>
         </div>
       ) : (
-        <form onSubmit={onSubmit} noValidate className="space-y-4 lg:space-y-3.5">
+        <form id="reg-form" onSubmit={onSubmit} noValidate className="space-y-4 lg:space-y-3.5">
           <p className="text-[15px] text-cocoa-muted">Trải nghiệm thu âm tại Tầng 3 – Tòa A6, tham dự talkshow, hoặc gửi câu chuyện của bạn lên sóng.</p>
 
           <div>
@@ -151,23 +166,11 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
           <input type="text" name="website" value={form.website} onChange={set('website')} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
           <label className={`flex cursor-pointer items-start gap-3 rounded-xl text-sm text-cocoa ${errors.consent ? '-mx-3 bg-danger-soft p-3 ring-1 ring-danger' : ''}`}>
-            <input id="reg-consent" aria-invalid={!!errors.consent} type="checkbox" checked={form.consent} onChange={set('consent')} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
+            <input id="reg-consent" aria-invalid={!!errors.consent} type="checkbox" checked={form.consent} onChange={set('consent')} className="check" />
             <span>Mình đồng ý để Nhóm 14 dùng thông tin trên <strong className="font-semibold">chỉ để liên hệ</strong> sắp xếp hoạt động. <span className="text-rosy-deep">*</span></span>
           </label>
           <FieldError className="!mt-1">{errors.consent}</FieldError>
 
-          <div className="sheet-footer -mx-6 -mb-6 px-6 sm:-mx-8 sm:-mb-8 sm:px-8 lg:-mb-6">
-            <ErrorSummary count={Object.keys(errors).length} />
-            {status === 'error' && <p className="mb-2 rounded-xl bg-sand px-3 py-2 text-sm text-cocoa" role="alert">{errorText}</p>}
-            <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70 lg:!py-2.5">
-              {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-              {status === 'sending' ? 'Đang gửi…' : 'Xác nhận đăng ký'}
-            </button>
-            <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-cocoa-muted">
-              <CalendarHeart className="h-3.5 w-3.5" />
-              Nhóm sẽ liên hệ xác nhận lịch qua email hoặc số bạn để lại.
-            </p>
-          </div>
         </form>
       )}
     </Sheet>

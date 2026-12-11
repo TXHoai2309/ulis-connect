@@ -11,7 +11,7 @@ import { focusField } from '../lib/focusField';
 import { trackEvent } from '../lib/analytics';
 import { voiceTopics, voiceTypes } from '../data/projectData';
 
-const empty = { type: voiceTypes[0], topic: voiceTopics[0], content: '', identity: 'Ẩn danh', name: '', email: '', consent: false, allowStory: false, website: '' };
+const empty = { type: voiceTypes[0], topic: voiceTopics[0], content: '', identity: 'Ẩn danh', name: '', email: '', wantsReply: false, consent: false, allowStory: false, website: '' };
 
 function Mailbox({ dropping }) {
   return (
@@ -53,6 +53,7 @@ export default function VoiceSheet({ open, onClose }) {
   });
   const demo = status === 'demo';
   const dropping = finished && !landed;
+  const anonymous = form.identity === 'Ẩn danh';
 
   useEffect(() => {
     if (!finished) return undefined;
@@ -65,11 +66,12 @@ export default function VoiceSheet({ open, onClose }) {
 
   const set = (k, v) => {
     setForm((f) => ({ ...f, [k]: v }));
-    // điền lại ô nào thì báo lỗi của ô đó tắt ngay
+    // điền lại ô nào thì báo lỗi của ô đó tắt ngay; bỏ chọn nhận phản hồi thì lỗi email cũng tắt
+    const key = k === 'wantsReply' ? 'email' : k;
     setErrors((e) => {
-      if (!e[k]) return e;
+      if (!e[key]) return e;
       const next = { ...e };
-      delete next[k];
+      delete next[key];
       return next;
     });
   };
@@ -79,11 +81,14 @@ export default function VoiceSheet({ open, onClose }) {
     if (form.website) return; // chặn máy spam
     const errs = {};
     if (form.content.trim().length < 10) errs.content = 'Bạn viết thêm một chút nữa nhé (ít nhất 10 ký tự).';
-    if (form.email.trim() && !isEmail(form.email)) errs.email = 'Email chưa đúng, bạn xem lại giúp nhóm nhé (VD: ten@vnu.edu.vn).';
+    if (form.wantsReply) {
+      if (!form.email.trim()) errs.email = 'Bạn cho nhóm xin email để trả lời nhé.';
+      else if (!isEmail(form.email)) errs.email = 'Email chưa đúng, bạn xem lại giúp nhóm nhé (VD: ten@vnu.edu.vn).';
+    }
     if (!form.consent) errs.consent = 'Bạn cần đồng ý thì nhóm mới đọc được lá thư.';
     setErrors(errs);
     if (Object.keys(errs).length) {
-      focusField(errs.email ? 'voice-email' : errs.content ? 'voice-content' : 'voice-consent');
+      focusField(errs.content ? 'voice-content' : errs.email ? 'voice-email' : 'voice-consent');
       return;
     }
 
@@ -93,20 +98,38 @@ export default function VoiceSheet({ open, onClose }) {
       noiDung: form.content.trim(),
       danhTinh: form.identity,
       ten: form.name.trim(),
-      email: form.email.trim(),
+      email: form.wantsReply ? form.email.trim() : '',
       choKe: form.allowStory ? 'Có' : 'Không',
     });
     if (result === 'sent') trackEvent('gui-tam-su', 'Gửi tâm sự');
   };
+
+  const footer = (
+    <>
+      <ErrorSummary count={Object.keys(errors).length} />
+      {status === 'error' && <p className="mb-2 rounded-xl bg-sand px-3 py-2 text-sm text-cocoa" role="alert">{errorText}</p>}
+      <button type="submit" form="voice-form" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70 lg:!py-2.5">
+        {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+        {status === 'sending' ? 'Đang gửi…' : 'Bỏ thư vào hòm'}
+      </button>
+      <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-cocoa-muted">
+        <Lock className="h-3.5 w-3.5" />
+        Có thể gửi ẩn danh, không cần tên hay email
+      </p>
+    </>
+  );
 
   return (
     <Sheet
       scrollKey={finished}
       open={open}
       onClose={close}
+      icon={Mail}
       eyebrow="Hòm thư lắng nghe"
       title={demo ? 'Bản xem thử: thư chưa được gửi' : finished ? 'Lá thư đã vào hòm thư' : 'Gửi tâm sự cùng ULIS Connect'}
-      size="lg"
+      subtitle={finished ? undefined : 'Viết ra điều bạn đang mang trong lòng. Nhóm đọc kỹ từng lá thư và không phán xét.'}
+      footer={finished ? undefined : footer}
+      size="letter"
     >
       {finished ? (
         <div className="text-center">
@@ -128,121 +151,128 @@ export default function VoiceSheet({ open, onClose }) {
           </div>
         </div>
       ) : (
-        <form onSubmit={onSubmit} noValidate className="space-y-5 lg:space-y-4">
-          <p className="text-[15px] leading-relaxed text-cocoa-muted">
-            Nơi mọi tâm sự đều sẵn sàng được lắng nghe. Đừng ngần ngại chia sẻ bất cứ điều gì đang khiến mình băn khoăn, những câu hỏi chưa có lời giải đáp với chúng mình nhé!
-          </p>
-
-          {/* 1. Gửi gì, về chuyện gì: hai ô chọn thả xuống cạnh nhau cho gọn */}
-          <div className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-6 lg:gap-y-3">
-            <div className="lg:col-span-2">
-              <label htmlFor="voice-type" className="field-label">Bạn muốn gửi</label>
-              <select id="voice-type" className="field" value={form.type} onChange={(e) => set('type', e.target.value)}>
-                {voiceTypes.map((t) => (
-                  <option key={t}>{t}</option>
-                ))}
-              </select>
-            </div>
-            <div className="lg:col-span-2">
-              <label htmlFor="voice-topic" className="field-label">Chủ đề</label>
-              <select id="voice-topic" className="field" value={form.topic} onChange={(e) => set('topic', e.target.value)}>
-                {voiceTopics.map((t) => (
-                  <option key={t}>{t}</option>
-                ))}
-              </select>
-            </div>
-
-            {/* Ai gửi: ẩn danh là mặc định (khách muốn phần ẩn danh nằm phía trên). Máy tính: 3 ô chọn chung một hàng */}
-            <div className="col-span-2" role="group" aria-labelledby="voice-identity-label">
-              <p id="voice-identity-label" className="field-label">Danh tính</p>
-              <div className="grid grid-cols-2 gap-1 rounded-full bg-blush p-1">
-                {['Ẩn danh', 'Để lại tên'].map((o) => (
-                  <button
-                    key={o}
-                    type="button"
-                    onClick={() => set('identity', o)}
-                    aria-pressed={form.identity === o}
-                    className={`min-h-[44px] rounded-full px-3 text-sm font-semibold transition-colors lg:min-h-[38px] ${form.identity === o ? 'bg-paper text-cocoa shadow-soft' : 'text-cocoa-muted hover:text-cocoa'}`}
-                  >
-                    {o}
-                  </button>
-                ))}
+        <>
+          <form id="voice-form" onSubmit={onSubmit} noValidate className="space-y-5">
+            {/* Loại thư và chủ đề: hai ô chọn cùng một hàng */}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="voice-type" className="field-label">Bạn muốn gửi</label>
+                <select id="voice-type" className="field" value={form.type} onChange={(e) => set('type', e.target.value)}>
+                  {voiceTypes.map((t) => (
+                    <option key={t}>{t}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="voice-topic" className="field-label">Chủ đề</label>
+                <select id="voice-topic" className="field" value={form.topic} onChange={(e) => set('topic', e.target.value)}>
+                  {voiceTopics.map((t) => (
+                    <option key={t}>{t}</option>
+                  ))}
+                </select>
               </div>
             </div>
-            <div className="col-span-2 lg:col-span-3">
-              <label htmlFor="voice-name" className="field-label">
-                {form.identity === 'Ẩn danh' ? 'Nickname' : 'Tên của bạn'} <span className="font-normal text-cocoa-muted">(không bắt buộc)</span>
-              </label>
-              <input
-                id="voice-name"
-                className="field"
-                value={form.name}
-                onChange={(e) => set('name', e.target.value)}
-                placeholder={form.identity === 'Ẩn danh' ? 'VD: Mây nhỏ K60' : 'VD: Minh Anh'}
+
+            {/* Lá thư: phần chính, đặt trước danh tính */}
+            <div>
+              <div className="mb-1.5 flex items-baseline justify-between gap-3">
+                <label htmlFor="voice-content" className="text-sm font-semibold text-cocoa">
+                  Lá thư của bạn <span className="text-rosy-deep">*</span>
+                </label>
+                <span className="text-xs text-cocoa-muted" data-tabular-nums>{form.content.length}/4000</span>
+              </div>
+              <textarea
+                id="voice-content"
+                rows={7}
+                maxLength={4000}
+                className="field min-h-[10rem] resize-y !leading-relaxed lg:min-h-[11rem]"
+                value={form.content}
+                onChange={(e) => set('content', e.target.value)}
+                placeholder="Cứ viết tự nhiên như đang kể với một người bạn. Điều gì đang khiến bạn bận lòng?"
+                aria-invalid={!!errors.content}
               />
+              <FieldError>{errors.content}</FieldError>
             </div>
-            <div className="col-span-2 lg:col-span-3">
-              <label htmlFor="voice-email" className="field-label">
-                Email <span className="font-normal text-cocoa-muted">(không bắt buộc)</span>
+
+            {/* Danh tính: gom trong một khối nền hồng be; mặc định ẩn danh */}
+            <div className="space-y-4 rounded-3xl bg-blush/60 p-4 sm:p-5">
+              <div className="grid gap-4 sm:grid-cols-2 sm:items-end">
+                <div role="group" aria-labelledby="voice-identity-label">
+                  <p id="voice-identity-label" className="field-label">Gửi với tư cách</p>
+                  <div className="grid grid-cols-2 gap-1 rounded-full bg-paper/80 p-1">
+                    {['Ẩn danh', 'Để lại tên'].map((o) => (
+                      <button
+                        key={o}
+                        type="button"
+                        onClick={() => set('identity', o)}
+                        aria-pressed={form.identity === o}
+                        className={`min-h-[44px] rounded-full px-3 text-sm font-semibold transition-colors lg:min-h-[38px] ${form.identity === o ? 'bg-rosy-deep text-white' : 'text-cocoa-muted hover:text-cocoa'}`}
+                      >
+                        {o}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="voice-name" className="field-label">
+                    {anonymous ? 'Nickname' : 'Tên của bạn'} <span className="font-normal text-cocoa-muted">(không bắt buộc)</span>
+                  </label>
+                  <input
+                    id="voice-name"
+                    className="field"
+                    value={form.name}
+                    onChange={(e) => set('name', e.target.value)}
+                    placeholder={anonymous ? 'VD: Mây nhỏ K60' : 'VD: Minh Anh'}
+                  />
+                </div>
+              </div>
+              <p className="text-xs leading-relaxed text-cocoa-muted">
+                {anonymous
+                  ? 'Nhóm sẽ không biết bạn là ai. Nickname chỉ để nhóm gọi bạn khi nhắc tới lá thư.'
+                  : 'Tên của bạn chỉ nhóm thực hiện đọc được, không hiện ở đâu trên web.'}
+              </p>
+
+              <label className="flex cursor-pointer items-start gap-3 text-sm text-cocoa">
+                <input id="voice-reply" type="checkbox" className="check" checked={form.wantsReply} onChange={(e) => set('wantsReply', e.target.checked)} />
+                <span>Mình muốn nhóm trả lời qua email</span>
               </label>
-              <input id="voice-email" type="email" className="field" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="ten@vnu.edu.vn" autoComplete="email" inputMode="email" aria-describedby="voice-email-note" aria-invalid={!!errors.email} />
-              <FieldError>{errors.email}</FieldError>
+              {form.wantsReply && (
+                <div className="animate-fadeIn">
+                  <label htmlFor="voice-email" className="field-label">
+                    Email nhận phản hồi <span className="text-rosy-deep">*</span>
+                  </label>
+                  <input id="voice-email" type="email" className="field" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="ten@vnu.edu.vn" autoComplete="email" inputMode="email" aria-describedby="voice-email-note" aria-invalid={!!errors.email} />
+                  <FieldError>{errors.email}</FieldError>
+                  <p id="voice-email-note" className="mt-1.5 text-xs leading-relaxed text-cocoa-muted">
+                    Nhóm sẽ thấy địa chỉ email này để trả lời bạn, nên lá thư không còn ẩn danh với nhóm. Email không dùng vào việc khác.
+                  </p>
+                </div>
+              )}
             </div>
-            <p id="voice-email-note" className="col-span-2 -mt-2 text-xs text-cocoa-muted lg:col-span-6 lg:-mt-1">Email chỉ để nhóm trả lời lá thư nếu bạn muốn, không dùng vào việc khác.</p>
-          </div>
 
-          {/* 3. Nội dung */}
-          <div>
-            <div className="mb-1.5 flex items-baseline justify-between gap-3">
-              <label htmlFor="voice-content" className="text-sm font-semibold text-cocoa">
-                Nội dung <span className="text-rosy-deep">*</span>
+            <input type="text" name="website" value={form.website} onChange={(e) => set('website', e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
+            {/* Hai quyền tách riêng: đọc thư (bắt buộc) và kể lại công khai (tuỳ chọn) */}
+            <div className="space-y-3">
+              <div>
+                <label className={`flex cursor-pointer items-start gap-3 rounded-xl text-sm text-cocoa ${errors.consent ? '-mx-3 bg-danger-soft p-3 ring-1 ring-danger' : ''}`}>
+                  <input id="voice-consent" type="checkbox" className="check" aria-invalid={!!errors.consent} checked={form.consent} onChange={(e) => set('consent', e.target.checked)} />
+                  <span>
+                    Mình đồng ý để nhóm ULIS Connect <strong className="font-semibold">đọc</strong> lá thư này. <span className="text-rosy-deep">*</span>
+                  </span>
+                </label>
+                <FieldError className="!mt-1">{errors.consent}</FieldError>
+              </div>
+              <label className="flex cursor-pointer items-start gap-3 text-sm text-cocoa">
+                <input id="voice-story" type="checkbox" className="check" checked={form.allowStory} onChange={(e) => set('allowStory', e.target.checked)} />
+                <span>
+                  Cho phép nhóm <strong className="font-semibold">kể lại câu chuyện trên podcast</strong>, sau khi ẩn mọi thông tin cá nhân. <span className="text-cocoa-muted">(không bắt buộc)</span>
+                </span>
               </label>
-              <span className="text-xs text-cocoa-muted" data-tabular-nums>{form.content.length}/4000</span>
             </div>
-            <textarea
-              id="voice-content"
-              rows={5}
-              maxLength={4000}
-              className="field resize-y lg:h-32"
-              value={form.content}
-              onChange={(e) => set('content', e.target.value)}
-              placeholder="Hãy viết điều bạn muốn nói…"
-              aria-invalid={!!errors.content}
-            />
-            <FieldError>{errors.content}</FieldError>
-          </div>
-
-          <input type="text" name="website" value={form.website} onChange={(e) => set('website', e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-
-          <label className={`flex cursor-pointer items-start gap-3 rounded-xl text-sm text-cocoa ${errors.consent ? '-mx-3 bg-danger-soft p-3 ring-1 ring-danger' : ''}`}>
-            <input id="voice-consent" aria-invalid={!!errors.consent} type="checkbox" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
-            <span>
-              Mình đồng ý để nhóm ULIS Connect <strong className="font-semibold">đọc</strong> lá thư này. <span className="text-rosy-deep">*</span>
-            </span>
-          </label>
-          <FieldError className="!mt-1">{errors.consent}</FieldError>
-          <label className="!mt-3 flex cursor-pointer items-start gap-3 text-sm text-cocoa">
-            <input id="voice-story" type="checkbox" checked={form.allowStory} onChange={(e) => set('allowStory', e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
-            <span>
-              Cho phép nhóm <strong className="font-semibold">kể lại câu chuyện trên podcast</strong>, sau khi ẩn mọi thông tin cá nhân. <span className="text-cocoa-muted">(không bắt buộc)</span>
-            </span>
-          </label>
-
-          {/* Nút gửi luôn trong tầm nhìn khi form dài */}
-          <div className="sheet-footer -mx-6 px-6 sm:-mx-8 sm:px-8">
-            <ErrorSummary count={Object.keys(errors).length} />
-            {status === 'error' && <p className="mb-2 rounded-xl bg-sand px-3 py-2 text-sm text-cocoa" role="alert">{errorText}</p>}
-            <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70 lg:!py-2.5">
-              {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-              {status === 'sending' ? 'Đang gửi…' : 'Bỏ thư vào hòm'}
-            </button>
-            <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-cocoa-muted">
-              <Lock className="h-3.5 w-3.5" />
-              Có thể gửi ẩn danh, không cần tên hay email
-            </p>
-          </div>
-          <SupportBox />
-        </form>
+          </form>
+          <SupportBox className="mt-6" />
+        </>
       )}
     </Sheet>
   );
