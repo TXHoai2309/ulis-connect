@@ -11,7 +11,7 @@ export const siteConfig = {
   // Link "Web app" của Google Apps Script (nhận dữ liệu 2 form → Google Sheet).
   // Cách tạo: xem tai-lieu-ban-giao/HUONG_DAN_NOI_FORM.md
   // Để trống "" = bản demo: form vẫn chạy hiệu ứng nhưng KHÔNG gửi dữ liệu đi đâu.
-  formEndpoint: '',
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbxh9eBlvqZJ1ad9SgteRMWfJlM4VA1VCibML3Yk7nLTJbEheRWobqs41bZQwk0egGh8/exec',
 
   // Mã GoatCounter để đếm lượt xem / lượt nghe (ví dụ "ulisconnect").
   // Để trống "" = tắt thống kê.
