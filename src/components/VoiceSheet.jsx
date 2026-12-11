@@ -134,8 +134,8 @@ export default function VoiceSheet({ open, onClose }) {
           </p>
 
           {/* 1. Gửi gì, về chuyện gì: hai ô chọn thả xuống cạnh nhau cho gọn */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-6 lg:gap-y-3">
+            <div className="lg:col-span-2">
               <label htmlFor="voice-type" className="field-label">Bạn muốn gửi</label>
               <select id="voice-type" className="field" value={form.type} onChange={(e) => set('type', e.target.value)}>
                 {voiceTypes.map((t) => (
@@ -143,7 +143,7 @@ export default function VoiceSheet({ open, onClose }) {
                 ))}
               </select>
             </div>
-            <div>
+            <div className="lg:col-span-2">
               <label htmlFor="voice-topic" className="field-label">Chủ đề</label>
               <select id="voice-topic" className="field" value={form.topic} onChange={(e) => set('topic', e.target.value)}>
                 {voiceTopics.map((t) => (
@@ -151,11 +151,9 @@ export default function VoiceSheet({ open, onClose }) {
                 ))}
               </select>
             </div>
-          </div>
 
-          {/* 2. Ai gửi: ẩn danh là mặc định (khách muốn phần ẩn danh nằm phía trên) */}
-          <div className="grid gap-4 lg:grid-cols-3 lg:gap-3">
-            <div role="group" aria-labelledby="voice-identity-label">
+            {/* Ai gửi: ẩn danh là mặc định (khách muốn phần ẩn danh nằm phía trên). Máy tính: 3 ô chọn chung một hàng */}
+            <div className="col-span-2" role="group" aria-labelledby="voice-identity-label">
               <p id="voice-identity-label" className="field-label">Danh tính</p>
               <div className="grid grid-cols-2 gap-1 rounded-full bg-blush p-1">
                 {['Ẩn danh', 'Để lại tên'].map((o) => (
@@ -171,7 +169,7 @@ export default function VoiceSheet({ open, onClose }) {
                 ))}
               </div>
             </div>
-            <div>
+            <div className="col-span-2 lg:col-span-3">
               <label htmlFor="voice-name" className="field-label">
                 {form.identity === 'Ẩn danh' ? 'Nickname' : 'Tên của bạn'} <span className="font-normal text-cocoa-muted">(không bắt buộc)</span>
               </label>
@@ -183,14 +181,14 @@ export default function VoiceSheet({ open, onClose }) {
                 placeholder={form.identity === 'Ẩn danh' ? 'VD: Mây nhỏ K60' : 'VD: Minh Anh'}
               />
             </div>
-            <div>
+            <div className="col-span-2 lg:col-span-3">
               <label htmlFor="voice-email" className="field-label">
                 Email <span className="font-normal text-cocoa-muted">(không bắt buộc)</span>
               </label>
               <input id="voice-email" type="email" className="field" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="ten@vnu.edu.vn" autoComplete="email" inputMode="email" aria-describedby="voice-email-note" aria-invalid={!!errors.email} />
               <FieldError>{errors.email}</FieldError>
             </div>
-            <p id="voice-email-note" className="-mt-2 text-xs text-cocoa-muted lg:col-span-3 lg:-mt-1">Email chỉ để nhóm trả lời lá thư nếu bạn muốn, không dùng vào việc khác.</p>
+            <p id="voice-email-note" className="col-span-2 -mt-2 text-xs text-cocoa-muted lg:col-span-6 lg:-mt-1">Email chỉ để nhóm trả lời lá thư nếu bạn muốn, không dùng vào việc khác.</p>
           </div>
 
           {/* 3. Nội dung */}
