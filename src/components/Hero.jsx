@@ -105,16 +105,17 @@ export default function Hero({ onOpenVoice }) {
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-4 pt-6 sm:px-6 sm:pt-10 lg:justify-center lg:px-8 lg:py-10">
           <div className="lg:max-w-[38rem]">
-            <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-3xl border border-line bg-paper/80 px-4 py-2 shadow-soft backdrop-blur">
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-rosy-deep">
-                <span className="h-2.5 w-2.5 rounded-full bg-coral animate-onair" />
+            {/* Dòng ON AIR: chữ nhỏ không khung cho gọn (nội dung theo ảnh mẫu trong file Ý kiến) */}
+            <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-bold uppercase tracking-[0.08em] sm:gap-x-2 sm:tracking-[0.18em]">
+              <span className="inline-flex items-center gap-2 text-rosy-deep">
+                <span className="h-2 w-2 rounded-full bg-coral animate-onair" />
                 On Air
               </span>
-              <span className="hidden h-4 w-px bg-line sm:block" />
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-cocoa-muted">A podcast space for ULIS students</span>
-            </div>
+              <span className="hidden text-cocoa-muted min-[380px]:inline" aria-hidden="true">·</span>
+              <span className="font-semibold tracking-[0.06em] text-cocoa-muted sm:tracking-[0.14em]">A podcast space for ULIS students</span>
+            </p>
 
-            <p className="mt-4 text-sm font-extrabold uppercase tracking-[0.22em] text-cocoa sm:mt-6 sm:text-lg lg:mt-5">ULIS Connect.</p>
+            <p className="mt-3 text-sm font-extrabold uppercase tracking-[0.22em] text-cocoa sm:mt-4 sm:text-lg">ULIS Connect.</p>
             <h1 className="mt-2 text-[2.125rem] font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.125rem]">
               <span className="font-accent font-semibold italic text-rosy-deep">Your Voice,</span>
               <br />
