@@ -18,7 +18,7 @@ Xong bước này, mọi tâm sự và đơn đăng ký gửi từ web sẽ tự
 1. Trên thanh menu của Sheet, chọn **Tiện ích mở rộng → Apps Script** (*Extensions → Apps Script*).
 2. Một tab mới mở ra, có sẵn vài dòng `function myFunction() {...}`. **Xoá hết** các dòng đó.
 3. Mở file `apps-script/Code.gs` (bên làm web gửi kèm), **sao chép toàn bộ** và **dán** vào.
-4. Bấm biểu tượng **💾 Lưu** (hoặc Ctrl + S).
+4. Bấm biểu tượng **💾 Lưu** (hoặc Ctrl + S). Đợi dòng *"Nội dung thay đổi chưa lưu"* trên cùng biến mất rồi mới sang bước 3 — chưa lưu mà triển khai thì Google chạy bản trống.
 
 ## Bước 3 — Triển khai (Deploy)
 
@@ -27,7 +27,7 @@ Xong bước này, mọi tâm sự và đơn đăng ký gửi từ web sẽ tự
 3. Điền:
    - **Mô tả:** `Form ULIS Connect`
    - **Thực thi với tư cách:** **Tôi** (*Me* — chính Gmail của nhóm)
-   - **Người có quyền truy cập:** **Bất kỳ ai** (*Anyone*)
+   - **Người có quyền truy cập:** **Bất kỳ ai** (*Anyone*). Mặc định đang là *"Chỉ mình tôi"* — phải đổi, và **không** chọn *"Bất kỳ ai có tài khoản Google"*.
 4. Bấm **Triển khai** (*Deploy*).
 5. Google hỏi cấp quyền → **Cho phép truy cập** → chọn Gmail của nhóm.
    - Nếu hiện cảnh báo *"Google chưa xác minh ứng dụng này"*: bấm **Nâng cao** (*Advanced*) → **Truy cập ULIS Connect (không an toàn)**. Đây là đoạn mã của chính nhóm nên an toàn; cảnh báo này luôn hiện với mã tự viết.
@@ -40,7 +40,9 @@ Xong bước này, mọi tâm sự và đơn đăng ký gửi từ web sẽ tự
 2. Bấm **Sao chép** và **gửi link này qua Zalo** cho bên làm web.
 3. (Tuỳ chọn) Dán link đó vào trình duyệt: thấy dòng *"ULIS Connect form endpoint đang hoạt động."* là đã đúng.
 
-Bên làm web dán link vào web là xong. Lần đầu có người gửi form, Sheet sẽ tự tạo 2 tab **"Tâm sự"** và **"Đăng ký"**.
+> ⚠️ Phải mở Apps Script **từ trong Google Sheet** (Tiện ích mở rộng → Apps Script) như bước 2. Nếu tạo dự án thẳng ở trang script.google.com thì đoạn mã không biết ghi vào Sheet nào và sẽ báo lỗi.
+
+Bên làm web dán link vào web là xong. Lần đầu có người gửi form, Sheet sẽ tự tạo 2 tab **"Tâm sự"** và **"Đăng ký"** ở thanh dưới cùng. Tab *"Trang tính1"* có sẵn sẽ luôn trống — bình thường, có thể xoá.
 
 ---
 
