@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Star, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
 import { testimonialsData, wallStats, surveyStats } from '../data/projectData';
 import Sheet from './ui/Sheet';
+import CarouselDots from './ui/CarouselDots';
 
 const noteColors = {
   blush: 'bg-note-blush',
@@ -30,7 +31,7 @@ function NoteCard({ card, onOpen }) {
             {card.badge}
           </span>
         </div>
-        <p className="mt-4 line-clamp-6 text-[15px] leading-relaxed text-cocoa">“{card.quote}”</p>
+        <p className="mt-4 line-clamp-5 text-[15px] leading-relaxed text-cocoa">“{card.quote}”</p>
       </div>
       <p className="border-t border-cocoa/10 pt-3 font-accent text-base italic text-cocoa">— {card.author}</p>
     </button>
@@ -39,13 +40,14 @@ function NoteCard({ card, onOpen }) {
 
 export default function ConnectionWall({ onOpenVoice }) {
   const [open, setOpen] = useState(null);
+  const rowRef = useRef(null);
   const students = testimonialsData.filter((c) => !c.isExpert);
   const experts = testimonialsData.filter((c) => c.isExpert);
 
   return (
-    <section id="connection-wall" className="linen relative py-14 sm:py-24">
+    <section id="connection-wall" className="linen relative py-11 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="reveal mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div className="reveal mb-7 flex sm:mb-12 flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-3xl">
             <p className="eyebrow">Sau những số ON AIR, ULISers và Chuyên gia nói gì?</p>
             <h2 className="section-title mt-3">THE CONNECTION WALL: YOU ARE NOT ALONE.</h2>
@@ -59,7 +61,7 @@ export default function ConnectionWall({ onOpenVoice }) {
 
         {/* Bức tường bưu thiếp cảm xúc: 3 thẻ sinh viên + 2 thẻ chuyên gia/giảng viên */}
         {/* Điện thoại: vuốt ngang · Máy tính: 3 thẻ trên + 2 thẻ dưới */}
-        <div className="snap-row -mx-4 flex gap-5 overflow-x-auto px-4 pb-4 pt-3 md:mx-0 md:grid md:grid-cols-6 md:gap-7 md:overflow-visible md:px-0 md:pb-0">
+        <div ref={rowRef} className="snap-row -mx-4 flex gap-5 overflow-x-auto px-4 pb-4 pt-3 md:mx-0 md:grid md:grid-cols-6 md:gap-7 md:overflow-visible md:px-0 md:pb-0">
           {students.map((c) => (
             <div key={c.id} className="w-[82%] shrink-0 md:col-span-2 md:w-auto">
               <NoteCard card={c} onOpen={setOpen} />
@@ -71,7 +73,7 @@ export default function ConnectionWall({ onOpenVoice }) {
             </div>
           ))}
         </div>
-        <p className="mt-1 text-xs text-cocoa-muted md:hidden">← Vuốt ngang để đọc thêm cảm nhận →</p>
+        <CarouselDots rowRef={rowRef} count={testimonialsData.length} label="Chuyển giữa các cảm nhận" className="md:hidden" />
 
         {/* Thẻ số liệu — tách riêng khỏi các thẻ trên */}
         <div className="reveal mt-10 rounded-[2rem] bg-rosy-deep p-6 text-white shadow-lift sm:mt-14 sm:p-10">
@@ -79,9 +81,9 @@ export default function ConnectionWall({ onOpenVoice }) {
             <div className="lg:col-span-4">
               <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/85">
                 <Sparkles className="h-4 w-4" />
-                Những con số biết nói
+                Khảo sát của dự án
               </p>
-              <h3 className="mt-2 text-2xl font-bold leading-snug text-white sm:text-3xl">Vì sao ULIS Connect cần có mặt?</h3>
+              <h3 className="mt-2 text-2xl font-bold leading-snug text-white sm:text-3xl">Những con số kể câu chuyện của ULISers</h3>
               <p className="mt-2 text-sm text-white/80">{surveyStats.source}</p>
             </div>
             <div className="grid grid-cols-3 gap-3 sm:gap-6 lg:col-span-8 lg:border-l lg:border-white/20 lg:pl-10">

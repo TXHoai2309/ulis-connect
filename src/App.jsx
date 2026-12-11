@@ -4,7 +4,6 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
 import BenefitsSection from './components/BenefitsSection';
-import MoodCorner from './components/MoodCorner';
 import PodcastRoom from './components/PodcastRoom';
 import ConnectionWall from './components/ConnectionWall';
 import Activities from './components/Activities';
@@ -69,14 +68,12 @@ function Page() {
         <AboutSection />
         {/* 3. Lợi ích */}
         <BenefitsSection onOpenRegister={() => openRegister()} />
-        {/* Góc dừng chân: chọn tâm trạng → gợi ý tập + góc hít thở */}
-        <MoodCorner onOpenEpisode={openEpisode} onOpenVoice={openVoice} />
-        {/* 4. Các số Podcast */}
+        {/* 4. Các số Podcast (có thanh chọn tâm trạng + bài hít thở) */}
         <PodcastRoom detailEpisode={detailEpisode} setDetailEpisode={setDetailEpisode} />
-        {/* 5. Cảm nhận ULISers */}
-        <ConnectionWall onOpenVoice={openVoice} />
         {/* Hoạt động trực tiếp + Đăng ký tham gia (tiêu chí 7) */}
         <Activities onOpenRegister={openRegister} />
+        {/* 5. Cảm nhận ULISers */}
+        <ConnectionWall onOpenVoice={openVoice} />
         {/* 6. Gửi tâm sự */}
         <VoiceBox onOpenVoice={openVoice} />
       </main>
@@ -88,12 +85,12 @@ function Page() {
       <button
         type="button"
         onClick={openVoice}
+        aria-label="Gửi tâm sự"
         aria-hidden={hideFab}
         tabIndex={hideFab ? -1 : 0}
-        className={`fixed right-4 z-30 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-rosy-deep px-5 text-sm font-bold text-white shadow-lift transition-all duration-300 sm:hidden ${miniVisible ? 'bottom-[7.5rem]' : 'bottom-5'} ${hideFab ? 'pointer-events-none translate-y-4 opacity-0' : 'opacity-100'}`}
+        className={`fixed right-4 z-30 grid h-[3.25rem] w-[3.25rem] place-items-center rounded-full bg-rosy-deep text-white shadow-lift ring-4 ring-shell/70 transition-all duration-300 sm:hidden ${miniVisible ? 'bottom-[7.5rem]' : 'bottom-5'} ${hideFab ? 'pointer-events-none translate-y-4 opacity-0' : 'opacity-100'}`}
       >
-        <Mail className="h-4 w-4" />
-        Gửi tâm sự
+        <Mail className="h-5 w-5" />
       </button>
 
       <MiniPlayerBar onOpenEpisode={openEpisode} />

@@ -109,10 +109,10 @@ export const benefitsList = [
   {
     id: 1,
     tag: '01 · An toàn & riêng tư',
-    title: 'Không gian an toàn & Bảo mật tuyệt đối',
-    description: 'Tự do bộc bạch các áp lực trong học tập, công việc và cuộc sống với chế độ ẩn danh 100%.',
+    title: 'Không gian an toàn & Bảo mật',
+    description: 'Tự do bộc bạch các áp lực trong học tập, công việc và cuộc sống với lựa chọn gửi ẩn danh.',
     more: 'Khi gửi tâm sự, bạn chọn "Ẩn danh" là xong — không cần tên, không cần email. Nội dung chỉ nhóm thực hiện dự án đọc được và chỉ được nhắc đến trên sóng khi bạn đồng ý.',
-    highlight: '100% ẩn danh nếu bạn chọn',
+    highlight: 'Ẩn danh nếu bạn chọn',
     theme: 'rosy',
   },
   {
@@ -165,7 +165,7 @@ export const podcastEpisodes = [
     description:
       'Số phát sóng đầu tiên chia sẻ những trải nghiệm, bỡ ngỡ và khó khăn thường gặp của sinh viên năm nhất khi bước vào môi trường đại học — những "lần đầu" vừa mới mẻ, vừa có lúc thấy lạc lõng.',
     points: ['Những bỡ ngỡ đầu tiên ở môi trường đại học', 'Cảm giác lạc lõng và cách tìm thấy sự kết nối', 'Câu chuyện thật từ Hòm thư lắng nghe'],
-    moods: ['lonely', 'new'],
+    moods: ['new'],
   },
   {
     id: 2,

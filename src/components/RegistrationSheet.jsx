@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { CalendarHeart, CheckCircle2, Loader2, Send } from 'lucide-react';
 import Sheet from './ui/Sheet';
 import { submitForm } from '../lib/forms';
+import { focusField } from '../lib/focusField';
 import { trackEvent } from '../lib/analytics';
 import { facultyOptions, registrationOptions } from '../data/projectData';
 
@@ -39,7 +40,9 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
     else if (!/@/.test(form.contact) && !/^[0-9+\s.]{8,15}$/.test(form.contact.trim())) e.contact = 'Email hoặc số điện thoại chưa đúng định dạng.';
     if (!form.consent) e.consent = 'Bạn cần đồng ý để nhóm liên hệ lại.';
     setErrors(e);
-    return !Object.keys(e).length;
+    if (!Object.keys(e).length) return true;
+    focusField(e.fullName ? 'reg-name' : e.contact ? 'reg-contact' : 'reg-consent');
+    return false;
   };
 
   const onSubmit = async (e) => {
@@ -64,7 +67,7 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
   };
 
   return (
-    <Sheet open={open} onClose={close} eyebrow="Đăng ký tham gia hoạt động" title="Ghé phòng thu cùng ULIS Connect" size="md">
+    <Sheet scrollKey={status === 'done'} open={open} onClose={close} eyebrow="Đăng ký tham gia hoạt động" title="Ghé phòng thu cùng ULIS Connect" size="md">
       {status === 'done' ? (
         <div className="py-4 text-center">
           <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-blush text-rosy-deep">
@@ -133,21 +136,22 @@ export default function RegistrationSheet({ open, onClose, defaultActivity }) {
           <input type="text" name="website" value={form.website} onChange={set('website')} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
           <label className="flex cursor-pointer items-start gap-3 text-sm text-cocoa">
-            <input type="checkbox" checked={form.consent} onChange={set('consent')} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
+            <input id="reg-consent" type="checkbox" checked={form.consent} onChange={set('consent')} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
             <span>Mình đồng ý để Nhóm 14 dùng thông tin trên để liên hệ sắp xếp hoạt động.</span>
           </label>
           {errors.consent && <p className="-mt-2 text-sm text-rosy-deep">{errors.consent}</p>}
 
-          {status === 'error' && <p className="rounded-xl bg-sand px-3 py-2 text-sm text-cocoa">Chưa gửi được, có thể do mạng. Bạn thử lại sau ít phút nhé.</p>}
-
-          <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70">
-            {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-            {status === 'sending' ? 'Đang gửi…' : 'Xác nhận đăng ký'}
-          </button>
-          <p className="flex items-center justify-center gap-1.5 text-xs text-cocoa-muted">
-            <CalendarHeart className="h-3.5 w-3.5" />
-            Nhóm sẽ liên hệ xác nhận lịch trong vài ngày.
-          </p>
+          <div className="sticky bottom-0 z-10 -mx-6 -mb-6 border-t border-line bg-shell/95 px-6 py-3 backdrop-blur sm:-mx-8 sm:-mb-8 sm:px-8">
+            {status === 'error' && <p className="mb-2 rounded-xl bg-sand px-3 py-2 text-sm text-cocoa" role="alert">Chưa gửi được nên nhóm chưa nhận đăng ký. Thông tin bạn điền vẫn còn đây, bạn thử lại sau ít phút nhé.</p>}
+            <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70">
+              {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+              {status === 'sending' ? 'Đang gửi…' : 'Xác nhận đăng ký'}
+            </button>
+            <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-cocoa-muted">
+              <CalendarHeart className="h-3.5 w-3.5" />
+              Nhóm sẽ liên hệ xác nhận lịch qua email hoặc số bạn để lại.
+            </p>
+          </div>
         </form>
       )}
     </Sheet>

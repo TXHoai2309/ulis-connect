@@ -1,9 +1,11 @@
-// "Góc dừng chân": Hôm nay bạn thấy thế nào? (gợi ý tập podcast) + Góc hít thở 4-7-8.
+// "Hôm nay bạn thấy thế nào?" (gợi ý tập podcast) + bài hít thở 4-7-8 trong cửa sổ nhỏ.
 // Hai ý làm thêm, khách đồng ý 11/12/2026 ("làm sáng tạo miễn phù hợp với page").
+// Theo góp ý rà soát 11/12: không đứng thành section riêng nữa — đặt gọn trong THE PODCAST ROOM.
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Wind, Play, Square } from 'lucide-react';
 import { moods, podcastEpisodes } from '../data/projectData';
 import { trackEvent } from '../lib/analytics';
+import Sheet from './ui/Sheet';
 
 const PHASES = [
   { key: 'in', label: 'Hít vào', seconds: 4, scale: 1 },
@@ -44,6 +46,9 @@ function Breathing() {
     return () => clearInterval(timer.current);
   }, [running, phase, cycle]);
 
+  // đóng cửa sổ thì dừng hẳn
+  useEffect(() => () => clearInterval(timer.current), []);
+
   const start = () => {
     trackEvent('goc-hit-tho', 'Bắt đầu góc hít thở');
     setCycle(0);
@@ -61,15 +66,12 @@ function Breathing() {
   const duration = p ? p.seconds : 0.6;
 
   return (
-    <div className="card reveal flex flex-col items-center p-6 text-center sm:p-8">
-      <p className="eyebrow">
-        <Wind className="h-4 w-4" />
-        Góc hít thở 1 phút
+    <div className="flex flex-col items-center text-center">
+      <p className="max-w-sm text-[15px] text-cocoa-muted">
+        Nhịp thở 4-7-8: hít vào 4 giây, giữ 7 giây, thở ra 8 giây. Làm 3 vòng, khoảng một phút. Đây là bài thư giãn nhẹ, không thay thế tư vấn tâm lý.
       </p>
-      <h3 className="mt-2 text-2xl font-bold">Chậm lại một chút nhé</h3>
-      <p className="mt-2 max-w-sm text-[15px] text-cocoa-muted">Nhịp thở 4-7-8: hít vào 4 giây, giữ 7 giây, thở ra 8 giây. Làm 3 vòng, khoảng một phút.</p>
 
-      <div className="relative my-6 grid h-44 w-44 place-items-center sm:my-7 sm:h-52 sm:w-52" aria-live="polite">
+      <div className="relative my-7 grid h-48 w-48 place-items-center sm:h-52 sm:w-52" aria-live="polite">
         <div className="absolute inset-0 rounded-full bg-blush" />
         <div
           className="absolute inset-3 rounded-full bg-gradient-to-br from-rosy to-rosy-deep shadow-lift"
@@ -107,73 +109,74 @@ function Breathing() {
   );
 }
 
-export default function MoodCorner({ onOpenEpisode, onOpenVoice }) {
+/** Thanh "Hôm nay bạn thấy thế nào?" gọn, đặt trên danh sách tập trong THE PODCAST ROOM. */
+export default function MoodBar({ onOpenEpisode }) {
   const [mood, setMood] = useState(null);
+  const [breathOpen, setBreathOpen] = useState(false);
   const ep = mood ? podcastEpisodes.find((e) => e.moods.includes(mood.key)) : null;
 
   return (
-    <section id="goc-dung-chan" className="relative bg-shell py-14 sm:py-24" aria-label="Góc dừng chân">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-5 lg:grid-cols-12">
-          <div className="card reveal p-6 sm:p-8 lg:col-span-7">
-            <p className="eyebrow">
-              <span className="h-2 w-2 rounded-full bg-coral" />
-              Góc dừng chân
-            </p>
-            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Hôm nay bạn thấy thế nào?</h2>
-            <p className="mt-2 text-[15px] text-cocoa-muted">Chọn điều gần với bạn nhất, tụi mình gợi ý một số podcast hợp tâm trạng.</p>
-
-            <div className="mt-6 flex flex-wrap gap-2.5" role="group" aria-label="Chọn tâm trạng">
-              {moods.map((m) => (
-                <button
-                  key={m.key}
-                  type="button"
-                  onClick={() => {
-                    setMood(m);
-                    trackEvent(`tam-trang-${m.key}`, `Chọn tâm trạng: ${m.label}`);
-                  }}
-                  aria-pressed={mood?.key === m.key}
-                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-[15px] font-medium transition-all ${
-                    mood?.key === m.key ? 'border-rosy-deep bg-rosy-deep text-white shadow-button' : 'border-line bg-white text-cocoa hover:border-rosy hover:bg-blush'
-                  }`}
-                >
-                  <span aria-hidden="true">{m.emoji}</span>
-                  {m.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-6 min-h-[9rem]" aria-live="polite">
-              {mood && ep ? (
-                <div key={mood.key} className="animate-fadeIn">
-                  <p className="text-[15px] font-medium text-cocoa">{mood.reply}</p>
-                  <button
-                    type="button"
-                    onClick={() => onOpenEpisode(ep)}
-                    className="group mt-3 flex w-full items-center gap-4 rounded-2xl bg-blush/70 p-3 text-left transition-colors hover:bg-blush"
-                  >
-                    <img src={ep.coverImg} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" loading="lazy" />
-                    <span className="min-w-0 flex-1">
-                      <span className="text-xs font-bold uppercase tracking-wider text-rosy-deep">{ep.badge}</span>
-                      <span className="block font-bold leading-snug text-cocoa">{ep.title}</span>
-                    </span>
-                    <ArrowRight className="h-5 w-5 shrink-0 text-rosy-deep transition-transform group-hover:translate-x-1" />
-                  </button>
-                  <button type="button" onClick={onOpenVoice} className="mt-3 text-sm font-semibold text-rosy-deep underline underline-offset-4">
-                    Hoặc kể cho tụi mình nghe trong Hòm thư →
-                  </button>
-                </div>
-              ) : (
-                <p className="rounded-2xl border border-dashed border-line p-5 text-[15px] text-cocoa-muted">Chọn một tâm trạng ở trên nhé — không có câu trả lời nào là sai cả.</p>
-              )}
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <Breathing />
+    <div className="reveal mb-8 rounded-[1.75rem] border border-line bg-paper/80 p-5 shadow-soft sm:p-6">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+        <div className="min-w-0 flex-1">
+          <p className="text-lg font-bold text-cocoa">Hôm nay bạn thấy thế nào?</p>
+          <p className="mt-0.5 text-sm text-cocoa-muted">Chọn điều gần với bạn nhất, tụi mình gợi ý một số podcast hợp tâm trạng.</p>
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Chọn tâm trạng">
+            {moods.map((m) => (
+              <button
+                key={m.key}
+                type="button"
+                onClick={() => {
+                  setMood(m);
+                  trackEvent(`tam-trang-${m.key}`, `Chọn tâm trạng: ${m.label}`);
+                }}
+                aria-pressed={mood?.key === m.key}
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-2xl border px-3 py-1.5 text-left text-sm font-medium leading-snug transition-all sm:rounded-full sm:px-4 ${
+                  mood?.key === m.key ? 'border-rosy-deep bg-rosy-deep text-white shadow-button' : 'border-line bg-white text-cocoa hover:border-rosy hover:bg-blush'
+                }`}
+              >
+                <span aria-hidden="true">{m.emoji}</span>
+                {m.label}
+              </button>
+            ))}
           </div>
         </div>
+        <button
+          type="button"
+          onClick={() => setBreathOpen(true)}
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-full border border-rosy/60 bg-blush px-4 text-sm font-semibold text-rosy-deep transition-colors hover:bg-white"
+        >
+          <Wind className="h-4 w-4 shrink-0" />
+          Dành một phút cho chính mình
+        </button>
       </div>
-    </section>
+
+      <div aria-live="polite">
+        {mood && ep && (
+          <div key={mood.key} className="mt-4 flex animate-fadeIn flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center">
+            <p className="text-sm font-medium text-cocoa sm:max-w-xs">{mood.reply}</p>
+            <button
+              type="button"
+              onClick={() => onOpenEpisode(ep)}
+              className="group flex flex-1 items-center gap-3 rounded-2xl bg-blush/70 p-2.5 text-left transition-colors hover:bg-blush"
+            >
+              <img src={ep.coverImg} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" loading="lazy" />
+              <span className="min-w-0 flex-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-rosy-deep">
+                  {ep.badge}
+                  {!ep.audio && ' · Sắp lên sóng'}
+                </span>
+                <span className="block text-sm font-bold leading-snug text-cocoa">{ep.title}</span>
+              </span>
+              <ArrowRight className="h-5 w-5 shrink-0 text-rosy-deep transition-transform group-hover:translate-x-1" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      <Sheet open={breathOpen} onClose={() => setBreathOpen(false)} eyebrow="Dành một phút cho chính mình" title="Chậm lại một chút nhé" size="sm">
+        {breathOpen && <Breathing />}
+      </Sheet>
+    </div>
   );
 }

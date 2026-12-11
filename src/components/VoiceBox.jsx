@@ -5,10 +5,10 @@ import SupportBox from './SupportBox';
 
 export default function VoiceBox({ onOpenVoice }) {
   return (
-    <section id="voice-box" className="grain relative overflow-hidden bg-blush py-14 sm:py-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+    <section id="voice-box" className="grain relative overflow-hidden bg-blush py-11 sm:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Hình minh hoạ hòm thư lớn */}
-        <div className="reveal relative mx-auto w-full max-w-[15rem] sm:max-w-sm lg:col-span-5">
+        <div className="reveal relative mx-auto w-full max-w-[11rem] sm:max-w-sm lg:col-span-5">
           <div className="absolute inset-6 rounded-full bg-sand blur-2xl" aria-hidden="true" />
           <svg viewBox="0 0 320 340" className="relative w-full drop-shadow-xl" role="img" aria-label="Minh hoạ hòm thư lắng nghe với những lá thư">
             <ellipse cx="160" cy="322" rx="120" ry="12" fill="#4A3434" opacity="0.12" />
@@ -29,7 +29,7 @@ export default function VoiceBox({ onOpenVoice }) {
               <path d="M4 6 L37 28 L70 6" fill="none" stroke="#BC8F8F" strokeWidth="2" />
               <circle cx="37" cy="30" r="6" fill="#D9776A" />
             </g>
-            <g transform="translate(26 150) rotate(12)">
+            <g transform="translate(6 188) rotate(12)">
               <rect width="58" height="38" rx="5" fill="#F7E7C4" stroke="#BC8F8F" strokeWidth="2" />
               <path d="M3 5 L29 22 L55 5" fill="none" stroke="#BC8F8F" strokeWidth="2" />
             </g>
@@ -55,7 +55,7 @@ export default function VoiceBox({ onOpenVoice }) {
             <div className="flex items-start gap-3 rounded-2xl bg-paper/80 p-4">
               <Lock className="mt-0.5 h-5 w-5 shrink-0 text-rosy-deep" />
               <p className="text-sm text-cocoa">
-                <strong className="font-semibold">Ẩn danh 100%</strong> nếu bạn muốn — không cần tên, không cần email.
+                <strong className="font-semibold">Ẩn danh</strong> nếu bạn muốn — không cần tên, không cần email.
               </p>
             </div>
             <div className="flex items-start gap-3 rounded-2xl bg-paper/80 p-4">

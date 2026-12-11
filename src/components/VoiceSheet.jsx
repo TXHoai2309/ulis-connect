@@ -5,6 +5,7 @@ import { Lock, Loader2, Send, Mail } from 'lucide-react';
 import Sheet from './ui/Sheet';
 import SupportBox from './SupportBox';
 import { submitForm } from '../lib/forms';
+import { focusField } from '../lib/focusField';
 import { trackEvent } from '../lib/analytics';
 import { voiceTopics, voiceTypes } from '../data/projectData';
 
@@ -60,7 +61,10 @@ export default function VoiceSheet({ open, onClose }) {
     if (form.email && !/^\S+@\S+\.\S+$/.test(form.email.trim())) errs.email = 'Email chưa đúng định dạng.';
     if (!form.consent) errs.consent = 'Bạn cần đồng ý để nhóm được đọc và xử lý nội dung.';
     setErrors(errs);
-    if (Object.keys(errs).length) return;
+    if (Object.keys(errs).length) {
+      focusField(errs.content ? 'voice-content' : errs.email ? 'voice-email' : 'voice-consent');
+      return;
+    }
 
     setStatus('sending');
     const res = await submitForm('tam-su', {
@@ -84,7 +88,7 @@ export default function VoiceSheet({ open, onClose }) {
   const sent = status === 'dropping' || status === 'done';
 
   return (
-    <Sheet open={open} onClose={close} eyebrow="Hòm thư lắng nghe" title={sent ? 'Lá thư đã vào hòm thư' : 'Gửi tâm sự cùng ULIS Connect'} size="lg">
+    <Sheet scrollKey={sent} open={open} onClose={close} eyebrow="Hòm thư lắng nghe" title={sent ? 'Lá thư đã vào hòm thư' : 'Gửi tâm sự cùng ULIS Connect'} size="lg">
       {sent ? (
         <div className="text-center">
           <Mailbox dropping={status === 'dropping'} />
@@ -201,23 +205,25 @@ export default function VoiceSheet({ open, onClose }) {
           <input type="text" name="website" value={form.website} onChange={(e) => set('website', e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
           <label className="flex cursor-pointer items-start gap-3 text-sm text-cocoa">
-            <input type="checkbox" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
+            <input id="voice-consent" type="checkbox" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-rosy-deep" />
             <span>
               Mình đồng ý để nhóm ULIS Connect đọc và xử lý nội dung này. Nếu chọn ẩn danh, danh tính của mình được giữ bí mật; câu chuyện chỉ được nhắc tới trên sóng khi đã ẩn mọi thông tin cá nhân.
             </span>
           </label>
           {errors.consent && <p className="-mt-3 text-sm text-rosy-deep">{errors.consent}</p>}
 
-          {status === 'error' && <p className="rounded-xl bg-sand px-3 py-2 text-sm text-cocoa">Chưa gửi được, có thể do mạng. Bạn thử lại sau ít phút nhé.</p>}
-
-          <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70">
-            {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-            {status === 'sending' ? 'Đang gửi…' : 'Bỏ thư vào hòm'}
-          </button>
-          <p className="flex items-center justify-center gap-1.5 text-xs text-cocoa-muted">
-            <Lock className="h-3.5 w-3.5" />
-            Có thể gửi ẩn danh 100%
-          </p>
+          {/* Nút gửi luôn trong tầm nhìn khi form dài */}
+          <div className="sticky bottom-0 z-10 -mx-6 border-t border-line bg-shell/95 px-6 py-3 backdrop-blur sm:-mx-8 sm:px-8">
+            {status === 'error' && <p className="mb-2 rounded-xl bg-sand px-3 py-2 text-sm text-cocoa" role="alert">Chưa gửi được nên lá thư chưa tới hòm. Nội dung bạn viết vẫn còn đây, bạn thử lại sau ít phút nhé.</p>}
+            <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70">
+              {status === 'sending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+              {status === 'sending' ? 'Đang gửi…' : 'Bỏ thư vào hòm'}
+            </button>
+            <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-cocoa-muted">
+              <Lock className="h-3.5 w-3.5" />
+              Có thể gửi ẩn danh, không cần tên hay email
+            </p>
+          </div>
           <SupportBox />
         </form>
       )}

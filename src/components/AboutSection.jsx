@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Headphones, MessageCircleHeart, Users, BarChart3, Star, ArrowRight, Quote } from 'lucide-react';
 import { aboutContent, coreValues, members, surveyStats } from '../data/projectData';
 import Sheet from './ui/Sheet';
+import CarouselDots from './ui/CarouselDots';
 
 const valueIcons = { listen: Headphones, share: MessageCircleHeart, connect: Users };
 
@@ -13,7 +14,7 @@ const initials = (name) =>
     .join('');
 
 function Avatar({ member, size = 'md' }) {
-  const box = size === 'lg' ? 'h-36 w-36' : 'h-24 w-24 sm:h-[6.5rem] sm:w-[6.5rem]';
+  const box = size === 'lg' ? 'h-36 w-36' : 'h-28 w-28 lg:h-24 lg:w-24 xl:h-[7.25rem] xl:w-[7.25rem]';
   return (
     <div className={`relative mx-auto ${box}`}>
       <div className="h-full w-full overflow-hidden rounded-full border-[3px] border-rosy bg-blush p-[3px]">
@@ -37,14 +38,15 @@ export default function AboutSection() {
   const [chartsOpen, setChartsOpen] = useState(false);
   const [openValue, setOpenValue] = useState(null);
   const [openMember, setOpenMember] = useState(null);
+  const teamRef = useRef(null);
 
   return (
-    <section id="about" className="relative bg-shell py-14 sm:py-24">
+    <section id="about" className="relative bg-shell py-11 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Bên trái ảnh — bên phải giới thiệu (file Ý kiến, Section 2) */}
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="reveal lg:col-span-5">
-            <figure className="relative mx-auto max-w-[19rem] -rotate-2 sm:max-w-md rounded-md bg-paper p-3.5 pb-5 shadow-lift transition-transform duration-500 hover:rotate-0">
+            <figure className="relative mx-auto max-w-[16rem] -rotate-2 sm:max-w-md rounded-md bg-paper p-3.5 pb-5 shadow-lift transition-transform duration-500 hover:rotate-0">
               <div className="washi absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-2 rounded-sm" aria-hidden="true" />
               <img src="./assets/team-group.webp" alt="7 thành viên Nhóm 14 trước biểu tượng ULIS" className="aspect-[4/3] w-full object-cover" loading="lazy" />
               <figcaption className="mt-3.5 text-center font-accent text-xl italic text-rosy-deep">Listen. Share. Connect ♡</figcaption>
@@ -67,7 +69,7 @@ export default function AboutSection() {
         </div>
 
         {/* 3 giá trị cốt lõi — bấm để xem thêm */}
-        <div className="snap-row -mx-4 mt-12 flex gap-4 overflow-x-auto px-4 pb-3 sm:mt-16 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+        <div className="mt-10 grid gap-3 sm:mt-16 md:grid-cols-3 md:gap-5">
           {coreValues.map((v) => {
             const Icon = valueIcons[v.key];
             return (
@@ -75,17 +77,20 @@ export default function AboutSection() {
                 key={v.key}
                 type="button"
                 onClick={() => setOpenValue(v)}
-                className="card tappable group w-[82%] shrink-0 p-6 text-left sm:p-7 md:w-auto"
+                className="card tappable group flex items-center gap-4 p-4 text-left md:block md:p-7"
               >
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-blush text-rosy-deep transition-colors group-hover:bg-rosy-deep group-hover:text-white">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blush text-rosy-deep transition-colors group-hover:bg-rosy-deep group-hover:text-white">
                   <Icon className="h-6 w-6" />
                 </span>
-                <h3 className="mt-4 text-xl font-bold">{v.title}</h3>
-                <p className="mt-1 text-sm font-semibold text-rosy-deep">{v.subtitle}</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-cocoa-muted">{v.desc}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-rosy-deep">
-                  Xem thêm <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <span className="block min-w-0 flex-1">
+                  <span className="block text-lg font-bold text-cocoa md:mt-4 md:text-xl">{v.title}</span>
+                  <span className="mt-0.5 block text-sm font-semibold text-rosy-deep md:mt-1">{v.subtitle}</span>
+                  <span className="mt-2 hidden text-[15px] leading-relaxed text-cocoa-muted md:block">{v.desc}</span>
+                  <span className="mt-4 hidden items-center gap-1 text-sm font-semibold text-rosy-deep md:inline-flex">
+                    Xem thêm <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </span>
+                <ArrowRight className="h-5 w-5 shrink-0 text-rosy-deep md:hidden" aria-hidden="true" />
               </button>
             );
           })}
@@ -117,31 +122,31 @@ export default function AboutSection() {
         </div>
 
         {/* Đội ngũ 7 thành viên */}
-        <div id="team" className="mt-20">
+        <div id="team" className="mt-14 sm:mt-20">
           <div className="reveal flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
-              <p className="eyebrow">Đội ngũ phát triển dự án · Nhóm 14</p>
-              <h3 className="mt-2 text-2xl font-bold sm:text-3xl">7 thành viên đồng hành cùng ULIS Connect</h3>
+              <p className="eyebrow">Đội ngũ phát triển dự án · 7 thành viên Nhóm 14</p>
+              <h3 className="mt-2 text-2xl font-bold sm:text-3xl">Những người đứng sau mỗi tiếng nói</h3>
             </div>
-            <p className="max-w-md text-[15px] text-cocoa-muted">Những sinh viên ULIS cùng chung tâm huyết tạo nên một góc phòng thu ấm áp và an toàn cho cộng đồng.</p>
+            <p className="hidden max-w-md text-[15px] text-cocoa-muted md:block">Những sinh viên ULIS cùng chung tâm huyết tạo nên một góc phòng thu ấm áp và an toàn cho cộng đồng.</p>
           </div>
 
-          <div className="snap-row -mx-4 mt-8 flex gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 md:grid-cols-4 lg:grid-cols-7">
+          <div ref={teamRef} className="snap-row -mx-4 mt-6 flex gap-4 sm:mt-8 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 md:grid-cols-4 lg:grid-cols-7">
             {members.map((m) => (
               <button
                 key={m.name}
                 type="button"
                 onClick={() => setOpenMember(m)}
-                className="card tappable w-[11.5rem] shrink-0 px-4 pb-5 pt-6 text-center sm:w-auto"
+                className="card tappable flex w-[11.5rem] shrink-0 flex-col items-center px-4 pb-5 pt-6 text-center sm:w-auto lg:px-2 xl:px-3"
               >
                 <Avatar member={m} />
                 <p className="mt-4 text-[15px] font-bold leading-snug text-cocoa">{m.name}</p>
-                <p className="mt-1 text-sm font-medium leading-snug text-rosy-deep">{m.role}</p>
+                <p className="mt-1 line-clamp-3 text-sm font-medium leading-snug text-rosy-deep">{m.role}</p>
                 <p className="mt-2 text-xs text-cocoa-muted">{m.major}</p>
               </button>
             ))}
           </div>
-          <p className="mt-1 text-xs text-cocoa-muted sm:hidden">← Vuốt ngang để xem cả nhóm →</p>
+          <CarouselDots rowRef={teamRef} count={members.length} label="Chuyển giữa các thành viên" className="sm:hidden" />
         </div>
       </div>
 

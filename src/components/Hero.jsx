@@ -62,10 +62,10 @@ export default function Hero({ onOpenVoice }) {
       <div className="pointer-events-none absolute -right-32 -top-24 h-[30rem] w-[30rem] rounded-full bg-blush blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-40 -left-24 h-[26rem] w-[26rem] rounded-full bg-sand blur-3xl" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-10 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-14 lg:pt-16">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-4 pb-9 pt-5 sm:gap-10 sm:px-6 sm:pb-10 sm:pt-12 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-14 lg:pt-16">
         {/* Bên trái: nội dung */}
         <div className="lg:col-span-7">
-          <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-line bg-paper/80 px-4 py-2 shadow-soft backdrop-blur">
+          <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-3xl border border-line bg-paper/80 px-4 py-2 shadow-soft backdrop-blur">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-rosy-deep">
               <span className="h-2.5 w-2.5 rounded-full bg-coral animate-onair" />
               On Air
@@ -74,29 +74,29 @@ export default function Hero({ onOpenVoice }) {
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-cocoa-muted">A podcast space for ULIS students</span>
           </div>
 
-          <p className="mt-6 text-base font-extrabold uppercase tracking-[0.22em] text-cocoa sm:text-lg">ULIS Connect.</p>
+          <p className="mt-4 text-base font-extrabold sm:mt-6 uppercase tracking-[0.22em] text-cocoa sm:text-lg">ULIS Connect.</p>
           <h1 className="mt-2 text-[2.65rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.4rem]">
             <span className="font-accent font-semibold italic text-rosy-deep">Your Voice,</span>
             <br />
             Our Connection.
           </h1>
 
-          <p className="mt-5 text-lg font-bold text-rosy-deep sm:text-xl">{projectInfo.slogan}</p>
-          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-cocoa-muted sm:text-base">{projectInfo.heroIntro}</p>
+          <p className="mt-3 text-lg font-bold text-rosy-deep sm:mt-5 sm:text-xl">{projectInfo.slogan}</p>
+          <p className="mt-2 max-w-xl text-[15px] sm:mt-3 leading-relaxed text-cocoa-muted sm:text-base">{projectInfo.heroIntro}</p>
 
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#podcast" className="btn-primary">
+          <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3">
+            <a href="#podcast" className="btn-primary !px-4 sm:!px-6">
               Khám phá các số podcast
-              <Play className="h-4 w-4 fill-current" />
+              <Play className="hidden h-4 w-4 fill-current sm:block" />
             </a>
-            <button type="button" onClick={onOpenVoice} className="btn-ghost">
+            <button type="button" onClick={onOpenVoice} className="btn-ghost !px-4 sm:!px-6">
               Gửi tâm sự
-              <Mail className="h-4 w-4" />
+              <Mail className="hidden h-4 w-4 sm:block" />
             </button>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a href="#about" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-cocoa-muted transition-colors hover:text-cocoa">
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8">
+            <a href="#about" className="hidden items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-cocoa-muted transition-colors hover:text-cocoa sm:inline-flex">
               Cuộn để khám phá
               <ArrowDown className="h-4 w-4 animate-bounce text-rosy-deep" />
             </a>
@@ -106,7 +106,7 @@ export default function Hero({ onOpenVoice }) {
                 type="button"
                 onClick={() => setAmbientOn(toggleAmbient())}
                 aria-pressed={ambientOn}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors ${
                   ambientOn ? 'border-rosy-deep bg-rosy-deep text-white' : 'border-line bg-paper/80 text-cocoa-muted hover:border-rosy hover:text-cocoa'
                 }`}
               >
@@ -122,14 +122,6 @@ export default function Hero({ onOpenVoice }) {
           <div className="relative aspect-[4/5] max-h-[19rem] w-full overflow-hidden rounded-t-full rounded-b-[2.5rem] border-[6px] border-paper shadow-lift sm:max-h-none">
             <img src="./assets/hero-mic.webp" alt="Micro thu âm podcast trên nền vàng be ấm áp" className="h-full w-full object-cover" fetchpriority="high" />
             <div className="absolute inset-0 bg-gradient-to-t from-cocoa/30 via-transparent to-rosy/10" aria-hidden="true" />
-          </div>
-
-          {/* Biển ON AIR phát sáng */}
-          <div className="absolute -left-2 top-10 animate-floaty rounded-2xl border border-coral/40 bg-paper/95 px-4 py-2.5 shadow-lift sm:-left-6">
-            <span className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.22em] text-rosy-deep">
-              <span className="h-3 w-3 rounded-full bg-coral animate-onair" />
-              On Air
-            </span>
           </div>
 
           {/* Đĩa than quay khi đang phát */}
@@ -162,13 +154,13 @@ export default function Hero({ onOpenVoice }) {
             </div>
           </div>
           <div className="flex flex-1 items-center gap-3">
-            <div className="flex-1">
-              <IntroPlayer />
+            <div className="min-w-0 flex-1">
+              {projectIntro.audio ? <IntroPlayer /> : <p className="text-sm leading-snug text-cocoa-muted">Bản audio sắp lên sóng — mời bạn đọc trước nhé.</p>}
             </div>
             <button
               type="button"
               onClick={() => setIntroOpen(true)}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-semibold text-rosy-deep transition-colors hover:bg-blush"
+              className={projectIntro.audio ? 'btn-ghost shrink-0 !px-4 !py-2.5' : 'btn-primary shrink-0 !px-4 !py-2.5'}
             >
               <BookOpenText className="h-4 w-4" />
               <span className="hidden sm:inline">Đọc lời giới thiệu</span>
@@ -180,9 +172,11 @@ export default function Hero({ onOpenVoice }) {
 
       <Sheet open={introOpen} onClose={() => setIntroOpen(false)} eyebrow="Miêu tả dự án" title="ULIS Connect — một góc nhỏ để được lắng nghe" size="lg">
         <img src="./assets/team-group.webp" alt="7 thành viên Nhóm 14 trước biểu tượng ULIS" className="mb-6 aspect-[16/9] w-full rounded-2xl object-cover" loading="lazy" />
-        <div className="mb-6 rounded-2xl bg-blush/60 p-4">
-          <IntroPlayer compact />
-        </div>
+        {projectIntro.audio && (
+          <div className="mb-6 rounded-2xl bg-blush/60 p-4">
+            <IntroPlayer compact />
+          </div>
+        )}
         <div className="space-y-4 text-[15px] leading-relaxed text-cocoa">
           {projectIntro.paragraphs.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>

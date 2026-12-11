@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Play, Pause, Share2, CalendarDays, ArrowRight, Loader2, Sparkles } from 'lucide-react';
 import { podcastEpisodes } from '../data/projectData';
 import { siteConfig } from '../config';
@@ -6,7 +6,9 @@ import { usePlayer } from '../lib/player';
 import { trackEvent } from '../lib/analytics';
 import SoundWave from './ui/SoundWave';
 import Sheet from './ui/Sheet';
+import CarouselDots from './ui/CarouselDots';
 import PlayerControls from './PlayerControls';
+import MoodBar from './MoodCorner';
 
 const epHash = (ep) => `#so-${ep.episodeNumber}`;
 
@@ -37,7 +39,7 @@ function StatusPill({ ep }) {
       On Air
     </span>
   ) : (
-    <span className="inline-flex items-center rounded-full bg-paper/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cocoa-muted">Sắp lên sóng</span>
+    <span className="inline-flex items-center rounded-full bg-sand px-3 py-1 text-xs font-bold uppercase tracking-wider text-cocoa-muted">Sắp lên sóng</span>
   );
 }
 
@@ -45,6 +47,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
   const { isCurrent, isPlaying, notify } = usePlayer();
   const featured = podcastEpisodes.find((e) => e.isFeatured) || podcastEpisodes[0];
   const others = podcastEpisodes.filter((e) => e.id !== featured.id);
+  const rowRef = useRef(null);
 
   // Mở thẳng một tập khi link chia sẻ có dạng ...#so-02
   useEffect(() => {
@@ -74,9 +77,9 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
   const featuredPlaying = isCurrent(featured) && isPlaying;
 
   return (
-    <section id="podcast" className="relative bg-blush py-14 sm:py-24">
+    <section id="podcast" className="relative bg-blush py-11 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="reveal mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="reveal mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">
               <span className="h-2 w-2 rounded-full bg-coral animate-onair" />
@@ -85,8 +88,10 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
             <h2 className="section-title mt-3">THE PODCAST ROOM</h2>
             <p className="mt-3 max-w-2xl text-base text-cocoa-muted">Những câu chuyện gần gũi, những tâm tư chưa từng được kể.</p>
           </div>
-          <SoundWave active={isPlaying} bars={20} className="h-9" barClassName="bg-rosy" />
+          <SoundWave active={isPlaying} bars={20} className="hidden h-9 md:flex" barClassName="bg-rosy" />
         </div>
+
+        <MoodBar onOpenEpisode={setDetailEpisode} />
 
         <div className="grid gap-5 lg:grid-cols-12">
           {/* Số 01 — tập nổi bật nhất */}
@@ -118,19 +123,19 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
             </div>
             <div className="p-5 sm:p-7">
               <p className="text-sm font-semibold text-rosy-deep">{featured.theme}</p>
-              <h3 className="mt-1.5 text-2xl font-bold leading-snug sm:text-[1.7rem]">{featured.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-cocoa-muted">{featured.description}</p>
+              <h3 className="mt-1.5 text-xl font-bold leading-snug sm:text-[1.7rem]">{featured.title}</h3>
+              <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-cocoa-muted sm:line-clamp-none">{featured.description}</p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <PlayButton ep={featured} size="lg" />
+                {featured.audio && <PlayButton ep={featured} size="lg" />}
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     setDetailEpisode(featured);
                   }}
-                  className="btn-ghost !py-3"
+                  className={featured.audio ? 'btn-ghost !py-3' : 'btn-primary !py-3'}
                 >
-                  Chi tiết tập
+                  {featured.audio ? 'Chi tiết tập' : 'Xem giới thiệu'}
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <span className="inline-flex items-center gap-1.5 text-sm text-cocoa-muted">
@@ -142,7 +147,8 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
           </article>
 
           {/* Số 02 – 04 */}
-          <div className="snap-row -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 lg:col-span-5 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
+          <div className="min-w-0 lg:col-span-5">
+          <div ref={rowRef} className="snap-row -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:h-full lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
             {others.map((ep) => (
               <article
                 key={ep.id}
@@ -150,7 +156,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
                 tabIndex={0}
                 onClick={() => setDetailEpisode(ep)}
                 onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setDetailEpisode(ep))}
-                className={`card tappable reveal group w-[17rem] shrink-0 overflow-hidden sm:w-80 lg:flex lg:w-auto lg:flex-1 lg:items-center lg:gap-4 lg:p-4 ${isCurrent(ep) ? 'ring-2 ring-rosy-deep' : ''}`}
+                className={`card tappable group w-[17rem] shrink-0 overflow-hidden sm:w-80 lg:flex lg:w-auto lg:flex-1 lg:items-center lg:gap-4 lg:p-4 ${isCurrent(ep) ? 'ring-2 ring-rosy-deep' : ''}`}
               >
                 <div className="relative aspect-[16/10] overflow-hidden lg:aspect-square lg:w-28 lg:shrink-0 lg:rounded-2xl">
                   <img src={ep.coverImg} alt={ep.title} className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${ep.imgPos || ''}`} loading="lazy" />
@@ -161,17 +167,23 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
                     <p className="hidden text-xs font-bold uppercase tracking-wider text-rosy-deep lg:block">{ep.badge}</p>
                     <h3 className="text-base font-bold leading-snug">{ep.title}</h3>
                     <p className="mt-1 text-sm text-cocoa-muted">{ep.theme}</p>
-                    <div className="mt-2">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
                       <StatusPill ep={ep} />
+                      {!ep.audio && (
+                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-rosy-deep">
+                          Xem giới thiệu <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </span>
+                      )}
                     </div>
                   </div>
-                  <PlayButton ep={ep} />
+                  {ep.audio && <PlayButton ep={ep} />}
                 </div>
               </article>
             ))}
           </div>
+          <CarouselDots rowRef={rowRef} count={others.length} label="Chuyển giữa các số podcast" className="lg:hidden" />
+          </div>
         </div>
-        <p className="mt-2 text-xs text-cocoa-muted lg:hidden">← Vuốt ngang để xem các số tiếp theo →</p>
       </div>
 
       {/* Cửa sổ chi tiết tập: ảnh bìa, tên, mô tả, thanh phát, chia sẻ */}

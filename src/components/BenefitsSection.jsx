@@ -16,9 +16,9 @@ export default function BenefitsSection({ onOpenRegister }) {
   const [open, setOpen] = useState(null);
 
   return (
-    <section id="benefits" className="relative bg-sand/40 py-14 sm:py-24">
+    <section id="benefits" className="relative bg-sand/40 py-11 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="reveal mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="reveal mb-7 flex sm:mb-10 flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">
               <span className="h-2 w-2 rounded-full bg-coral" />
@@ -32,11 +32,11 @@ export default function BenefitsSection({ onOpenRegister }) {
         </div>
 
         {/* Bento 4 ô */}
-        <div className="snap-row -mx-4 flex gap-4 overflow-x-auto px-4 pb-3 md:mx-0 md:grid md:grid-cols-12 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+        <div className="grid gap-4 md:grid-cols-12 md:gap-5">
           {benefitsList.map((item, idx) => {
             const Icon = icons[idx];
             const t = themes[item.theme];
-            const span = `w-[85%] shrink-0 md:w-auto ${idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5'}`;
+            const span = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
             return (
               <div
                 key={item.id}
@@ -44,20 +44,20 @@ export default function BenefitsSection({ onOpenRegister }) {
                 tabIndex={0}
                 onClick={() => setOpen(item)}
                 onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen(item))}
-                className={`tappable flex flex-col justify-between gap-6 rounded-[1.75rem] border p-6 shadow-soft sm:p-8 ${span} ${t.card}`}
+                className={`tappable flex flex-col justify-between gap-3 rounded-[1.75rem] border p-5 shadow-soft sm:gap-6 sm:p-8 ${span} ${t.card}`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
                     <span className={`text-xs font-bold uppercase tracking-[0.16em] ${t.tag}`}>{item.tag}</span>
-                    <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${t.icon}`}>
+                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-2xl sm:h-12 sm:w-12 ${t.icon}`}>
                       <Icon className="h-6 w-6" />
                     </span>
                   </div>
-                  <h3 className={`mt-4 text-xl font-bold leading-snug sm:text-2xl ${t.title}`}>{item.title}</h3>
-                  <p className={`mt-3 text-[15px] leading-relaxed ${t.text}`}>{item.description}</p>
+                  <h3 className={`mt-1 text-lg font-bold leading-snug sm:mt-4 sm:text-2xl ${t.title}`}>{item.title}</h3>
+                  <p className={`mt-2 text-[15px] leading-relaxed sm:mt-3 ${t.text}`}>{item.description}</p>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className={`rounded-full px-3.5 py-1.5 text-sm font-semibold ${t.pill}`}>{item.highlight}</span>
+                  <span className={`hidden rounded-full px-3.5 py-1.5 text-sm font-semibold sm:inline-block ${t.pill}`}>{item.highlight}</span>
                   {item.cta ? (
                     <button
                       type="button"

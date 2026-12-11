@@ -1,9 +1,9 @@
 // Gửi dữ liệu form về Google Sheet qua Google Apps Script (xem apps-script/Code.gs).
+// Chỉ báo "thành công" khi Apps Script THẬT SỰ trả lời "ok" (đã ghi vào Sheet).
 import { siteConfig } from '../config';
 
+const TIMEOUT_MS = 20000; // Apps Script lần đầu có thể chạy chậm vài giây
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-export const isDemoMode = () => !siteConfig.formEndpoint;
 
 /**
  * @param {'tam-su' | 'dang-ky'} sheet  tab nhận dữ liệu
@@ -19,12 +19,17 @@ export async function submitForm(sheet, data) {
     return { ok: true, demo: true };
   }
 
-  const body = new URLSearchParams({ sheet, ...data });
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
-    // Apps Script không trả CORS → dùng no-cors; lỗi mạng vẫn bắt được.
-    await fetch(endpoint, { method: 'POST', mode: 'no-cors', body });
-    return { ok: true };
+    // URLSearchParams = "simple request" nên trình duyệt không hỏi trước (preflight);
+    // Apps Script (Anyone) trả lời kèm Access-Control-Allow-Origin: * nên đọc được kết quả.
+    const res = await fetch(endpoint, { method: 'POST', body: new URLSearchParams({ sheet, ...data }), signal: ctrl.signal });
+    const text = (await res.text()).trim();
+    return { ok: res.ok && text === 'ok' };
   } catch {
     return { ok: false };
+  } finally {
+    clearTimeout(timer);
   }
 }

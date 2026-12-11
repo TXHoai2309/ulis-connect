@@ -12,9 +12,16 @@ const SIZES = {
   xl: 'sm:max-w-4xl',
 };
 
-export default function Sheet({ open, onClose, title, eyebrow, children, size = 'md', bodyClassName = 'p-6 sm:p-8', hideHeader = false }) {
+export default function Sheet({ open, onClose, title, eyebrow, children, size = 'md', bodyClassName = 'p-6 sm:p-8', hideHeader = false, scrollKey }) {
   const panelRef = useRef(null);
   const titleId = useId();
+
+  // Giữ onClose mới nhất trong ref: onClose đổi sau mỗi lần gõ phím, nếu đưa vào danh sách phụ thuộc
+  // thì hiệu ứng bên dưới chạy lại và cướp con trỏ khỏi ô đang gõ.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
     if (!open) return undefined;
@@ -23,7 +30,7 @@ export default function Sheet({ open, onClose, title, eyebrow, children, size = 
     document.body.style.overflow = 'hidden';
 
     const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
       if (e.key === 'Tab' && panelRef.current) {
         const items = panelRef.current.querySelectorAll(
           'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -47,9 +54,14 @@ export default function Sheet({ open, onClose, title, eyebrow, children, size = 
       clearTimeout(t);
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
-      if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+      if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus({ preventScroll: true });
     };
-  }, [open, onClose]);
+  }, [open]);
+
+  // Đổi nội dung (vd: form → lời cảm ơn) thì quay về đầu cửa sổ
+  useEffect(() => {
+    if (panelRef.current) panelRef.current.scrollTop = 0;
+  }, [scrollKey]);
 
   if (!open) return null;
 
@@ -64,12 +76,11 @@ export default function Sheet({ open, onClose, title, eyebrow, children, size = 
         tabIndex={-1}
         className={`relative w-full ${SIZES[size]} max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-[1.75rem] bg-shell shadow-lift outline-none animate-sheetUp sm:rounded-[1.75rem]`}
       >
-        {/* Tay nắm kéo trên điện thoại */}
-        <div className="sticky top-0 z-20 flex justify-center bg-shell/95 pt-2.5 pb-1 backdrop-blur sm:hidden">
-          <span className="h-1.5 w-12 rounded-full bg-rosy-soft" />
-        </div>
+        {/* Tiêu đề + nút đóng luôn nằm trên cùng khi cuộn nội dung dài */}
         {!hideHeader && (
-          <div className="flex items-start justify-between gap-4 border-b border-line px-6 pb-4 pt-3 sm:px-8 sm:pt-7">
+          <div className="sticky top-0 z-20 border-b border-line bg-shell/95 backdrop-blur">
+          <span className="mx-auto mt-2.5 block h-1.5 w-12 rounded-full bg-rosy-soft sm:hidden" aria-hidden="true" />
+          <div className="flex items-start justify-between gap-4 px-6 pb-4 pt-3 sm:px-8 sm:pt-6">
             <div>
               {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
               {title && (
@@ -87,16 +98,19 @@ export default function Sheet({ open, onClose, title, eyebrow, children, size = 
               <X className="h-5 w-5" />
             </button>
           </div>
+          </div>
         )}
         {hideHeader && (
-          <button
-            type="button"
-            onClick={onClose}
-            className="absolute right-3 top-3 z-30 grid h-11 w-11 place-items-center rounded-full bg-paper/90 text-cocoa shadow-soft transition-colors hover:bg-white"
-            aria-label="Đóng"
-          >
-            <X className="h-5 w-5" />
-          </button>
+          <div className="sticky top-0 z-30 flex h-0 justify-end">
+            <button
+              type="button"
+              onClick={onClose}
+              className="mr-3 mt-3 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-paper/90 text-cocoa shadow-soft transition-colors hover:bg-white"
+              aria-label="Đóng"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
         )}
         <div className={bodyClassName}>{children}</div>
       </div>

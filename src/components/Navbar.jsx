@@ -49,15 +49,15 @@ export default function Navbar({ onOpenVoice, onOpenRegister }) {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <a href="#hero" className="group flex shrink-0 items-center gap-2.5" aria-label="ULIS Connect — về đầu trang">
-            <img src="./assets/logo-rosy.svg" alt="" className="h-10 w-auto transition-transform duration-300 group-hover:scale-105" />
+            <img src="./assets/logo-rosy.svg" alt="" className="h-12 w-auto transition-transform duration-300 group-hover:scale-105" />
             <span className="flex flex-col leading-tight">
               <span className="flex items-center gap-1.5">
                 <span className="text-[15px] font-extrabold uppercase tracking-wide text-cocoa">ULIS Connect</span>
-                <span className="hidden rounded-full border border-rosy/50 bg-blush px-2 py-0.5 text-xs font-semibold text-rosy-deep sm:inline-block">
+                <span className="hidden rounded-full border border-rosy/50 bg-blush px-2 py-0.5 text-xs font-semibold text-rosy-deep sm:inline-block lg:hidden 2xl:inline-block">
                   U-Podcast
                 </span>
               </span>
-              <span className="hidden text-xs text-cocoa-muted md:block">Mỗi tiếng nói, một kết nối</span>
+              <span className="hidden text-xs text-cocoa-muted md:block lg:hidden xl:block">Mỗi tiếng nói, một kết nối</span>
             </span>
           </a>
 
@@ -67,7 +67,7 @@ export default function Navbar({ onOpenVoice, onOpenRegister }) {
                 key={link.href}
                 href={link.href}
                 aria-current={active === link.href ? 'true' : undefined}
-                className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-sm 2xl:px-3.5 font-medium transition-colors ${
                   active === link.href ? 'bg-rosy-deep text-white' : 'text-cocoa-muted hover:bg-blush hover:text-cocoa'
                 }`}
               >

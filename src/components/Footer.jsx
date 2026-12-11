@@ -15,11 +15,11 @@ export default function Footer({ onOpenRegister }) {
         <path d="M0 0h1440v20c-120 18-240 26-360 18S840 8 720 14 480 44 360 44 120 30 0 20Z" fill="currentColor" />
       </svg>
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 sm:px-6 lg:px-8">
-        <div className="grid gap-10 border-b border-white/15 pb-12 md:grid-cols-12">
+        <div className="grid gap-8 border-b md:gap-10 border-white/15 pb-12 md:grid-cols-12">
           {/* Cột 1 — Nhận diện & đơn vị thực hiện */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <img src="./assets/logo.svg" alt="" className="h-14 w-auto brightness-0 invert" />
+              <img src="./assets/logo.svg" alt="" className="h-16 w-auto brightness-0 invert" />
               <div>
                 <p className="flex items-center gap-2 text-lg font-extrabold uppercase tracking-wide text-white">
                   ULIS Connect
@@ -28,7 +28,7 @@ export default function Footer({ onOpenRegister }) {
                 <p className="font-accent text-base italic text-rosy-soft">Your Voice, Our Connection.</p>
               </div>
             </div>
-            <dl className="mt-6 space-y-4 text-[15px] leading-relaxed text-white/85">
+            <dl className="mt-6 space-y-4 text-base leading-relaxed text-white/90">
               <div>
                 <dt className="font-semibold text-white">Đơn vị thực hiện</dt>
                 <dd>{projectInfo.group}</dd>
@@ -49,7 +49,7 @@ export default function Footer({ onOpenRegister }) {
           {/* Cột 2 — Liên lạc trực tiếp */}
           <div className="md:col-span-4">
             <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Thông tin liên lạc</h3>
-            <ul className="mt-5 space-y-4 text-[15px] leading-relaxed text-white/85">
+            <ul className="mt-5 space-y-4 text-base leading-relaxed text-white/90">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-rosy-soft" />
                 <span>
@@ -90,7 +90,7 @@ export default function Footer({ onOpenRegister }) {
                 ))}
               </div>
             )}
-            <div className="mt-5 flex items-center gap-4 rounded-2xl bg-white/10 p-3">
+            <div className="mt-5 hidden items-center gap-4 rounded-2xl bg-white/10 p-3 md:flex md:flex-col md:items-start xl:flex-row xl:items-center">
               <img src="./assets/qr-web.png" alt="Mã QR mở web ULIS Connect" className="h-24 w-24 shrink-0 rounded-xl bg-white p-1.5" loading="lazy" />
               <p className="text-sm leading-snug text-white/85">Quét mã để mở ULIS Connect trên điện thoại, hoặc chia sẻ cho bạn bè.</p>
             </div>
@@ -102,9 +102,9 @@ export default function Footer({ onOpenRegister }) {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-5 pt-8 sm:flex-row">
-          <p className="select-none font-accent text-3xl italic text-white/20 sm:text-5xl">Every voice matters.</p>
+          <p className="text-center font-accent text-xl italic text-rosy-soft sm:text-left sm:text-3xl">Mỗi câu chuyện đều đáng được lắng nghe.</p>
           <div className="flex items-center gap-4">
-            <span className="text-sm text-white/70">© 2026 ULIS Connect · Nhóm 14</span>
+            <span className="text-sm text-white/80">© 2026 ULIS Connect · Nhóm 14</span>
             <a href="#hero" className="grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white transition-colors hover:bg-white/10" aria-label="Lên đầu trang">
               <ArrowUp className="h-5 w-5" />
             </a>

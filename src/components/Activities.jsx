@@ -5,9 +5,9 @@ import { activities, registrationOptions } from '../data/projectData';
 
 export default function Activities({ onOpenRegister }) {
   return (
-    <section id="events" className="relative bg-shell py-14 sm:py-24">
+    <section id="events" className="relative bg-shell py-11 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="reveal mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="reveal mb-6 flex sm:mb-10 flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <p className="eyebrow">
               <span className="h-2 w-2 rounded-full bg-coral" />
@@ -16,20 +16,20 @@ export default function Activities({ onOpenRegister }) {
             <h2 className="section-title mt-3">Không chỉ dừng lại trên màn hình</h2>
             <p className="mt-3 max-w-2xl text-base text-cocoa-muted">Gặp nhau ngoài đời, ngồi trước micro và kể câu chuyện của chính mình.</p>
           </div>
-          <button type="button" onClick={() => onOpenRegister()} className="btn-primary shrink-0 self-start md:self-auto">
+          <button type="button" onClick={() => onOpenRegister()} className="btn-primary !hidden shrink-0 self-start md:!inline-flex md:self-auto">
             <CalendarHeart className="h-4 w-4" />
             Đăng ký tham gia
           </button>
         </div>
 
-        <div className="snap-row -mx-4 flex gap-4 overflow-x-auto px-4 pb-3 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+        <div className="grid gap-4 md:grid-cols-2 md:gap-5">
           {activities.map((a, i) => (
-            <article key={a.id} className="card flex w-[85%] shrink-0 flex-col overflow-hidden md:w-auto">
-              <div className="relative aspect-[16/9] overflow-hidden">
+            <article key={a.id} className="card flex flex-col overflow-hidden">
+              <div className="relative aspect-[5/2] overflow-hidden md:aspect-[16/9]">
                 <img src={a.img} alt={a.title} className="h-full w-full object-cover" loading="lazy" />
                 <span className="absolute left-4 top-4 rounded-full bg-rosy-deep px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">{a.badge}</span>
               </div>
-              <div className="flex flex-1 flex-col justify-between gap-5 p-6 sm:p-7">
+              <div className="flex flex-1 flex-col justify-between gap-5 p-5 sm:p-7">
                 <div>
                   <h3 className="text-xl font-bold leading-snug sm:text-2xl">{a.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-cocoa-muted">{a.description}</p>
