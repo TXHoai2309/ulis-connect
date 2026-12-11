@@ -94,9 +94,8 @@ export default function Hero({ onOpenVoice }) {
       {/* Máy tính: ảnh phủ toàn bộ phần đầu trang, chữ nằm trên nửa tường trống bên trái.
           Điện thoại: ảnh thành dải tràn hai mép ngay dưới chữ. Một ảnh dùng chung cho cả hai. */}
       <div className="relative flex flex-col lg:min-h-[calc(100svh-9.25rem)] lg:justify-center">
-        <div className="pointer-events-none absolute -right-32 -top-24 h-[30rem] w-[30rem] rounded-full bg-blush blur-3xl lg:hidden" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-5 sm:px-6 sm:pt-12 lg:px-8 lg:pb-10 lg:pt-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-5 sm:px-6 sm:pt-12 pb-[74vw] sm:pb-[50vw] lg:px-8 lg:pb-10 lg:pt-8">
           <div className="lg:max-w-[38rem]">
               <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-3xl border border-line bg-paper/80 px-4 py-2 shadow-soft backdrop-blur">
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-rosy-deep">
@@ -136,15 +135,18 @@ export default function Hero({ onOpenVoice }) {
           </div>
         </div>
 
-        <div className="relative mt-7 sm:mt-10 lg:static lg:mt-0">
+        {/* Ảnh: máy tính phủ toàn bộ; điện thoại / máy tính bảng đặt sát đáy, lệch phải để giữ trọn micro + tai nghe,
+            mép trên hoà vào nền Seashell nên chữ vẫn nằm trên phần tường trống */}
+        <div className="absolute bottom-0 right-0 w-[180%] sm:w-[130%] lg:inset-0 lg:w-full">
           <img
             src="./assets/hero-wide.webp"
             srcSet="./assets/hero-wide-sm.webp 960w, ./assets/hero-wide.webp 1920w"
-            sizes="100vw"
+            sizes="(min-width: 1024px) 100vw, 180vw"
             alt="Góc phòng thu podcast ấm áp với micro, tai nghe và tách trà bên cửa sổ"
-            className="aspect-[5/4] w-full object-cover object-[88%_70%] sm:aspect-[2/1] sm:object-[80%_70%] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:object-[50%_72%]"
+            className="block h-auto w-full lg:h-full lg:object-cover lg:object-[50%_72%]"
             fetchpriority="high"
           />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#FFF5EE_0%,rgba(255,245,238,0.6)_18%,rgba(255,245,238,0)_40%)] lg:hidden" aria-hidden="true" />
         </div>
       </div>
 
