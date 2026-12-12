@@ -2,10 +2,74 @@
 // Hai ý làm thêm, khách đồng ý 11/12/2026 ("làm sáng tạo miễn phù hợp với page").
 // Theo góp ý rà soát 11/12: không đứng thành section riêng nữa — đặt gọn trong THE PODCAST ROOM.
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Wind, Play, Square } from 'lucide-react';
+import { Wind, Play, Pause, Square, Loader2, Volume2, VolumeX, BookOpenText } from 'lucide-react';
 import { moods, podcastEpisodes } from '../data/projectData';
 import { trackEvent } from '../lib/analytics';
+import { usePlayer, formatTime } from '../lib/player';
 import Sheet from './ui/Sheet';
+
+/** Thanh phát số podcast được gợi ý — làm giống thanh "Miêu tả dự án" bản cũ (khách yêu cầu, anh chốt 12/12):
+ *  ảnh bìa · nhãn + tên số · nút phát · thanh tua · thời gian/"Sắp lên sóng" · loa · Đọc (mở chi tiết số). */
+function EpisodeBar({ ep, onRead }) {
+  const { playTrack, isCurrent, isPlaying, isLoading, currentTime, duration, seek, toggleMute, muted } = usePlayer();
+  const current = isCurrent(ep);
+  const playing = current && isPlaying;
+  const progress = current && duration ? (currentTime / duration) * 100 : 0;
+
+  return (
+    <div className="flex flex-1 items-center gap-3 rounded-2xl border border-line bg-paper/90 px-2.5 py-2 shadow-soft sm:gap-4 sm:px-4 sm:py-2.5">
+      <img src={ep.coverImg} alt="" className="h-10 w-10 shrink-0 rounded-xl object-cover sm:h-11 sm:w-11" loading="lazy" />
+      <div className="min-w-0 flex-1 lg:w-[34%] lg:flex-none">
+        <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-rosy-deep">
+          <span className="h-1.5 w-1.5 rounded-full bg-coral animate-onair" />
+          {ep.badge}
+        </p>
+        <p className="truncate text-sm font-semibold text-cocoa" title={ep.title}>
+          {ep.title}
+        </p>
+      </div>
+      <div className="flex shrink-0 items-center gap-1.5 lg:min-w-0 lg:flex-1 lg:gap-2">
+        <button
+          type="button"
+          onClick={() => playTrack(ep)}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-rosy-deep text-white shadow-button transition-transform hover:bg-rosy-ink active:scale-95"
+          aria-label={playing ? `Tạm dừng ${ep.title}` : `Nghe ${ep.title}`}
+        >
+          {current && isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : playing ? <Pause className="h-5 w-5 fill-current" /> : <Play className="ml-0.5 h-5 w-5 fill-current" />}
+        </button>
+        <div className="hidden min-w-0 flex-1 items-center gap-3 lg:flex">
+          <input
+            type="range"
+            min="0"
+            max={current && duration ? duration : 1}
+            step="0.1"
+            value={current ? currentTime : 0}
+            disabled={!current || !duration}
+            onChange={(e) => seek(Number(e.target.value))}
+            style={{ '--progress': `${progress}%` }}
+            className="range w-full"
+            aria-label={`Thanh thời lượng ${ep.title}`}
+          />
+          <span className="shrink-0 text-xs font-medium text-cocoa-muted" data-tabular-nums>
+            {ep.audio ? `${formatTime(current ? currentTime : 0)} / ${current ? formatTime(duration) : '--:--'}` : 'Sắp lên sóng'}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={toggleMute}
+          className="hidden h-11 w-11 shrink-0 place-items-center rounded-full text-cocoa-muted transition-colors hover:bg-blush hover:text-cocoa lg:grid"
+          aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'}
+        >
+          {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+        </button>
+        <button type="button" onClick={onRead} className="btn-ghost shrink-0 !min-h-[44px] !px-3 !py-2" aria-label={`Đọc giới thiệu ${ep.title}`}>
+          <BookOpenText className="h-4 w-4" />
+          <span className="hidden xl:inline">Đọc</span>
+        </button>
+      </div>
+    </div>
+  );
+}
 
 const PHASES = [
   { key: 'in', label: 'Hít vào', seconds: 4, scale: 1 },
@@ -153,23 +217,9 @@ export default function MoodBar({ onOpenEpisode }) {
 
       <div aria-live="polite">
         {mood && ep && (
-          <div key={mood.key} className="mt-4 flex animate-fadeIn flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center">
-            <p className="text-sm font-medium text-cocoa sm:max-w-xs">{mood.reply}</p>
-            <button
-              type="button"
-              onClick={() => onOpenEpisode(ep)}
-              className="group flex flex-1 items-center gap-3 rounded-2xl bg-blush/70 p-2.5 text-left transition-colors hover:bg-blush"
-            >
-              <img src={ep.coverImg} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" loading="lazy" />
-              <span className="min-w-0 flex-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-rosy-deep">
-                  {ep.badge}
-                  {!ep.audio && ' · Sắp lên sóng'}
-                </span>
-                <span className="block text-sm font-bold leading-snug text-cocoa">{ep.title}</span>
-              </span>
-              <ArrowRight className="h-5 w-5 shrink-0 text-rosy-deep transition-transform group-hover:translate-x-1" />
-            </button>
+          <div key={mood.key} className="mt-4 flex animate-fadeIn flex-col gap-3 border-t border-line pt-4">
+            <p className="text-sm font-medium text-cocoa">{mood.reply}</p>
+            <EpisodeBar ep={ep} onRead={() => onOpenEpisode(ep)} />
           </div>
         )}
       </div>

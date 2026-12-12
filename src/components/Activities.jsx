@@ -13,7 +13,7 @@ export default function Activities({ onOpenRegister }) {
               <span className="h-2 w-2 rounded-full bg-coral" />
               Hoạt động trực tiếp
             </p>
-            <h2 className="section-title mt-3">Không chỉ dừng lại trên màn hình</h2>
+            <h2 className="section-title mt-3">Không chỉ giao tiếp thông qua mạng xã hội</h2>
             <p className="mt-3 max-w-2xl text-sm sm:text-base text-cocoa-muted">Gặp nhau ngoài đời, ngồi trước micro và kể câu chuyện của chính mình.</p>
           </div>
           <button type="button" onClick={() => onOpenRegister()} className="btn-primary !hidden shrink-0 self-start md:!inline-flex md:self-auto">

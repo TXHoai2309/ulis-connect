@@ -89,18 +89,22 @@ export default function ConnectionWall({ onOpenVoice }) {
                 <Sparkles className="h-4 w-4" />
                 Khảo sát của dự án
               </p>
-              <h3 className="mt-2 text-2xl font-bold leading-snug text-white sm:text-3xl">Những con số kể câu chuyện của ULISers</h3>
-              <p className="mt-2 text-sm text-white/80">{surveyStats.source}</p>
+              <h3 className="mt-2 text-2xl font-bold leading-snug text-white sm:text-3xl">Những con số từ khảo sát ULISers</h3>
             </div>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:col-span-8 lg:border-l lg:border-white/20 lg:pl-10">
-              {wallStats.map((s) => (
-                <div key={s.label} className={s.isSampleSize ? 'hidden sm:block' : ''}>
-                  <p className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl" data-tabular-nums>
-                    {s.value}
-                  </p>
-                  <p className="mt-1.5 text-sm leading-snug text-white/90 sm:mt-2 sm:text-[15px]">{s.label}</p>
-                </div>
-              ))}
+            {/* Bố cục theo ảnh mẫu trong nhận xét khách 12/12: dòng nguồn ở trên; mỗi số có tiêu đề ngắn + mô tả */}
+            <div className="lg:col-span-8 lg:border-l lg:border-white/20 lg:pl-10">
+              <p className="text-sm text-white/80">{surveyStats.source}</p>
+              <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-6">
+                {wallStats.map((s) => (
+                  <div key={s.title} className={s.isSampleSize ? 'hidden sm:block' : ''}>
+                    <p className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl" data-tabular-nums>
+                      {s.value}
+                    </p>
+                    <p className="mt-3 text-base font-bold text-white sm:text-lg">{s.title}</p>
+                    <p className="mt-1 text-sm leading-snug text-white/85 sm:text-[15px]">{s.label}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

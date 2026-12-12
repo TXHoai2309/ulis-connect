@@ -41,7 +41,7 @@ function Mailbox({ dropping }) {
 
 const noop = () => {};
 
-export default function VoiceForm({ popup = false, open = true, onClose = noop }) {
+export default function VoiceForm({ popup = false, open = true, defaultType, onClose = noop }) {
   const uid = popup ? 'voice-pop' : 'voice'; // hai form cùng có mặt trên trang nên id phải khác nhau
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState({});
@@ -59,6 +59,13 @@ export default function VoiceForm({ popup = false, open = true, onClose = noop }
   const dropping = finished && !landed;
   const anonymous = form.identity === 'Ẩn danh';
   const letterRef = useRef(null);
+
+  // Mở từ nút "Viết cảm nhận" thì chọn sẵn loại thư tương ứng
+  useEffect(() => {
+    if (!open) return;
+    // Mở bằng nút thường sau lần chọn sẵn: trả loại thư về mặc định
+    setForm((f) => ({ ...f, type: defaultType || (f.type === 'Cảm nhận Số 01' ? voiceTypes[0] : f.type) }));
+  }, [open, defaultType]);
 
   // Ô viết thư ngắn lúc đầu, viết tới đâu giãn tới đó (tối đa ~14 dòng, sau đó mới cuộn bên trong)
   useLayoutEffect(() => {

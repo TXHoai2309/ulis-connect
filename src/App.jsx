@@ -46,7 +46,12 @@ function Page() {
   }, []);
 
   // Mọi nút "Gửi tâm sự" mở cửa sổ form ngay tại chỗ, không cuộn trang (anh chốt 11/12)
-  const openVoice = useCallback(() => setVoiceOpen(true), []);
+  // type: loại thư chọn sẵn (vd. 'Cảm nhận Số 01'); bấm từ nút thường thì để trống
+  const [voiceType, setVoiceType] = useState(undefined);
+  const openVoice = useCallback((type) => {
+    setVoiceType(typeof type === 'string' ? type : undefined);
+    setVoiceOpen(true);
+  }, []);
   const openRegister = useCallback((activity) => {
     setRegisterDefault(typeof activity === 'string' ? activity : undefined);
     setRegisterOpen(true);
@@ -70,7 +75,7 @@ function Page() {
         {/* 3. Lợi ích */}
         <BenefitsSection onOpenRegister={() => openRegister()} />
         {/* 4. Các số Podcast (có thanh chọn tâm trạng + bài hít thở) */}
-        <PodcastRoom detailEpisode={detailEpisode} setDetailEpisode={setDetailEpisode} />
+        <PodcastRoom detailEpisode={detailEpisode} setDetailEpisode={setDetailEpisode} onOpenVoice={openVoice} />
         {/* Hoạt động trực tiếp + Đăng ký tham gia (tiêu chí 7) */}
         <Activities onOpenRegister={openRegister} />
         {/* 5. Cảm nhận ULISers */}
@@ -98,7 +103,7 @@ function Page() {
       {miniVisible && <div className="h-28 bg-cocoa" aria-hidden="true" />}
 
       <MiniPlayerBar onOpenEpisode={openEpisode} />
-      <VoiceForm popup open={voiceOpen} onClose={() => setVoiceOpen(false)} />
+      <VoiceForm popup open={voiceOpen} defaultType={voiceType} onClose={() => setVoiceOpen(false)} />
       <RegistrationSheet open={registerOpen} onClose={() => setRegisterOpen(false)} defaultActivity={registerDefault} />
       <Toast />
     </div>

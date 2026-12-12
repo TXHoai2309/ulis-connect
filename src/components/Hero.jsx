@@ -47,15 +47,69 @@ function IntroPlayer({ compact = false, slim = false }) {
   );
 }
 
+function IntroCard({ onRead }) {
+  const { playTrack, isCurrent, isPlaying, isLoading, currentTime, duration, seek } = usePlayer();
+  const hasAudio = Boolean(projectIntro.audio);
+  const current = isCurrent(projectIntro);
+  const playing = current && isPlaying;
+  const progress = current && duration ? (currentTime / duration) * 100 : 0;
+  const meta = !hasAudio ? 'Sắp lên sóng' : current && duration ? `${formatTime(currentTime)} / ${formatTime(duration)}` : 'Nghe lời giới thiệu';
+
+  return (
+    <div className="flex w-full max-w-[32rem] items-center gap-3 rounded-2xl border border-line bg-paper p-2 shadow-soft">
+      <button
+        type="button"
+        onClick={() => playTrack(projectIntro)}
+        disabled={!hasAudio}
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-rosy-deep text-white transition-transform hover:bg-rosy-ink active:scale-[.985] disabled:cursor-not-allowed disabled:bg-sand disabled:text-cocoa-muted"
+        aria-label={!hasAudio ? 'Audio lời giới thiệu sắp lên sóng' : playing ? 'Tạm dừng lời giới thiệu' : 'Nghe lời giới thiệu dự án'}
+      >
+        {current && isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : playing ? <Pause className="h-5 w-5 fill-current" /> : <Play className="ml-0.5 h-5 w-5 fill-current" />}
+      </button>
+      <div className="min-w-0 flex-1">
+        <p className="text-[13px] font-medium text-rosy-deep">
+          {projectIntro.badge} <span className="text-cocoa-muted" data-tabular-nums>· {meta}</span>
+        </p>
+        <p className="truncate text-sm font-semibold text-cocoa" title={projectIntro.title}>
+          {projectIntro.title}
+        </p>
+        {current && duration > 0 && (
+          <input
+            type="range"
+            min="0"
+            max={duration}
+            step="0.1"
+            value={currentTime}
+            onChange={(e) => seek(Number(e.target.value))}
+            style={{ '--progress': `${progress}%` }}
+            className="range mt-1.5 w-full"
+            aria-label="Thanh thời lượng lời giới thiệu"
+          />
+        )}
+      </div>
+      <button type="button" onClick={onRead} className="btn-ghost shrink-0 !min-h-[44px] !px-3 !py-2" aria-label="Đọc lời giới thiệu">
+        <BookOpenText className="h-4 w-4" />
+        Đọc
+      </button>
+    </div>
+  );
+}
+
 /** Thanh phát "Miêu tả dự án" — giữ đúng kiểu thanh phát Số 01 của bản cũ (ảnh trong file Ý kiến),
  *  chỉ đổi nội dung: "Bỏ mục Số 1 thay bằng MIÊU TẢ DỰ ÁN: (Thu âm audio)". */
-function IntroBar({ onRead }) {
+function IntroBar({ onRead, stacked = false }) {
   const { toggleMute, muted } = usePlayer();
+
+  // Máy tính: thẻ gọn nằm trong cột chữ, dưới hai nút — không che micro, tai nghe, bình hoa bên phải ảnh.
+  // Một hàng gọn kiểu thẻ nghe của StoryCorps: nút phát · nhãn + tên bài · Đọc.
+  // Thanh tua mảnh chỉ hiện khi đang nghe (chưa có audio thì không để thanh tua trống, bấm không ra gì).
+  if (stacked) return <IntroCard onRead={onRead} />;
+
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-line bg-paper/90 px-2.5 py-2 shadow-soft backdrop-blur sm:gap-4 sm:px-4 sm:py-2.5">
       <img src={projectIntro.coverImg} alt="Nhóm 14 thực hiện dự án ULIS Connect" className="h-10 w-10 shrink-0 rounded-xl object-cover sm:h-11 sm:w-11" loading="lazy" />
       <div className="min-w-0 flex-1 sm:w-[34%] sm:flex-none">
-        <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-rosy-deep">
+        <p className="flex items-center gap-1.5 text-[13px] font-medium text-rosy-deep">
           <span className="h-1.5 w-1.5 rounded-full bg-coral animate-onair" />
           {projectIntro.badge}
         </p>
@@ -90,14 +144,14 @@ export default function Hero({ onOpenVoice }) {
   return (
     <section id="hero" className="grain relative overflow-x-clip bg-shell">
       {/* Cao đủ một màn hình (trừ thanh menu). Ảnh phủ toàn bộ làm nền, chữ đè lên ảnh ở mọi cỡ màn hình;
-          thanh phát Miêu tả dự án nằm sát đáy như thanh Số 01 của bản cũ. */}
+          thanh phát Miêu tả dự án: máy tính nằm trong cột chữ, điện thoại nằm sát đáy (anh chốt 12/12). */}
       <div className="relative flex flex-col lg:min-h-[calc(100svh-4.5rem)]">
         <img
           src="./assets/hero-wide.webp"
           srcSet="./assets/hero-wide-sm.webp 960w, ./assets/hero-wide.webp 1920w"
           sizes="(min-width: 1024px) 100vw, 200vw"
           alt="Góc phòng thu podcast ấm áp với micro, tai nghe và tách trà bên cửa sổ"
-          className="absolute inset-0 h-full w-full object-cover object-[72%_70%] sm:object-[80%_70%] lg:object-[50%_72%]"
+          className="absolute inset-0 h-full w-full object-cover object-[80%_60%] sm:object-[85%_60%] lg:object-[70%_50%]"
           fetchpriority="high"
         />
         {/* Điện thoại, máy tính bảng: lớp Seashell phủ đều để chữ đè lên ảnh vẫn đọc rõ */}
@@ -105,14 +159,14 @@ export default function Hero({ onOpenVoice }) {
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-4 pt-6 sm:px-6 sm:pt-10 lg:justify-center lg:px-8 lg:py-10">
           <div className="lg:max-w-[38rem]">
-            {/* Dòng ON AIR: chữ nhỏ không khung cho gọn (nội dung theo ảnh mẫu trong file Ý kiến) */}
-            <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-bold uppercase tracking-[0.08em] sm:gap-x-2 sm:tracking-[0.18em]">
+            {/* Dòng On air: viết thường 13px, không giãn chữ — cùng kiểu nhãn với thẻ thanh phát (anh chốt 12/12) */}
+            <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] font-medium sm:gap-x-2">
               <span className="inline-flex items-center gap-2 text-rosy-deep">
                 <span className="h-2 w-2 rounded-full bg-coral animate-onair" />
-                On Air
+                On air
               </span>
-              <span className="hidden text-cocoa-muted min-[380px]:inline" aria-hidden="true">·</span>
-              <span className="font-semibold tracking-[0.06em] text-cocoa-muted sm:tracking-[0.14em]">A podcast space for ULIS students</span>
+              <span className="text-cocoa-muted" aria-hidden="true">·</span>
+              <span className="text-cocoa-muted">A podcast space for ULIS students</span>
             </p>
 
             <h1 className="mt-4 text-[2.125rem] sm:mt-5 font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.125rem]">
@@ -136,14 +190,19 @@ export default function Hero({ onOpenVoice }) {
                 <Mail className="hidden h-4 w-4 sm:block" />
               </button>
             </div>
+
+            {/* Máy tính: thanh phát Miêu tả dự án nằm ngay dưới hai nút, cùng cột chữ */}
+            <div className="mt-8 hidden lg:block">
+              <IntroBar stacked onRead={() => setIntroOpen(true)} />
+            </div>
           </div>
         </div>
 
         {/* Điện thoại / máy tính bảng: dải ảnh rõ (micro, tai nghe) giữa hai nút và thanh phát */}
         <div className="h-[46vw] sm:h-[30vw] lg:hidden" aria-hidden="true" />
 
-        {/* Thanh phát Miêu tả dự án — dài, thon, sát đáy phần đầu trang */}
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-4 sm:px-6 sm:pb-6 lg:px-8">
+        {/* Điện thoại / máy tính bảng: thanh phát dài, thon, sát đáy phần đầu trang (dưới dải ảnh nên không che) */}
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-4 sm:px-6 sm:pb-6 lg:hidden">
           <IntroBar onRead={() => setIntroOpen(true)} />
         </div>
       </div>

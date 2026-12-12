@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Headphones, MessageCircleHeart, Users, BarChart3, Star, ArrowRight, Quote } from 'lucide-react';
+import { Headphones, MessageCircleHeart, Users, BarChart3, Star, ArrowRight, Sparkles } from 'lucide-react';
 import { aboutContent, coreValues, members, surveyStats } from '../data/projectData';
 import Sheet from './ui/Sheet';
 import CarouselDots from './ui/CarouselDots';
@@ -43,28 +43,62 @@ export default function AboutSection() {
   return (
     <section id="about" className="relative bg-shell py-9 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Bên trái ảnh — bên phải giới thiệu (file Ý kiến, Section 2) */}
-        <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="reveal lg:col-span-5">
-            <figure className="relative mx-auto max-w-[16rem] -rotate-2 sm:max-w-md rounded-md bg-paper p-3.5 pb-5 shadow-lift transition-transform duration-500 hover:rotate-0">
-              <div className="washi absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-2 rounded-sm" aria-hidden="true" />
+        {/* Bố cục 3 cột theo ảnh anh gửi 12/12: giới thiệu · ảnh polaroid · thẻ số liệu khảo sát */}
+        <div className="grid items-center gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+          <div className="reveal lg:col-span-4">
+            <p className="eyebrow">
+              <span className="h-2 w-2 rounded-full bg-coral" />
+              {aboutContent.eyebrow}
+            </p>
+            <h2 className="section-title mt-4 !leading-[1.08] lg:!text-[2.5rem]">
+              {/* Xuống dòng sau dấu phẩy như ảnh mẫu: "A Little Space," / "A Big Connection." */}
+              {aboutContent.title.split(', ').map((part, i, arr) => (
+                <span key={part} className="block">{i < arr.length - 1 ? `${part},` : part}</span>
+              ))}
+            </h2>
+            <p className="mt-5 text-[15px] leading-relaxed text-cocoa-muted sm:text-base">
+              <strong className="font-bold text-cocoa">ULIS CONNECT</strong> {aboutContent.intro}
+            </p>
+            <blockquote className="mt-6 border-l-2 border-rosy-deep pl-4">
+              <p className="font-accent text-lg italic leading-snug text-cocoa">“{aboutContent.quote}”</p>
+            </blockquote>
+            <a href="#benefits" className="btn-primary mt-7">
+              Tìm hiểu thêm
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+
+          <div className="reveal lg:col-span-4">
+            <figure className="relative mx-auto max-w-[18rem] rotate-1 rounded-md bg-paper p-3.5 pb-5 shadow-lift transition-transform duration-500 hover:rotate-0 sm:max-w-md">
+              <div className="washi absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-1 rounded-sm" aria-hidden="true" />
               <img src="./assets/team-group.webp" alt="7 thành viên Nhóm 14 trước biểu tượng ULIS" className="aspect-[4/3] w-full object-cover" loading="lazy" />
-              <figcaption className="mt-3.5 whitespace-nowrap text-center font-accent text-lg italic text-rosy-deep sm:text-xl">Listen. Share. Connect ♡</figcaption>
+              <figcaption className="mt-3.5 whitespace-nowrap text-center font-accent text-lg italic text-cocoa sm:text-xl">Listen. Share. Connect ♡</figcaption>
             </figure>
           </div>
 
-          <div className="reveal lg:col-span-7">
-            <p className="eyebrow">
-              <span className="h-2 w-2 rounded-full bg-coral" />
-              Về dự án
-            </p>
-            <h2 className="section-title mt-3">{aboutContent.title}</h2>
-            <p className="mt-2 text-sm font-bold uppercase tracking-[0.24em] text-rosy-deep">{aboutContent.subtitle}</p>
-            <p className="mt-5 text-sm sm:text-base leading-relaxed text-cocoa-muted">{aboutContent.intro}</p>
-            <blockquote className="mt-6 flex gap-3 rounded-2xl border-l-4 border-rosy bg-blush/70 px-5 py-4">
-              <Quote className="h-5 w-5 shrink-0 text-rosy-deep" aria-hidden="true" />
-              <p className="font-accent text-xl italic leading-snug text-cocoa">{aboutContent.quote}</p>
-            </blockquote>
+          {/* Tại sao chúng ta cần được lắng nghe? — số liệu giữ nguyên font, chữ mô tả to (anh chốt 12/12) */}
+          <div className="reveal md:col-span-2 lg:col-span-4">
+            <div className="rounded-[2rem] border border-line bg-paper/70 p-6 shadow-soft sm:p-8">
+              <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
+                <h3 className="text-sm font-bold uppercase tracking-[0.16em] text-cocoa sm:text-base">{surveyStats.heading}</h3>
+                <Sparkles className="h-5 w-5 shrink-0 text-rosy-deep" aria-hidden="true" />
+              </div>
+              <div className="divide-y divide-line">
+                {surveyStats.highlights.map((s) => (
+                  <div key={s.value} className="py-6">
+                    <p className="text-5xl font-extrabold tracking-tight text-rosy-deep sm:text-6xl" data-tabular-nums>
+                      {s.value}
+                    </p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-cocoa sm:mt-3 sm:text-lg">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="text-sm italic text-cocoa-muted">{surveyStats.source}</p>
+              <button type="button" onClick={() => setChartsOpen(true)} className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-rosy-deep hover:underline">
+                <BarChart3 className="h-4 w-4" />
+                Xem biểu đồ
+              </button>
+            </div>
           </div>
         </div>
 
@@ -96,37 +130,12 @@ export default function AboutSection() {
           })}
         </div>
 
-        {/* Tại sao chúng ta nên được lắng nghe? */}
-        <div className="reveal mt-12 overflow-hidden rounded-[2rem] bg-blush sm:mt-16">
-          <div className="grid gap-6 p-5 sm:gap-8 sm:p-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-4">
-              <p className="eyebrow">Khảo sát của dự án</p>
-              <h3 className="mt-2 text-2xl font-bold leading-snug sm:text-3xl">Tại sao chúng ta nên được lắng nghe?</h3>
-              <p className="mt-3 text-sm text-cocoa-muted">{surveyStats.source}</p>
-              <button type="button" onClick={() => setChartsOpen(true)} className="btn-ghost mt-5 !py-3">
-                <BarChart3 className="h-4 w-4" />
-                Xem biểu đồ khảo sát
-              </button>
-            </div>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-8">
-              {surveyStats.highlights.map((s) => (
-                <div key={s.value} className="rounded-3xl bg-paper p-4 shadow-soft sm:p-6">
-                  <p className="text-4xl font-extrabold tracking-tight text-rosy-deep sm:text-6xl" data-tabular-nums>
-                    {s.value}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-cocoa sm:mt-3 sm:text-[15px]">{s.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
         {/* Đội ngũ 7 thành viên */}
         <div id="team" className="mt-14 sm:mt-20">
           <div className="reveal flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
               <p className="eyebrow">Đội ngũ phát triển dự án · 7 thành viên Nhóm 14</p>
-              <h3 className="mt-2 text-2xl font-bold sm:text-3xl">Những người đứng sau mỗi tiếng nói</h3>
+              <h3 className="mt-2 text-2xl font-bold sm:text-3xl">Những cá nhân tạo nên mỗi tiếng nói</h3>
             </div>
             <p className="hidden max-w-md text-sm sm:text-[15px] text-cocoa-muted md:block">Những sinh viên ULIS cùng chung tâm huyết tạo nên một góc phòng thu ấm áp và an toàn cho cộng đồng.</p>
           </div>
@@ -155,8 +164,27 @@ export default function AboutSection() {
         {openValue && (
           <>
             <p className="text-base font-semibold text-rosy-deep">{openValue.subtitle}</p>
-            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-cocoa">{openValue.desc}</p>
-            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">{openValue.more}</p>
+            {openValue.detail ? (
+              // Nội dung chi tiết theo nhận xét khách 12/12: các ý có tiêu đề in đậm, đánh số nếu cần
+              <ol className="mt-3 space-y-3 text-sm leading-relaxed sm:text-[15px]">
+                {openValue.detail.items.map((it, i) => (
+                  <li key={it.text.slice(0, 24)} className={`flex gap-2.5 ${it.muted ? 'text-cocoa-muted' : 'text-cocoa'}`}>
+                    {openValue.detail.numbered && (
+                      <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-rosy-deep text-xs font-bold text-white">{i + 1}</span>
+                    )}
+                    <p>
+                      {it.label && <strong className="font-semibold text-cocoa">{it.label}: </strong>}
+                      {it.text}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <>
+                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-cocoa">{openValue.desc}</p>
+                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">{openValue.more}</p>
+              </>
+            )}
           </>
         )}
       </Sheet>

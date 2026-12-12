@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Play, Pause, Share2, CalendarDays, ArrowRight, Loader2, Sparkles } from 'lucide-react';
+import { Play, Pause, Share2, CalendarDays, ArrowRight, Loader2, Sparkles, PenLine } from 'lucide-react';
 import { podcastEpisodes } from '../data/projectData';
 import { siteConfig } from '../config';
 import { usePlayer } from '../lib/player';
@@ -57,7 +57,7 @@ function ReleaseDate({ ep, fallback = false }) {
   );
 }
 
-export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
+export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoice }) {
   const { isCurrent, isPlaying, notify } = usePlayer();
   const featured = podcastEpisodes.find((e) => e.isFeatured) || podcastEpisodes[0];
   const others = podcastEpisodes.filter((e) => e.id !== featured.id);
@@ -188,6 +188,21 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode }) {
           </div>
           <CarouselDots rowRef={rowRef} count={others.length} label="Chuyển giữa các số podcast" className="lg:hidden" />
           </div>
+        </div>
+
+        {/* Mục mới theo nhận xét khách 12/12: sinh viên viết cảm nhận về Số 01 (mở Hòm thư, chọn sẵn "Cảm nhận Số 01") */}
+        <div className="reveal mt-8 flex flex-col gap-5 rounded-[2rem] border border-line bg-paper p-6 shadow-soft sm:mt-10 sm:p-8 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-[13px] font-medium text-rosy-deep">Cảm nhận Số 01</p>
+            <h3 className="mt-1 text-xl font-bold leading-snug text-cocoa sm:text-2xl">Những rung cảm và những điều ngọt ngào đầu tiên gửi đến ULIS Connect</h3>
+            <p className="mt-2 text-sm leading-relaxed text-cocoa-muted sm:text-[15px]">
+              Bạn đã nghe Số 01 “{featured.title}”? Viết vài dòng cảm nhận cho nhóm nhé, ẩn danh nếu bạn muốn.
+            </p>
+          </div>
+          <button type="button" onClick={() => onOpenVoice?.('Cảm nhận Số 01')} className="btn-primary shrink-0 self-start md:self-auto">
+            <PenLine className="h-4 w-4" />
+            Viết cảm nhận
+          </button>
         </div>
       </div>
 

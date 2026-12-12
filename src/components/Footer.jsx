@@ -11,10 +11,8 @@ export default function Footer({ onOpenRegister }) {
 
   return (
     <footer id="footer" className="relative bg-cocoa text-shell">
-      <svg className="absolute -top-px left-0 h-8 w-full text-blush sm:h-12" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0h1440v20c-120 18-240 26-360 18S840 8 720 14 480 44 360 44 120 30 0 20Z" fill="currentColor" />
-      </svg>
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 sm:px-6 lg:px-8 lg:pb-7 lg:pt-14">
+      {/* Chân trang hình chữ nhật, bỏ đường uốn lượn phía trên (nhận xét khách 12/12) */}
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-6 lg:px-8 lg:pb-7 lg:pt-12">
         <div className="grid gap-8 border-b md:gap-10 border-white/15 pb-12 md:grid-cols-12 lg:pb-8">
           {/* Cột 1 — Nhận diện & đơn vị thực hiện */}
           <div className="md:col-span-5">

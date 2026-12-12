@@ -40,18 +40,21 @@ export const projectIntro = {
   title: 'ULIS Connect là gì? — Lời giới thiệu từ nhóm',
   coverImg: './assets/team-group.webp',
   audio: '',
+  // Lời giới thiệu mới anh gửi 12/12/2026 (hiện trong cửa sổ "Đọc").
   paragraphs: [
-    'Có những câu chuyện vẫn luôn được giữ lại trong lòng, không phải vì chúng ta không muốn sẻ chia, mà đôi khi chỉ vì chưa tìm được một nơi đủ tin tưởng để giãi bày. Hành trình đại học không chỉ gắn liền với những bài học trên giảng đường hay những dấu mốc đáng nhớ, mà còn là quá trình mỗi người đối diện với áp lực, những lựa chọn và thử thách trên con đường trưởng thành. Trong nhịp sống học đường với nhiều đổi thay, việc có một không gian để chia sẻ và trao đổi những vấn đề cá nhân cũng trở thành một nhu cầu đáng được quan tâm.',
-    'Xuất phát từ mong muốn đó, ULIS CONNECT ra đời với mô hình phòng thu Podcast, mang đến một không gian riêng tư và an toàn để sinh viên chia sẻ những câu chuyện, khó khăn trong học tập và cuộc sống. Thông qua những cuộc trò chuyện, mỗi người có thể lắng nghe những góc nhìn khác nhau, tìm kiếm lời khuyên hữu ích và nhận được sự đồng cảm. Qua đó, dự án mong muốn góp phần xây dựng một cộng đồng ULIS gắn kết, nơi sinh viên cởi mở chia sẻ và thấu hiểu lẫn nhau.',
+    'Nhịp sống hối hả của sinh viên ULIS là những giờ học trên giảng đường, những giai đoạn chạy deadline căng thẳng, những dự án quan trọng và cả những dự định tương lai còn đang được thực hiện. Giữa guồng quay tất bật đó, đôi khi chúng ta chỉ quan tâm đến việc hiện thực hóa những mục tiêu hào nhoáng mà vô tình quên đi việc bình tĩnh để quan tâm và lắng nghe những cảm xúc bên trong mình. Chính vì thế mà có những tâm sự chưa tìm được nơi giãi bày, những nỗi niềm vẫn còn cất giữ nơi đáy lòng mà chỉ mong có một người đủ kiên nhẫn ngồi lại, lắng nghe và thấu hiểu.',
+    'Xuất phát từ thực trạng ấy, U-Podcast ra đời với mô hình một không gian gần gũi và an toàn, nơi mỗi ULISER có thể tạm gác lại những bộn bề thường nhật, nhẹ nhàng mở lòng và đón nhận sự sẻ chia. Bởi đôi khi, chúng ta không cần một lời giải đáp cho mọi vấn đề, mà chỉ cần biết rằng có người vẫn sẵn lòng lắng nghe, để những cảm xúc được gọi tên và những tâm hồn tìm thấy sự đồng điệu.',
   ],
 };
 
 export const aboutContent = {
-  title: 'A LITTLE SPACE, A BIG CONNECTION.',
+  eyebrow: 'About ULIS Connect',
+  title: 'A Little Space, A Big Connection.',
   subtitle: 'LẮNG NGHE – CHIA SẺ – KẾT NỐI',
+  // Nhận xét khách 12/12: thay đoạn giới thiệu
   intro:
-    'ULIS CONNECT được xây dựng với mong muốn tạo ra một không gian kết nối an toàn, bảo mật, nơi sinh viên ULIS có thể chia sẻ những vấn đề trong cuộc sống, được lắng nghe, nhận những lời khuyên phù hợp và tìm thấy sự đồng cảm từ cộng đồng.',
-  quote: 'Lắng nghe để thấu hiểu, kết nối để sẻ chia.',
+    'mang đến một không gian kết nối an toàn và bảo mật dành riêng cho sinh viên ULIS – nơi bạn có thể thoải mái giãi bày tâm sự thông qua hình thức cố vấn tâm lý riêng tư, được lắng nghe, đón nhận những góc nhìn chân thành và tìm thấy sự đồng cảm, sẻ chia từ những người bạn đồng trang lứa.',
+  quote: 'Lắng nghe để thấu hiểu, kết nối để sẻ chia',
 };
 
 // Thành viên — vai trò giữ như bản cũ (khách xác nhận 11/12).
@@ -72,14 +75,28 @@ export const coreValues = [
     title: 'Lắng nghe',
     subtitle: 'Lắng nghe những câu chuyện',
     desc: 'Chăm chú lắng nghe mọi tâm tư, áp lực học đường mà không vội vàng phán xét.',
-    more: 'Mỗi lá thư gửi về Hòm thư lắng nghe đều được nhóm đọc kỹ. Những câu chuyện được bạn đồng ý sẽ trở thành chất liệu cho các số podcast — để người kể biết rằng mình đã được nghe thấy.',
+    // Cửa sổ chi tiết — nội dung theo nhận xét khách 12/12
+    detail: {
+      numbered: true,
+      items: [
+        { label: 'Lắng nghe bằng sự chân thành', text: 'Lắng nghe những tâm tư được chia sẻ về áp lực học tập, tình cảm hay công việc bằng thái độ chân thành, cởi mở và nhiệt tình.' },
+        { label: 'Trân trọng từng lời chia sẻ', text: 'Mỗi lá thư gửi về Hòm thư đều chứa đựng một câu chuyện và những cảm xúc đáng được lắng nghe, trân trọng. Với sự hợp tác của bạn thính giả, những chia sẻ ấy trở thành chất liệu cấu thành nên các tập podcast, để câu chuyện được lan tỏa và nhận lại sự đồng cảm.' },
+      ],
+    },
   },
   {
     key: 'share',
     title: 'Chia sẻ',
     subtitle: 'Chia sẻ suy nghĩ, tâm tư',
     desc: 'Cơ chế ẩn danh an toàn để mỗi ULISer mạnh dạn giãi bày điều khó nói.',
-    more: 'Bạn có thể gửi tâm sự, câu hỏi hoặc đề xuất mà không cần để lại tên. Nếu muốn được phản hồi riêng, bạn chỉ cần để lại email — hoàn toàn không bắt buộc.',
+    // Cửa sổ chi tiết — nội dung theo nhận xét khách 12/12
+    detail: {
+      items: [
+        { text: 'Hoạt động với cơ chế ẩn danh, tạo không gian an toàn để ULISer tự do chia sẻ tâm tư, đặt câu hỏi hoặc gửi những đề xuất cá nhân mà không lo ngại bị đánh giá hay phán xét.' },
+        { label: 'Quyền lợi', text: 'Cơ hội được gửi tâm sự, câu hỏi hoặc đề xuất cho diễn giả mà không cần để lại tên.' },
+        { text: 'Bạn có thể để lại email nếu mong muốn nhận được phản hồi riêng từ chương trình (hoàn toàn không bắt buộc).', muted: true },
+      ],
+    },
   },
   {
     key: 'connect',
@@ -92,10 +109,11 @@ export const coreValues = [
 
 // Số liệu — lấy từ mục 6 bản Đề xuất (khảo sát 70 sinh viên ULIS).
 export const surveyStats = {
-  source: 'Nguồn: Khảo sát 70 sinh viên ULIS.',
+  heading: 'Why we need to listen?',
+  source: 'Nguồn: Khảo sát thực trạng từ ý kiến của 70 sinh viên ULIS.',
   highlights: [
-    { value: '91,4%', label: 'xem học tập là một nguồn gây áp lực.' },
-    { value: '67,2%', label: 'thường xuyên cần được lắng nghe, chia sẻ khi chịu áp lực.' },
+    { value: '91,4%', label: 'Sinh viên cho biết học tập là một trong những nguồn gây áp lực.' },
+    { value: '67,2%', label: 'Sinh viên thường xuyên hoặc rất thường xuyên có nhu cầu được lắng nghe, chia sẻ cảm xúc khi chịu áp lực.' },
   ],
   charts: [
     { title: 'Câu 1: "Tôi thường xuyên gặp áp lực/căng thẳng trong cuộc sống đại học"', note: '65,7% đồng ý hoặc hoàn toàn đồng ý', img: './assets/survey-pressure.webp' },
@@ -109,7 +127,7 @@ export const benefitsList = [
   {
     id: 1,
     tag: '01 · An toàn & riêng tư',
-    title: 'Không gian an toàn & Bảo mật',
+    title: 'An toàn & Riêng tư', // nhận xét khách 12/12
     description: 'Tự do bộc bạch các áp lực trong học tập, công việc và cuộc sống với lựa chọn gửi ẩn danh.',
     more: 'Khi gửi tâm sự, bạn chọn "Ẩn danh" là xong — không cần tên, không cần email. Nội dung chỉ nhóm thực hiện dự án đọc được và chỉ được nhắc đến trên sóng khi bạn đồng ý.',
     highlight: 'Ẩn danh nếu bạn chọn',
@@ -280,7 +298,7 @@ export const testimonialsData = [
     rotate: 'rotate-1',
     isExpert: true,
     quote:
-      'Mô hình U-Podcast kết hợp Hòm thư lắng nghe có tính nhân văn cao. Quy trình ẩn danh, bảo mật giúp sinh viên vượt qua rào cản e ngại khi tìm kiếm hỗ trợ tâm lý và tạo cầu nối tự nhiên tới các kênh tư vấn.',
+      'Mô hình phòng thu Podcast điều hành bởi U-Podcast, kết hợp với Hòm thư lắng nghe, mang đến cho sinh viên không gian chia sẻ những câu chuyện, tâm tư và khó khăn trong cuộc sống. Với cơ chế ẩn danh và bảo mật, ULISers có thể thoải mái gửi gắm tâm sự, đặt câu hỏi và tìm kiếm sự hỗ trợ tâm lý khi cần thiết.',
   },
   {
     id: 'fb-5',
@@ -292,15 +310,16 @@ export const testimonialsData = [
     rotate: '-rotate-1',
     isExpert: true,
     quote:
-      'Ấn tượng với cách các em biến kiến thức tâm lý học đường thành những cuộc trò chuyện đời thường, gần gũi và chữa lành, đồng thời chú trọng quy trình bảo mật và hiệu quả kết nối tâm lý.',
+      'Thông qua những tập podcast được tổ chức chuyên nghiệp, U-Podcast cung cấp kiến thức và trải nghiệm về tâm lý học đường được truyền tải dưới hình thức những cuộc trò chuyện gần gũi, dễ tiếp cận. Bên cạnh đó, dự án còn chú trọng bảo mật thông tin và tạo cơ hội để sinh viên kết nối, chia sẻ và nhận được sự hỗ trợ phù hợp.',
   },
 ];
 
 // Thẻ số liệu tách riêng ở Connection Wall — số liệu khảo sát thật (khách chốt 11/12).
 export const wallStats = [
-  { value: '70', isSampleSize: true, label: 'sinh viên ULIS tham gia khảo sát nhu cầu của dự án' },
-  { value: '67,2%', label: 'thường xuyên cần được lắng nghe, chia sẻ khi gặp áp lực' },
-  { value: '47,1%', label: 'sẵn sàng dành thời gian nghe các số podcast' },
+  // Mỗi số: tiêu đề ngắn + mô tả (bố cục theo ảnh mẫu trong nhận xét khách 12/12)
+  { value: '70', isSampleSize: true, title: 'Sinh viên', label: 'Tham gia khảo sát nhu cầu của dự án.' },
+  { value: '67,2%', title: 'Nhu cầu được lắng nghe', label: 'Thường xuyên cần được lắng nghe, chia sẻ khi gặp áp lực.' },
+  { value: '47,1%', title: 'Mức độ quan tâm', label: 'Sẵn sàng dành thời gian nghe các số podcast.' },
 ];
 
 // Hoạt động trực tiếp — talkshow: khách xác nhận có, địa điểm Số 2 Phạm Văn Đồng (11/12).
@@ -344,7 +363,7 @@ export const facultyOptions = [
   'Khác',
 ];
 
-export const voiceTypes = ['Tâm sự', 'Câu hỏi', 'Đề xuất'];
+export const voiceTypes = ['Tâm sự', 'Câu hỏi', 'Đề xuất', 'Cảm nhận Số 01'];
 export const voiceTopics = ['Học tập', 'Tình bạn', 'Tình cảm', 'Gia đình', 'Tương lai', 'Khác'];
 
 // Khung hỗ trợ khẩn cấp — ⚠ nhóm cần xác nhận lại kênh liên hệ trước khi bàn giao.

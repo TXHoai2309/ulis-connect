@@ -73,9 +73,9 @@ async function run() {
     console.log(`✓ hero-mic.webp  ${kb(out)}`);
   }
 
-  // Ảnh đầu trang dạng ngang, phủ toàn bộ phần đầu trang: góc phòng thu tông hồng be (anh tạo bằng AI, 11/12/2026).
-  // Nửa trái là tường trống để đặt chữ, micro + tai nghe bên phải.
-  const heroWide = path.join(SRC_OLD, 'ai-goc-phong-thu-hong-be.webp');
+  // Ảnh đầu trang dạng ngang, phủ toàn bộ phần đầu trang: góc phòng thu tông hồng be (banner.png anh gửi, 12/12/2026).
+  // Nửa trái là tường trống để đặt chữ, micro + tai nghe + tách trà bên phải.
+  const heroWide = path.join(SRC_OLD, 'banner-phong-thu-hong.png');
   if (fs.existsSync(heroWide)) {
     for (const [w, name] of [[1920, 'hero-wide.webp'], [960, 'hero-wide-sm.webp']]) {
       const out = path.join(OUT, name);
