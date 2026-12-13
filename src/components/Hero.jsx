@@ -47,9 +47,58 @@ function IntroPlayer({ compact = false, slim = false }) {
   );
 }
 
+/** Máy tính: thẻ gọn trong cột chữ, ngay dưới hai nút (bản DuyBinh, anh chốt giữ 13/12) — không che ảnh bên phải. */
+function IntroCard({ onRead }) {
+  const { playTrack, isCurrent, isPlaying, isLoading, currentTime, duration, seek } = usePlayer();
+  const hasAudio = Boolean(projectIntro.audio);
+  const current = isCurrent(projectIntro);
+  const playing = current && isPlaying;
+  const progress = current && duration ? (currentTime / duration) * 100 : 0;
+  const meta = !hasAudio ? 'Sắp phát sóng' : current && duration ? `${formatTime(currentTime)} / ${formatTime(duration)}` : 'Nghe lời giới thiệu';
+
+  return (
+    <div className="flex w-full max-w-[32rem] items-center gap-3 rounded-2xl border border-line bg-paper p-2 shadow-soft">
+      <button
+        type="button"
+        onClick={() => playTrack(projectIntro)}
+        disabled={!hasAudio}
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-rosy-deep text-white transition-transform hover:bg-rosy-ink active:scale-[.985] disabled:cursor-not-allowed disabled:bg-sand disabled:text-cocoa-muted"
+        aria-label={!hasAudio ? 'Audio lời giới thiệu sắp phát sóng' : playing ? 'Tạm dừng lời giới thiệu' : 'Nghe lời giới thiệu dự án'}
+      >
+        {current && isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : playing ? <Pause className="h-5 w-5 fill-current" /> : <Play className="ml-0.5 h-5 w-5 fill-current" />}
+      </button>
+      <div className="min-w-0 flex-1">
+        <p className="text-[13px] font-medium text-rosy-deep">
+          {projectIntro.badge} <span className="text-cocoa-muted" data-tabular-nums>· {meta}</span>
+        </p>
+        <p className="truncate text-sm font-semibold text-cocoa" title={projectIntro.title}>
+          {projectIntro.title}
+        </p>
+        {current && duration > 0 && (
+          <input
+            type="range"
+            min="0"
+            max={duration}
+            step="0.1"
+            value={currentTime}
+            onChange={(e) => seek(Number(e.target.value))}
+            style={{ '--progress': `${progress}%` }}
+            className="range mt-1.5 w-full"
+            aria-label="Thanh thời lượng lời giới thiệu"
+          />
+        )}
+      </div>
+      <button type="button" onClick={onRead} className="btn-ghost shrink-0 !min-h-[44px] !px-3 !py-2" aria-label="Đọc lời giới thiệu">
+        <BookOpenText className="h-4 w-4" />
+        Đọc
+      </button>
+    </div>
+  );
+}
+
 /** Thanh phát "Miêu tả dự án" — giữ đúng kiểu thanh phát Số 01 của bản cũ (ảnh trong file Ý kiến),
  *  chỉ đổi nội dung: "Bỏ mục Số 1 thay bằng MIÊU TẢ DỰ ÁN: (Thu âm audio)".
- *  Nhận xét khách 13/12: đẩy thanh này xuống dưới ảnh đầu trang để ảnh hiện trọn (tai nghe, bình hoa). */
+ *  Điện thoại / máy tính bảng: nằm dưới ảnh đầu trang để không che tách trà (nhận xét khách 13/12). */
 function IntroBar({ onRead }) {
   const { toggleMute, muted } = usePlayer();
 
@@ -94,8 +143,8 @@ export default function Hero({ onOpenVoice }) {
       {/* Máy tính: khung ảnh đúng tỉ lệ ảnh gốc (1920×823) nên ảnh hiện trọn, không bị cắt micro, tai nghe,
           tách trà, bình hoa (nhận xét khách 13/12). Chữ đặt trên nửa trái là tường trống.
           Điện thoại: ảnh làm nền sau chữ, dải ảnh rõ phía dưới canh vào tai nghe – tách trà – bình hoa. */}
-      {/* Chiều cao = chiều rộng × 823/1920 (≈ 42,86vw), tối thiểu 30rem để đủ chỗ cho chữ ở màn 1024px */}
-      <div className="relative flex flex-col lg:h-[max(30rem,42.86vw)]">
+      {/* Chiều cao = chiều rộng × 823/1920 (≈ 42,86vw), tối thiểu 34rem để đủ chỗ cho chữ + thẻ giới thiệu ở màn 1024px */}
+      <div className="relative flex flex-col lg:h-[max(34rem,42.86vw)]">
         <img
           src="./assets/hero-wide.webp"
           srcSet="./assets/hero-wide-sm.webp 960w, ./assets/hero-wide.webp 1920w"
@@ -140,6 +189,11 @@ export default function Hero({ onOpenVoice }) {
                 <Mail className="hidden h-4 w-4 sm:block" />
               </button>
             </div>
+
+            {/* Máy tính: thẻ Giới thiệu dự án ngay dưới hai nút, cùng cột chữ */}
+            <div className="mt-8 hidden lg:block">
+              <IntroCard onRead={() => setIntroOpen(true)} />
+            </div>
           </div>
         </div>
 
@@ -147,8 +201,8 @@ export default function Hero({ onOpenVoice }) {
         <div className="h-[44vw] sm:h-[30vw] lg:hidden" aria-hidden="true" />
       </div>
 
-      {/* Thanh phát Giới thiệu dự án: nằm ngay dưới ảnh đầu trang, không đè lên ảnh (nhận xét khách 13/12) */}
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-4 py-4 sm:px-6 sm:py-6">
+      {/* Điện thoại / máy tính bảng: thanh Giới thiệu dự án nằm ngay dưới ảnh, không đè lên tách trà */}
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-4 py-4 sm:px-6 sm:py-6 lg:hidden">
         <IntroBar onRead={() => setIntroOpen(true)} />
       </div>
 
