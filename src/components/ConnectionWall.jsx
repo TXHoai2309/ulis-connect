@@ -56,7 +56,7 @@ export default function ConnectionWall({ onOpenVoice }) {
         <div className="reveal mb-7 flex sm:mb-12 flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-3xl">
             <p className="eyebrow">Sau những số ON AIR, ULISers và Chuyên gia nói gì?</p>
-            <h2 className="section-title mt-3">The Connection Wall</h2>
+            <h2 className="section-title mt-3">THE CONNECTION WALL: YOU ARE NOT ALONE.</h2>
             <p className="mt-3 font-accent text-xl italic text-rosy-deep">Bạn không phải người duy nhất đang trải qua những điều đó.</p>
           </div>
           <button type="button" onClick={onOpenVoice} className="btn-ghost shrink-0 self-start md:self-auto">

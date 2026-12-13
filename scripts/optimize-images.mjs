@@ -24,6 +24,10 @@ const members = [
   { file: 'phan-bao-phuong-anh.jpg', out: 'phan-bao-phuong-anh.webp', box: [392, 400, 960] },
   { file: 'phung-le-hien-anh.jpg', out: 'phung-le-hien-anh.webp', box: [486, 400, 380] },
   { file: 'tran-duong-viet-anh.jpg', out: 'tran-duong-viet-anh.webp', box: [0, 320, 530] },
+  // 3 ảnh còn thiếu, khách gửi 13/12/2026 (zip "Ảnh cá nhân")
+  { file: 'pham-tran-trung-anh.jpg', out: 'pham-tran-trung-anh.webp', box: [768, 608, 1056] },
+  { file: 'pham-van-anh.jpg', out: 'pham-van-anh.webp', box: [717, 205, 768] },
+  { file: 'ta-phuong-anh.jpg', out: 'ta-phuong-anh.webp', box: [384, 58, 2227] },
 ];
 
 // Ảnh cũ của web: chỉ nén lại (giữ tỉ lệ), giới hạn chiều rộng.

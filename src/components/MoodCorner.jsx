@@ -9,7 +9,7 @@ import { usePlayer, formatTime } from '../lib/player';
 import Sheet from './ui/Sheet';
 
 /** Thanh phát số podcast được gợi ý — làm giống thanh "Miêu tả dự án" bản cũ (khách yêu cầu, anh chốt 12/12):
- *  ảnh bìa · nhãn + tên số · nút phát · thanh tua · thời gian/"Sắp lên sóng" · loa · Đọc (mở chi tiết số). */
+ *  ảnh bìa · nhãn + tên số · nút phát · thanh tua · thời gian/"Sắp phát sóng" · loa · Đọc (mở chi tiết số). */
 function EpisodeBar({ ep, onRead }) {
   const { playTrack, isCurrent, isPlaying, isLoading, currentTime, duration, seek, toggleMute, muted } = usePlayer();
   const current = isCurrent(ep);
@@ -51,7 +51,7 @@ function EpisodeBar({ ep, onRead }) {
             aria-label={`Thanh thời lượng ${ep.title}`}
           />
           <span className="shrink-0 text-xs font-medium text-cocoa-muted" data-tabular-nums>
-            {ep.audio ? `${formatTime(current ? currentTime : 0)} / ${current ? formatTime(duration) : '--:--'}` : 'Sắp lên sóng'}
+            {ep.audio ? `${formatTime(current ? currentTime : 0)} / ${current ? formatTime(duration) : '--:--'}` : 'Sắp phát sóng'}
           </span>
         </div>
         <button
@@ -173,7 +173,7 @@ function Breathing() {
   );
 }
 
-/** Thanh "Hôm nay bạn thấy thế nào?" gọn, đặt trên danh sách tập trong THE PODCAST ROOM. */
+/** Thanh "Hôm nay tâm trạng của bạn thế nào?" gọn, đặt trên danh sách tập trong THE PODCAST ROOM. */
 export default function MoodBar({ onOpenEpisode }) {
   const [mood, setMood] = useState(null);
   const [breathOpen, setBreathOpen] = useState(false);
@@ -181,34 +181,37 @@ export default function MoodBar({ onOpenEpisode }) {
 
   return (
     <div className="reveal mb-8 rounded-[1.75rem] border border-line bg-paper/80 p-5 shadow-soft sm:p-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="min-w-0 flex-1">
-          <p className="text-lg font-bold text-cocoa">Hôm nay bạn thấy thế nào?</p>
-          <p className="mt-0.5 text-sm text-cocoa-muted">Chọn điều gần với bạn nhất, tụi mình gợi ý một số podcast hợp tâm trạng.</p>
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Chọn tâm trạng">
-            {moods.map((m) => (
-              <button
-                key={m.key}
-                type="button"
-                onClick={() => {
-                  setMood(m);
-                  trackEvent(`tam-trang-${m.key}`, `Chọn tâm trạng: ${m.label}`);
-                }}
-                aria-pressed={mood?.key === m.key}
-                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl border px-2.5 py-1.5 text-left text-sm font-medium leading-snug transition-all sm:gap-2 sm:rounded-full sm:px-3.5 ${
-                  mood?.key === m.key ? 'border-rosy-deep bg-rosy-deep text-white shadow-button' : 'border-line bg-white text-cocoa hover:border-rosy hover:bg-blush'
-                }`}
-              >
-                <span aria-hidden="true">{m.emoji}</span>
-                {m.label}
-              </button>
-            ))}
-          </div>
+      {/* Máy tính: tên mục + câu dẫn | nút hít thở trên cùng một hàng, các nút tâm trạng trải hết chiều ngang bên dưới.
+          Điện thoại: nút hít thở xuống cuối. */}
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-x-6">
+        <div className="min-w-0">
+          {/* Tên mục + câu dẫn theo nhận xét khách 13/12 */}
+          <p className="text-lg font-bold text-cocoa sm:text-xl">Hôm nay tâm trạng của bạn thế nào?</p>
+          <p className="mt-0.5 text-sm text-cocoa-muted sm:text-[15px]">Mỗi lựa chọn là một món quà nhỏ. Hãy chọn điều gần với bạn nhất, chúng mình sẽ luôn đồng hành cùng bạn.</p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:col-span-2 lg:row-start-2" role="group" aria-label="Chọn tâm trạng">
+          {moods.map((m) => (
+            <button
+              key={m.key}
+              type="button"
+              onClick={() => {
+                setMood(m);
+                trackEvent(`tam-trang-${m.key}`, `Chọn tâm trạng: ${m.label}`);
+              }}
+              aria-pressed={mood?.key === m.key}
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl border px-2.5 py-1.5 text-left text-sm font-medium leading-snug transition-all sm:gap-2 sm:rounded-full sm:px-3.5 ${
+                mood?.key === m.key ? 'border-rosy-deep bg-rosy-deep text-white shadow-button' : 'border-line bg-white text-cocoa hover:border-rosy hover:bg-blush'
+              }`}
+            >
+              <span aria-hidden="true">{m.emoji}</span>
+              {m.label}
+            </button>
+          ))}
         </div>
         <button
           type="button"
           onClick={() => setBreathOpen(true)}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-full border border-rosy/60 bg-blush px-4 text-sm font-semibold text-rosy-deep transition-colors hover:bg-white"
+          className="order-last inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-full border border-rosy/60 bg-blush px-4 text-sm font-semibold text-rosy-deep transition-colors hover:bg-white lg:order-none lg:col-start-2 lg:row-start-1"
         >
           <Wind className="h-4 w-4 shrink-0" />
           Dành một phút cho chính mình

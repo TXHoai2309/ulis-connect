@@ -41,7 +41,7 @@ function StatusPill({ ep }) {
       On Air
     </span>
   ) : (
-    <span className="inline-flex items-center rounded-full bg-sand px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-cocoa-muted">Sắp lên sóng</span>
+    <span className="inline-flex items-center rounded-full bg-sand px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-cocoa-muted">Sắp phát sóng</span>
   );
 }
 
@@ -226,7 +226,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
                 <ReleaseDate ep={detailEpisode} fallback />
                 <button type="button" onClick={() => share(detailEpisode)} className="btn-ghost !px-4 !py-2.5">
                   <Share2 className="h-4 w-4" />
-                  Chia sẻ số này
+                  Chia sẻ tập này
                 </button>
               </div>
               <PlayerControls track={detailEpisode} />

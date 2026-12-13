@@ -24,10 +24,10 @@ export default function BenefitsSection({ onOpenRegister }) {
               <span className="h-2 w-2 rounded-full bg-coral" />
               Lợi ích
             </p>
-            <h2 className="section-title mt-3">Quyền lợi của ULISers</h2>
+            <h2 className="section-title mt-3">Quyền lợi dành cho ULISers</h2>
           </div>
           <p className="max-w-md text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">
-            Bốn điều ULIS Connect cam kết với bạn.
+            Bốn giá trị cốt lõi làm nên một trạm dừng tinh thần: đủ riêng tư để giãi bày tâm tư, đủ chuyên môn để tháo gỡ khúc mắc.
           </p>
         </div>
 
@@ -48,13 +48,13 @@ export default function BenefitsSection({ onOpenRegister }) {
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
-                    <span className={`text-xs font-bold uppercase tracking-[0.16em] ${t.tag}`}>{item.tag}</span>
+                    <span className={`text-[13px] font-bold uppercase tracking-[0.12em] sm:text-sm ${t.tag}`}>{item.tag}</span>
                     <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-2xl sm:h-12 sm:w-12 ${t.icon}`}>
                       <Icon className="h-6 w-6" />
                     </span>
                   </div>
                   <h3 className={`mt-1 text-lg font-bold leading-snug sm:mt-4 sm:text-2xl ${t.title}`}>{item.title}</h3>
-                  <p className={`mt-2 text-sm sm:text-[15px] leading-relaxed sm:mt-3 ${t.text}`}>{item.description}</p>
+                  <p className={`mt-2 text-[15px] leading-relaxed sm:mt-3 sm:text-[17px] ${t.text}`}>{item.description}</p>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className={`hidden rounded-full px-3.5 py-1.5 text-sm font-semibold sm:inline-block ${t.pill}`}>{item.highlight}</span>

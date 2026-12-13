@@ -57,7 +57,7 @@ export function PlayerProvider({ children }) {
     (t) => {
       if (!t) return;
       if (!t.audio) {
-        notify(`"${trackLabel(t)}" sẽ sớm lên sóng — hẹn bạn ít hôm nữa nhé!`);
+        notify(`"${trackLabel(t)}" sẽ sớm phát sóng — hẹn bạn ít hôm nữa nhé!`);
         return;
       }
       const el = audioRef.current;
