@@ -42,6 +42,10 @@ export default {
         // Cỡ nhỏ nhất của trang là 12px (SPEC §5.2)
         xs: ['0.75rem', { lineHeight: '1.1rem' }],
       },
+      // Giãn dòng "relaxed" 1.625 → 1.55: Be Vietnam Pro bè ngang, giãn dòng ít đi cho trang gọn hơn (anh chốt 13/12)
+      lineHeight: {
+        relaxed: '1.55',
+      },
       boxShadow: {
         soft: '0 10px 30px -12px rgba(74, 52, 52, 0.18), 0 4px 10px -4px rgba(74, 52, 52, 0.06)',
         card: '0 18px 40px -18px rgba(138, 90, 90, 0.35)',

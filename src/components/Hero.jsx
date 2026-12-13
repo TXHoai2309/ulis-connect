@@ -119,7 +119,7 @@ export default function Hero({ onOpenVoice }) {
               <span className="text-cocoa-muted">A podcast space for ULIS students</span>
             </p>
 
-            <h1 className="mt-4 text-[2.125rem] sm:mt-5 font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.125rem]">
+            <h1 className="mt-4 text-[2.125rem] sm:mt-5 font-extrabold leading-[1.06] tracking-tight sm:text-[2.75rem] lg:text-[2.75rem]">
               <span className="font-accent font-semibold italic text-rosy-deep">Your Voice,</span>
               <br />
               Our Connection.

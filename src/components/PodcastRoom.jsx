@@ -84,7 +84,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
   const featuredPlaying = isCurrent(featured) && isPlaying;
 
   return (
-    <section id="podcast" className="relative bg-blush py-9 sm:py-20">
+    <section id="podcast" className="relative bg-blush py-9 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="reveal mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -128,7 +128,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
                 </div>
               </div>
             </div>
-            <div className="p-5 sm:p-7">
+            <div className="p-5 sm:p-6">
               <p className="text-sm font-semibold text-rosy-deep">{featured.theme}</p>
               <h3 className="mt-1.5 text-xl font-bold leading-snug sm:text-[1.7rem]">{featured.title}</h3>
               <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted sm:hidden">{featured.shortDesc}</p>
@@ -191,7 +191,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
         </div>
 
         {/* Mục mới theo nhận xét khách 12/12: sinh viên viết cảm nhận về Số 01 (mở Hòm thư, chọn sẵn "Cảm nhận Số 01") */}
-        <div className="reveal mt-8 flex flex-col gap-5 rounded-[2rem] border border-line bg-paper p-6 shadow-soft sm:mt-10 sm:p-8 md:flex-row md:items-center md:justify-between">
+        <div className="reveal mt-8 flex flex-col gap-5 rounded-[2rem] border border-line bg-paper p-6 shadow-soft sm:mt-10 sm:p-7 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
             <p className="text-[13px] font-medium text-rosy-deep">Cảm nhận Số 01</p>
             <h3 className="mt-1 text-xl font-bold leading-snug text-cocoa sm:text-2xl">Những rung cảm và những điều ngọt ngào đầu tiên gửi đến ULIS Connect</h3>

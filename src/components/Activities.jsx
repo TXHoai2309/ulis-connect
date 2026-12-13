@@ -5,7 +5,7 @@ import { activities, registrationOptions } from '../data/projectData';
 
 export default function Activities({ onOpenRegister }) {
   return (
-    <section id="events" className="relative bg-shell py-9 sm:py-20">
+    <section id="events" className="relative bg-shell py-9 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="reveal mb-6 flex sm:mb-10 flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -29,7 +29,7 @@ export default function Activities({ onOpenRegister }) {
                 <img src={a.img} alt={a.title} className="h-full w-full object-cover" loading="lazy" />
                 <span className="absolute left-4 top-4 rounded-full bg-rosy-deep px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">{a.badge}</span>
               </div>
-              <div className="flex flex-1 flex-col justify-between gap-5 p-5 sm:p-7">
+              <div className="flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
                 <div>
                   <h3 className="text-xl font-bold leading-snug sm:text-2xl">{a.title}</h3>
                   <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">{a.description}</p>

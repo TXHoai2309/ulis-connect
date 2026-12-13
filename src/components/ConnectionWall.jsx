@@ -51,9 +51,9 @@ export default function ConnectionWall({ onOpenVoice }) {
   const experts = testimonialsData.filter((c) => c.isExpert);
 
   return (
-    <section id="connection-wall" className="linen relative py-9 sm:py-20">
+    <section id="connection-wall" className="linen relative py-9 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="reveal mb-7 flex sm:mb-12 flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div className="reveal mb-7 flex sm:mb-10 flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-3xl">
             <p className="eyebrow">Sau những số ON AIR, ULISers và Chuyên gia nói gì?</p>
             <h2 className="section-title mt-3">THE CONNECTION WALL: YOU ARE NOT ALONE.</h2>
@@ -82,7 +82,7 @@ export default function ConnectionWall({ onOpenVoice }) {
         <CarouselDots rowRef={rowRef} count={testimonialsData.length} label="Chuyển giữa các cảm nhận" className="md:hidden" />
 
         {/* Thẻ số liệu — tách riêng khỏi các thẻ trên */}
-        <div className="reveal mt-10 rounded-[2rem] bg-rosy-deep p-6 text-white shadow-lift sm:mt-14 sm:p-10">
+        <div className="reveal mt-10 rounded-[2rem] bg-rosy-deep p-6 text-white shadow-lift sm:mt-12 sm:p-8">
           <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-4">
               <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/85">

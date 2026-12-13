@@ -16,7 +16,7 @@ export default function BenefitsSection({ onOpenRegister }) {
   const [open, setOpen] = useState(null);
 
   return (
-    <section id="benefits" className="relative bg-sand/40 py-9 sm:py-20">
+    <section id="benefits" className="relative bg-sand/40 py-9 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="reveal mb-7 flex sm:mb-10 flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -44,7 +44,7 @@ export default function BenefitsSection({ onOpenRegister }) {
                 tabIndex={0}
                 onClick={() => setOpen(item)}
                 onKeyDown={(e) => e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setOpen(item))}
-                className={`tappable flex flex-col justify-between gap-3 rounded-[1.75rem] border p-4 shadow-soft sm:gap-6 sm:p-7 ${span} ${t.card}`}
+                className={`tappable flex flex-col justify-between gap-3 rounded-[1.75rem] border p-4 shadow-soft sm:gap-5 sm:p-6 ${span} ${t.card}`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
@@ -54,7 +54,7 @@ export default function BenefitsSection({ onOpenRegister }) {
                     </span>
                   </div>
                   <h3 className={`mt-1 text-lg font-bold leading-snug sm:mt-4 sm:text-2xl ${t.title}`}>{item.title}</h3>
-                  <p className={`mt-2 text-[15px] leading-relaxed sm:mt-3 sm:text-[17px] ${t.text}`}>{item.description}</p>
+                  <p className={`mt-2 text-[15px] leading-relaxed sm:mt-3 sm:text-base ${t.text}`}>{item.description}</p>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className={`hidden rounded-full px-3.5 py-1.5 text-sm font-semibold sm:inline-block ${t.pill}`}>{item.highlight}</span>
