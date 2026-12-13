@@ -134,7 +134,7 @@ export default function VoiceForm({ popup = false, open = true, defaultType, onC
         <div className={`transition-opacity duration-500 ${dropping ? 'opacity-0' : 'opacity-100'}`}>
           {!popup && <p className="text-lg font-bold text-cocoa">{demo ? 'Bản xem thử: thư chưa được gửi' : 'Lá thư đã vào hòm thư'}</p>}
           <p className="mx-auto mt-3 max-w-lg font-accent text-2xl italic leading-snug text-cocoa">
-            “Cảm ơn bạn đã tin tưởng ULIS CONNECT. Chúng mình trân trọng từng câu chuyện bạn gửi đến.”
+            “Cảm ơn bạn đã tin tưởng ULIS Connect. Tụi mình trân trọng từng câu chuyện bạn gửi đến.”
           </p>
           <button type="button" onClick={close} className="btn-primary mt-6">
             {!popup && <PenLine className="h-4 w-4" />}
@@ -251,7 +251,7 @@ export default function VoiceForm({ popup = false, open = true, defaultType, onC
 
         <input type="text" name="website" value={form.website} onChange={(e) => set('website', e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-        {/* Hai quyền tách riêng: đọc thư (bắt buộc) và kể lại công khai (tuỳ chọn) */}
+        {/* Hai quyền tách riêng: đọc thư (bắt buộc) và kể lại công khai (tùy chọn) */}
         <div className="space-y-3">
           <div>
             <label className={`flex cursor-pointer items-start gap-3 rounded-xl text-sm text-cocoa ${errors.consent ? '-mx-3 bg-danger-soft p-3 ring-1 ring-danger' : ''}`}>

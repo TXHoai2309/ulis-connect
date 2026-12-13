@@ -29,7 +29,7 @@ export async function shareLink({ title, url }) {
       await navigator.share({ title, url });
       return 'shared';
     } catch (err) {
-      if (err?.name === 'AbortError') return 'cancelled'; // người dùng tự huỷ
+      if (err?.name === 'AbortError') return 'cancelled'; // người dùng tự hủy
     }
   }
   const text = `${title} — ${url}`;

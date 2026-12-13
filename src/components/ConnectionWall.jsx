@@ -11,8 +11,8 @@ const noteColors = {
   paper: 'bg-paper',
 };
 
-// Thẻ chưa phải cảm nhận thật thì ghi rõ "Minh hoạ", không gắn nhãn xác thực.
-const badgeOf = (card) => (card.isSample ? (card.isExpert ? 'Góc nhìn minh hoạ' : 'Cảm nhận minh hoạ') : card.badge);
+// Thẻ chưa phải cảm nhận thật thì ghi rõ "Minh họa", không gắn nhãn xác thực.
+const badgeOf = (card) => (card.isSample ? (card.isExpert ? 'Góc nhìn minh họa' : 'Cảm nhận minh họa') : card.badge);
 
 function NoteCard({ card, onOpen }) {
   return (
@@ -56,11 +56,11 @@ export default function ConnectionWall({ onOpenVoice }) {
         <div className="reveal mb-7 flex sm:mb-12 flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-3xl">
             <p className="eyebrow">Sau những số ON AIR, ULISers và Chuyên gia nói gì?</p>
-            <h2 className="section-title mt-3">THE CONNECTION WALL: YOU ARE NOT ALONE.</h2>
-            <p className="mt-3 font-accent text-xl italic text-rosy-deep">“Bạn không phải người duy nhất đang trải qua những điều đó.”</p>
+            <h2 className="section-title mt-3">The Connection Wall</h2>
+            <p className="mt-3 font-accent text-xl italic text-rosy-deep">Bạn không phải người duy nhất đang trải qua những điều đó.</p>
           </div>
           <button type="button" onClick={onOpenVoice} className="btn-ghost shrink-0 self-start md:self-auto">
-            Mình cũng từng như vậy
+            Kể câu chuyện của bạn
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
@@ -119,7 +119,7 @@ export default function ConnectionWall({ onOpenVoice }) {
               ))}
             </span>
             <p className="mt-4 font-accent text-xl italic leading-relaxed text-cocoa">“{open.quote}”</p>
-            {open.isSample && <p className="mt-4 rounded-xl bg-sand px-3 py-2 text-sm text-cocoa">Đây là nội dung minh hoạ. Nhóm sẽ thay bằng cảm nhận thật của người nghe.</p>}
+            {open.isSample && <p className="mt-4 rounded-xl bg-sand px-3 py-2 text-sm text-cocoa">Đây là nội dung minh họa. Nhóm sẽ thay bằng cảm nhận thật của người nghe.</p>}
             <button
               type="button"
               className="btn-primary mt-6"

@@ -1,7 +1,7 @@
 // Vòng đời gửi form trong cửa sổ, dùng chung cho Gửi tâm sự và Đăng ký.
 //  - Đóng cửa sổ khi CHƯA gửi: giữ nguyên nội dung đang viết (lỡ chạm ra ngoài không mất thư).
 //  - Đóng cửa sổ khi ĐANG gửi: vẫn gửi tiếp, có kết quả thì báo bằng thông báo ngắn.
-//  - Gửi xong (hoặc xem thử xong) rồi đóng: xoá sạch form.
+//  - Gửi xong (hoặc xem thử xong) rồi đóng: xóa sạch form.
 import { useEffect, useRef, useState } from 'react';
 import { submitForm } from './forms';
 import { usePlayer } from './player';

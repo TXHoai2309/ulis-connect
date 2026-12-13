@@ -122,7 +122,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
                 <div className="relative aspect-[16/10] overflow-hidden rounded-2xl sm:w-[88%]">
                   <img src={featured.coverImg} alt={featured.title} className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${featured.imgPos || ''}`} loading="lazy" />
                   <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-rosy-deep px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Số 01 · Tập nổi bật</span>
+                    <span className="rounded-full bg-rosy-deep px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Số 01 · Nổi bật</span>
                     <StatusPill ep={featured} />
                   </div>
                 </div>
@@ -226,7 +226,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
                 <ReleaseDate ep={detailEpisode} fallback />
                 <button type="button" onClick={() => share(detailEpisode)} className="btn-ghost !px-4 !py-2.5">
                   <Share2 className="h-4 w-4" />
-                  Chia sẻ tập này
+                  Chia sẻ số này
                 </button>
               </div>
               <PlayerControls track={detailEpisode} />

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Headphones, MessageCircleHeart, Users, BarChart3, Star, ArrowRight, Sparkles } from 'lucide-react';
 import { aboutContent, coreValues, members, surveyStats } from '../data/projectData';
+import SurveyChart from './SurveyChart';
 import Sheet from './ui/Sheet';
 import CarouselDots from './ui/CarouselDots';
 
@@ -44,8 +45,9 @@ export default function AboutSection() {
     <section id="about" className="relative bg-shell py-9 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Bố cục 3 cột theo ảnh anh gửi 12/12: giới thiệu · ảnh polaroid · thẻ số liệu khảo sát */}
+        {/* Mục này KHÔNG dùng class "reveal" (chữ trượt lên khi cuộn) — anh yêu cầu bỏ 13/12, chỉ riêng mục Về dự án */}
         <div className="grid items-center gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-          <div className="reveal lg:col-span-4">
+          <div className="lg:col-span-4">
             <p className="eyebrow">
               <span className="h-2 w-2 rounded-full bg-coral" />
               {aboutContent.eyebrow}
@@ -57,27 +59,27 @@ export default function AboutSection() {
               ))}
             </h2>
             <p className="mt-5 text-[15px] leading-relaxed text-cocoa-muted sm:text-base">
-              <strong className="font-bold text-cocoa">ULIS CONNECT</strong> {aboutContent.intro}
+              <strong className="font-bold text-cocoa">ULIS Connect</strong> {aboutContent.intro}
             </p>
             <blockquote className="mt-6 border-l-2 border-rosy-deep pl-4">
               <p className="font-accent text-lg italic leading-snug text-cocoa">“{aboutContent.quote}”</p>
             </blockquote>
             <a href="#benefits" className="btn-primary mt-7">
-              Tìm hiểu thêm
+              Xem quyền lợi của bạn
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
 
-          <div className="reveal lg:col-span-4">
+          <div className="lg:col-span-4">
             <figure className="relative mx-auto max-w-[18rem] rotate-1 rounded-md bg-paper p-3.5 pb-5 shadow-lift transition-transform duration-500 hover:rotate-0 sm:max-w-md">
               <div className="washi absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-1 rounded-sm" aria-hidden="true" />
-              <img src="./assets/team-group.webp" alt="7 thành viên Nhóm 14 trước biểu tượng ULIS" className="aspect-[4/3] w-full object-cover" loading="lazy" />
+              <img src="./assets/team-cover.webp" alt="7 thành viên Nhóm 14 trước biển ULIS – Đại học Ngoại ngữ" className="aspect-[4/3] w-full object-cover" loading="lazy" />
               <figcaption className="mt-3.5 whitespace-nowrap text-center font-accent text-lg italic text-cocoa sm:text-xl">Listen. Share. Connect ♡</figcaption>
             </figure>
           </div>
 
           {/* Tại sao chúng ta cần được lắng nghe? — số liệu giữ nguyên font, chữ mô tả to (anh chốt 12/12) */}
-          <div className="reveal md:col-span-2 lg:col-span-4">
+          <div className="md:col-span-2 lg:col-span-4">
             <div className="rounded-[2rem] border border-line bg-paper/70 p-6 shadow-soft sm:p-8">
               <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
                 <h3 className="text-sm font-bold uppercase tracking-[0.16em] text-cocoa sm:text-base">{surveyStats.heading}</h3>
@@ -132,7 +134,7 @@ export default function AboutSection() {
 
         {/* Đội ngũ 7 thành viên */}
         <div id="team" className="mt-14 sm:mt-20">
-          <div className="reveal flex flex-col justify-between gap-3 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
               <p className="eyebrow">Đội ngũ phát triển dự án · 7 thành viên Nhóm 14</p>
               <h3 className="mt-2 text-2xl font-bold sm:text-3xl">Những cá nhân tạo nên mỗi tiếng nói</h3>
@@ -205,11 +207,7 @@ export default function AboutSection() {
       <Sheet open={chartsOpen} onClose={() => setChartsOpen(false)} eyebrow="Dữ liệu khảo sát thực tế tại ULIS" title="Tiếng nói từ 70 sinh viên ULIS" size="xl">
         <div className="grid gap-4 md:grid-cols-2">
           {surveyStats.charts.map((c) => (
-            <figure key={c.img} className="rounded-2xl border border-line bg-white p-4">
-              <figcaption className="text-sm font-semibold text-cocoa">{c.title}</figcaption>
-              <p className="mt-1 text-sm font-medium text-rosy-deep">{c.note}</p>
-              <img src={c.img} alt={c.title} className="mt-3 w-full rounded-xl" loading="lazy" />
-            </figure>
+            <SurveyChart key={c.id} chart={c} total={surveyStats.total} />
           ))}
         </div>
         <p className="mt-4 text-sm text-cocoa-muted">{surveyStats.source}</p>

@@ -78,7 +78,7 @@ export default function Footer({ onOpenRegister }) {
 
           {/* Cột 3 — Mạng xã hội (chỉ hiện kênh có thật) + mã QR */}
           <div className="md:col-span-3">
-            <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Kết nối cùng chúng mình</h3>
+            <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Kết nối cùng tụi mình</h3>
             {socials.length > 0 && (
               <div className="mt-5 flex flex-wrap gap-2.5">
                 {socials.map(([key, url]) => (

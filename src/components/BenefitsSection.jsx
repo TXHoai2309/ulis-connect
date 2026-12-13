@@ -24,10 +24,10 @@ export default function BenefitsSection({ onOpenRegister }) {
               <span className="h-2 w-2 rounded-full bg-coral" />
               Lợi ích
             </p>
-            <h2 className="section-title mt-3">Quyền lợi dành cho ULISers?</h2>
+            <h2 className="section-title mt-3">Quyền lợi của ULISers</h2>
           </div>
           <p className="max-w-md text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">
-            Bốn mảnh ghép tạo nên một trạm dừng tinh thần: đủ riêng tư để giãi bày, đủ chuyên môn để gỡ rối.
+            Bốn điều ULIS Connect cam kết với bạn.
           </p>
         </div>
 

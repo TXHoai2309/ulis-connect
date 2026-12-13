@@ -7,7 +7,7 @@ function MailboxArt({ className = '' }) {
   return (
     <div className={`relative ${className}`}>
       <div className="absolute inset-6 rounded-full bg-sand blur-2xl" aria-hidden="true" />
-      <svg viewBox="0 0 320 340" className="relative w-full drop-shadow-xl" role="img" aria-label="Minh hoạ hòm thư lắng nghe với những lá thư">
+      <svg viewBox="0 0 320 340" className="relative w-full drop-shadow-xl" role="img" aria-label="Minh họa hòm thư lắng nghe với những lá thư">
         <ellipse cx="160" cy="322" rx="120" ry="12" fill="#4A3434" opacity="0.12" />
         <rect x="150" y="190" width="24" height="130" rx="5" fill="#8A5A5A" />
         <path d="M60 110 Q60 60 115 60 L215 60 Q270 60 270 110 L270 215 L60 215 Z" fill="#BC8F8F" />
@@ -51,7 +51,7 @@ export default function VoiceBox() {
           <h2 className="section-title mt-3 !leading-[1.22]">HÒM THƯ LẮNG NGHE</h2>
           <p className="mt-4 font-accent text-xl italic text-rosy-deep sm:text-2xl">Nơi mọi tâm sự đều sẵn sàng được lắng nghe.</p>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-cocoa-muted">
-            Đừng ngần ngại chia sẻ bất cứ điều gì đang khiến mình băn khoăn, những câu hỏi chưa có lời giải đáp với chúng mình nhé!
+            Đừng ngần ngại chia sẻ bất cứ điều gì đang khiến bạn băn khoăn, những câu hỏi chưa có lời giải đáp với tụi mình nhé!
           </p>
           <MailboxArt className="mx-auto mt-6 w-full max-w-[9rem] sm:max-w-[14rem] lg:mx-0 lg:mt-8 lg:max-w-[15rem]" />
         </div>

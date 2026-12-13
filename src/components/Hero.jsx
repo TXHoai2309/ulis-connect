@@ -177,7 +177,7 @@ export default function Hero({ onOpenVoice }) {
 
             {/* Khẩu hiệu gộp vào đầu đoạn giới thiệu (in đậm) cho phần đầu trang bớt rối */}
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-cocoa sm:mt-5 sm:text-base lg:text-cocoa-muted">
-              <strong className="font-bold text-rosy-deep">{projectInfo.slogan}</strong> {projectInfo.heroIntro}
+              {projectInfo.heroIntro}
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3 lg:mt-6">
@@ -207,8 +207,8 @@ export default function Hero({ onOpenVoice }) {
         </div>
       </div>
 
-      <Sheet open={introOpen} onClose={() => setIntroOpen(false)} eyebrow="Miêu tả dự án" title="ULIS Connect — một góc nhỏ để được lắng nghe" size="lg">
-        <img src="./assets/team-group.webp" alt="7 thành viên Nhóm 14 trước biểu tượng ULIS" className="mb-6 aspect-[16/9] w-full rounded-2xl object-cover" loading="lazy" />
+      <Sheet open={introOpen} onClose={() => setIntroOpen(false)} eyebrow={projectIntro.badge} title="ULIS Connect — một góc nhỏ để được lắng nghe" size="lg">
+        <img src="./assets/team-cover.webp" alt="7 thành viên Nhóm 14 trước biển ULIS – Đại học Ngoại ngữ" className="mb-6 aspect-[16/9] w-full rounded-2xl object-cover object-[50%_45%]" loading="lazy" />
         {projectIntro.audio && (
           <div className="mb-6 rounded-2xl bg-blush/60 p-4">
             <IntroPlayer compact />

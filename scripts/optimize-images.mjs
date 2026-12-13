@@ -97,6 +97,20 @@ async function run() {
     console.log(`✓ team-group.webp  ${kb(out)}`);
   }
 
+  // Ảnh bìa nhóm mới (anh gửi 13/12/2026): 7 bạn trước biển ULIS — dùng cho ảnh polaroid mục Về dự án
+  // và ảnh đầu cửa sổ "Đọc". Cắt 4:3, bớt phần sân trống phía dưới.
+  const cover = path.join(SRC_GROUP, 'anh-tap-the-bien-ulis.webp');
+  if (fs.existsSync(cover)) {
+    const out = path.join(OUT, 'team-cover.webp');
+    await sharp(cover)
+      .extract({ left: 150, top: 60, width: 980, height: 735 })
+      .resize(1200, 900)
+      .modulate({ brightness: 1.03 })
+      .webp({ quality: 80 })
+      .toFile(out);
+    console.log(`✓ team-cover.webp  ${kb(out)}`);
+  }
+
   for (const [file, outName, maxW] of oldImages) {
     const src = fs.existsSync(path.join(SRC_OLD, file))
       ? path.join(SRC_OLD, file)
