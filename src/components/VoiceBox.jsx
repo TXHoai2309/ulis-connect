@@ -41,7 +41,7 @@ function MailboxArt({ className = '' }) {
 
 export default function VoiceBox() {
   return (
-    <section id="voice-box" className="grain relative overflow-clip bg-blush py-9 sm:py-20">
+    <section id="voice-box" className="grain relative overflow-clip bg-blush py-9 sm:py-16">
       <div className="relative mx-auto grid max-w-6xl items-start gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         <div className="reveal lg:col-span-5">
           <p className="eyebrow">
@@ -51,13 +51,13 @@ export default function VoiceBox() {
           <h2 className="section-title mt-3 !leading-[1.22]">HÒM THƯ LẮNG NGHE</h2>
           <p className="mt-4 font-accent text-xl italic text-rosy-deep sm:text-2xl">Nơi mọi tâm sự đều sẵn sàng được lắng nghe.</p>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-cocoa-muted">
-            Đừng ngần ngại chia sẻ bất cứ điều gì đang khiến bạn băn khoăn, những câu hỏi chưa có lời giải đáp với tụi mình nhé!
+            Đừng ngần ngại chia sẻ bất cứ điều gì đang khiến bạn băn khoăn, những câu hỏi chưa có lời giải đáp với chúng mình nhé!
           </p>
           <MailboxArt className="mx-auto mt-6 w-full max-w-[9rem] sm:max-w-[14rem] lg:mx-0 lg:mt-8 lg:max-w-[15rem]" />
         </div>
 
         <div className="lg:col-span-7">
-          <div className="rounded-[1.75rem] border border-line bg-shell p-4 shadow-soft sm:p-7">
+          <div className="rounded-[1.75rem] border border-line bg-shell p-4 shadow-soft sm:p-6">
             <VoiceForm />
           </div>
         </div>

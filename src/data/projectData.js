@@ -12,7 +12,7 @@ export const projectInfo = {
   // Câu mở đầu fanpage, khách gửi 16/12/2026 (hiện dưới khẩu hiệu đầu trang)
   tagline: 'ULIS Connect – Không gian gần gũi và thân thuộc, nơi mỗi ULISer đều được lắng nghe, sẻ chia và đồng hành.',
   heroIntro:
-    'Có những điều bạn muốn nói mà chưa biết bắt đầu từ đâu, có những câu chuyện chưa tìm được người nghe. U\u2060-\u2060Podcast là góc phòng thu nhỏ của sinh viên ULIS, nơi bạn được kể và được lắng nghe.',
+    'Có những điều bạn muốn nói mà chưa biết bắt đầu từ đâu, có những câu chuyện chưa tìm được người nghe. U\u2060-\u2060Podcast là góc phòng thu nhỏ của sinh viên ULIS, nơi câu chuyện của bạn được kể và được lắng nghe.',
   group: 'Nhóm 14 – Lớp Công nghệ thông tin và truyền thông (ULIS - VNU)',
   location: {
     studio: 'Tầng 3 – Tòa A6, Trường Đại học Ngoại ngữ – ĐHQGHN',
@@ -52,20 +52,21 @@ export const aboutContent = {
   eyebrow: 'Về dự án',
   title: 'A Little Space, A Big Connection.',
   subtitle: 'LẮNG NGHE – CHIA SẺ – KẾT NỐI',
-  // Nhận xét khách 12/12: thay đoạn giới thiệu
+  // Nhận xét khách 13/12: đoạn giới thiệu theo chữ của khách, chỉ bỏ cụm "thông qua hình thức cố vấn tâm lý riêng tư"
+  // (người lắng nghe là bạn bè đồng trang lứa, không phải cố vấn tâm lý — tránh hứa quá khả năng của nhóm).
   intro:
-    'là không gian chia sẻ an toàn, bảo mật dành riêng cho sinh viên ULIS. Bạn có thể gửi tâm sự ẩn danh, được lắng nghe, nhận góc nhìn chân thành từ bạn bè đồng trang lứa và tìm thấy sự đồng cảm từ cộng đồng.',
+    'mang đến một không gian kết nối an toàn và bảo mật dành riêng cho sinh viên ULIS – nơi bạn có thể thoải mái giãi bày tâm sự, được lắng nghe, đón nhận những góc nhìn chân thành và tìm thấy sự đồng cảm, sẻ chia từ những người bạn đồng trang lứa.',
   quote: 'Lắng nghe để thấu hiểu, kết nối để sẻ chia',
 };
 
 // Thành viên — vai trò giữ như bản cũ (khách xác nhận 11/12).
 // photo: '' = chưa có ảnh → hiện chữ viết tắt.
 export const members = [
-  { name: 'Phạm Trần Trung Anh', major: 'NN&VH Đức', role: 'Biên tập & Kỹ thuật âm thanh', photo: '' },
+  { name: 'Phạm Trần Trung Anh', major: 'NN&VH Đức', role: 'Biên tập & Kỹ thuật âm thanh', photo: './assets/team/pham-tran-trung-anh.webp' },
   { name: 'Phan Bảo Phương Anh', major: 'NN&VH Anh', role: 'Sáng tạo nội dung & Host', photo: './assets/team/phan-bao-phuong-anh.webp' },
-  { name: 'Phạm Vân Anh', major: 'NN&VH Anh', role: 'Hậu cần & Kết nối khách mời', photo: '' },
+  { name: 'Phạm Vân Anh', major: 'NN&VH Anh', role: 'Hậu cần & Kết nối khách mời', photo: './assets/team/pham-van-anh.webp' },
   { name: 'Phùng Lê Hiền Anh', major: 'NN&VH Anh', role: 'Trưởng nhóm – Quản lý dự án', photo: './assets/team/phung-le-hien-anh.webp', isLeader: true },
-  { name: 'Tạ Phương Anh', major: 'NN&VH Anh', role: 'Thiết kế & Truyền thông thị giác', photo: '' },
+  { name: 'Tạ Phương Anh', major: 'NN&VH Anh', role: 'Thiết kế & Truyền thông thị giác', photo: './assets/team/ta-phuong-anh.webp' },
   { name: 'Trần Dương Việt Anh', major: 'NN&VH Nhật Bản', role: 'Quản trị nền tảng & Khảo sát', photo: './assets/team/tran-duong-viet-anh.webp' },
   { name: 'Phạm Tú Anh', major: 'NN&VH Trung', role: 'Đối ngoại & Kết nối chuyên gia', photo: './assets/team/pham-tu-anh.webp' },
 ];
@@ -211,7 +212,7 @@ export const benefitsList = [
     id: 2,
     tag: '02 · Thấu cảm',
     title: 'Được lắng nghe & Thấu hiểu không phán xét',
-    description: 'Nơi mọi cảm xúc yếu lòng đều được trân trọng.',
+    description: 'Nơi đây, những lúc bạn thấy chênh vênh hay yếu lòng đều được vỗ về và sẻ chia bằng những lời tâm tình nhẹ nhàng.', // nhận xét khách 13/12
     more: 'Bạn không cần phải tỏ ra ổn mọi lúc. ULIS Connect là một nơi đủ ấm áp để bạn đặt nỗi lo xuống, được lắng nghe trọn vẹn và không bị đánh giá.',
     highlight: 'Một nơi an toàn cho ULISers',
     theme: 'paper',
@@ -233,8 +234,8 @@ export const benefitsList = [
   {
     id: 4,
     tag: '04 · Trải nghiệm thực tế',
-    title: 'Trải nghiệm phòng thu',
-    description: 'Ngồi trước micro tại phòng thu Tầng 3, Tòa A6 và kể câu chuyện của chính bạn.',
+    title: 'Trải nghiệm Phòng thu Podcast thực tế',
+    description: 'Cơ hội trực tiếp ngồi trước micro ngay trong khuôn viên ULIS để kể câu chuyện của chính mình và kết nối với những người bạn đồng điệu.',
     more: 'Phòng thu đặt tại Tầng 3 – Tòa A6, Trường Đại học Ngoại ngữ – ĐHQGHN. Đăng ký trước để nhóm sắp xếp lịch và hỗ trợ bạn từ khâu chuẩn bị đến lúc lên sóng.',
     highlight: 'Phòng thu Tầng 3 – Tòa A6',
     theme: 'deep',
@@ -244,7 +245,7 @@ export const benefitsList = [
 
 // 4 số podcast — tên, chủ đề, ngày phát lấy theo bản Đề xuất (mục 8).
 // dateConfirmed: false = chưa hiện ngày lên web. Nhóm chốt lịch thì sửa releaseDate rồi đổi thành true.
-// audio: đường dẫn file trong public/audio/, để '' khi chưa có → nút phát hiện "Sắp lên sóng".
+// audio: đường dẫn file trong public/audio/, để '' khi chưa có → nút phát hiện "Sắp phát sóng".
 // Không ghi host/khách mời: nhóm chưa mời chuyên gia (khách dặn 11/12).
 export const podcastEpisodes = [
   {
@@ -279,7 +280,7 @@ export const podcastEpisodes = [
     audio: './audio/so-02.mp3', // 16/12/2026: khách báo audio Số 02 và Số 04 bị gắn đổi chỗ, đã đổi lại
     shortDesc: 'Áp lực học tập, sự so sánh bản thân và nỗi sợ bị bỏ lại phía sau.',
     description:
-      'Podcast về áp lực học tập, sự so sánh bản thân và tâm lý sợ bị bỏ lại phía sau; kết hợp những câu chuyện thực tế từ sinh viên và góc nhìn chuyên môn.',
+      'Podcast mang chủ đề áp lực học tập, sự so sánh bản thân và tâm lý sợ bị bỏ lại phía sau; kết hợp những câu chuyện thực tế từ sinh viên và góc nhìn chuyên môn.',
     points: ['Áp lực học tập trong đời sống đại học', 'Khi thấy "ai cũng ổn, trừ mình"', 'Nhìn lại nhịp đi riêng của bản thân'],
     moods: ['study', 'compare'],
   },
@@ -296,7 +297,7 @@ export const podcastEpisodes = [
     audio: '', // 16/12/2026: chưa có audio Số 03 (bản 20 giây cũ đã gỡ)
     shortDesc: 'Tình bạn, tình cảm và những khoảng cách trong các mối quan hệ.',
     description:
-      'Podcast xoay quanh tình bạn, tình cảm và những khoảng cách trong các mối quan hệ ở môi trường đại học; chia sẻ cách thấu hiểu, giao tiếp và xây dựng những kết nối lành mạnh.',
+      'Podcast mang chủ đề tình bạn, tình cảm và những khoảng cách trong các mối quan hệ ở môi trường đại học; chia sẻ cách thấu hiểu, giao tiếp và xây dựng những kết nối lành mạnh.',
     points: ['Những khoảng cách vô hình trong tình bạn', 'Thấu hiểu và giao tiếp chân thành', 'Xây dựng những kết nối lành mạnh'],
     moods: ['relationship', 'lonely'],
   },
@@ -314,13 +315,13 @@ export const podcastEpisodes = [
     audio: './audio/so-04.mp3', // 16/12/2026: chuyển từ file cũ của Số 02 sang (khách báo nhầm audio)
     shortDesc: 'Đi làm sớm: cơ hội, thách thức và cách cân bằng với việc học.',
     description:
-      'Podcast về cơ hội và thách thức khi sinh viên đi làm sớm, cách cân bằng giữa học tập và công việc cũng như định hướng phát triển nghề nghiệp trong tương lai.',
+      'Podcast mang chủ đề cơ hội và thách thức khi sinh viên đi làm sớm, cách cân bằng giữa học tập và công việc cũng như định hướng phát triển nghề nghiệp trong tương lai.',
     points: ['Đi làm thêm: được và mất', 'Cân bằng giữa giảng đường và công việc', 'Định hướng nghề nghiệp cho sinh viên Ngoại ngữ'],
     moods: ['future', 'lost'],
   },
 ];
 
-// "Hôm nay bạn cảm thấy như thế nào?" → gợi ý tập podcast (khách đồng ý 11/12).
+// "Hôm nay tâm trạng của bạn thế nào?" → gợi ý tập podcast (khách đồng ý 11/12, đổi tên theo nhận xét 13/12 và 16/12).
 export const moods = [
   { key: 'study', emoji: '📚', label: 'Áp lực học tập', reply: 'Deadline, điểm số, thi cử… bạn đã cố gắng nhiều rồi đấy. Thử nghe số này nhé:' },
   { key: 'compare', emoji: '🏅', label: 'Kỳ vọng về thành tích', reply: 'Kỳ vọng từ gia đình, thầy cô hay chính bạn đôi khi thật nặng. Số này dành cho những lúc như thế:' },
@@ -390,7 +391,7 @@ export const testimonialsData = [
     rotate: '-rotate-1',
     isExpert: true,
     quote:
-      'Thông qua những số podcast được tổ chức chuyên nghiệp, U-Podcast cung cấp kiến thức và trải nghiệm về tâm lý học đường được truyền tải dưới hình thức những cuộc trò chuyện gần gũi, dễ tiếp cận. Bên cạnh đó, dự án còn chú trọng bảo mật thông tin và tạo cơ hội để sinh viên kết nối, chia sẻ và nhận được sự hỗ trợ phù hợp.',
+      'Thông qua những tập podcast được tổ chức chuyên nghiệp, U-Podcast cung cấp kiến thức và trải nghiệm về tâm lý học đường được truyền tải dưới hình thức những cuộc trò chuyện gần gũi, dễ tiếp cận. Bên cạnh đó, dự án còn chú trọng bảo mật thông tin và tạo cơ hội để sinh viên kết nối, chia sẻ và nhận được sự hỗ trợ phù hợp.',
   },
 ];
 

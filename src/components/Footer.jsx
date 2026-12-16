@@ -78,7 +78,7 @@ export default function Footer({ onOpenRegister }) {
 
           {/* Cột 3 — Mạng xã hội (chỉ hiện kênh có thật) + mã QR */}
           <div className="md:col-span-3">
-            <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Kết nối cùng tụi mình</h3>
+            <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Kết nối cùng chúng mình</h3>
             {socials.length > 0 && (
               <div className="mt-5 flex flex-wrap gap-2.5">
                 {socials.map(([key, url]) => (
@@ -100,7 +100,7 @@ export default function Footer({ onOpenRegister }) {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-5 pt-8 sm:flex-row lg:pt-6">
-          <p className="text-center font-accent text-xl italic text-rosy-soft sm:text-left sm:text-3xl lg:text-2xl">Mỗi câu chuyện đều đáng được lắng nghe.</p>
+          <p className="text-center font-accent text-xl italic text-rosy-soft sm:text-left sm:text-3xl lg:text-2xl">Mỗi câu chuyện đều xứng đáng được lắng nghe.</p>
           <div className="flex items-center gap-4">
             <span className="text-sm text-white/80">© 2026 ULIS Connect · Nhóm 14</span>
             <a href="#hero" className="grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white transition-colors hover:bg-white/10" aria-label="Lên đầu trang">

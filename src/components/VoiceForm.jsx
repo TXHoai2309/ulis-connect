@@ -134,7 +134,7 @@ export default function VoiceForm({ popup = false, open = true, defaultType, onC
         <div className={`transition-opacity duration-500 ${dropping ? 'opacity-0' : 'opacity-100'}`}>
           {!popup && <p className="text-lg font-bold text-cocoa">{demo ? 'Bản xem thử: thư chưa được gửi' : 'Lá thư đã vào hòm thư'}</p>}
           <p className="mx-auto mt-3 max-w-lg font-accent text-2xl italic leading-snug text-cocoa">
-            “Cảm ơn bạn đã tin tưởng ULIS Connect. Tụi mình trân trọng từng câu chuyện bạn gửi đến.”
+            “Cảm ơn bạn đã tin tưởng ULIS Connect. Chúng mình trân trọng từng câu chuyện bạn gửi đến.”
           </p>
           <button type="button" onClick={close} className="btn-primary mt-6">
             {!popup && <PenLine className="h-4 w-4" />}
@@ -198,7 +198,11 @@ export default function VoiceForm({ popup = false, open = true, defaultType, onC
             className="field resize-none !leading-relaxed"
             value={form.content}
             onChange={(e) => set('content', e.target.value)}
-            placeholder="Cứ viết tự nhiên như đang kể với một người bạn. Điều gì đang khiến bạn bận lòng?"
+            placeholder={
+              form.type.startsWith('Cảm nhận Số')
+                ? `${form.type.replace('Cảm nhận ', '')} đọng lại trong bạn điều gì? Một câu chuyện, một cảm xúc hay một lời nhắn gửi đến nhóm đều được nhé.`
+                : 'Cứ viết tự nhiên như đang kể với một người bạn. Điều gì đang khiến bạn bận lòng?'
+            }
             aria-invalid={!!errors.content}
           />
           <FieldError>{errors.content}</FieldError>

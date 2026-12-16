@@ -17,7 +17,7 @@ export default function PlayerControls({ track }) {
           <Clock3 className="h-5 w-5" />
         </span>
         <p className="text-sm sm:text-[15px] text-cocoa">
-          <strong className="font-semibold">Sắp lên sóng.</strong> Audio của số này đang được nhóm hoàn thiện — hẹn bạn ít hôm nữa nhé!
+          <strong className="font-semibold">Sắp phát sóng.</strong> Audio của số này đang được nhóm hoàn thiện — hẹn bạn ít hôm nữa nhé!
         </p>
       </div>
     );

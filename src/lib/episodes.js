@@ -18,5 +18,5 @@ export function releaseLabel(ep, now = new Date()) {
   if (!ep.dateConfirmed || !date) return null;
   if (isOnAir(ep)) return `Phát sóng: ${ep.releaseDate}`;
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return date >= today ? `Dự kiến lên sóng: ${ep.releaseDate}` : null;
+  return date >= today ? `Dự kiến phát sóng: ${ep.releaseDate}` : null;
 }

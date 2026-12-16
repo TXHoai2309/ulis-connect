@@ -42,7 +42,7 @@ export default function AboutSection() {
   const teamRef = useRef(null);
 
   return (
-    <section id="about" className="relative bg-shell py-9 sm:py-20">
+    <section id="about" className="relative bg-shell py-9 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Bố cục 3 cột theo ảnh anh gửi 12/12: giới thiệu · ảnh polaroid · thẻ số liệu khảo sát */}
         {/* Mục này KHÔNG dùng class "reveal" (chữ trượt lên khi cuộn) — anh yêu cầu bỏ 13/12, chỉ riêng mục Về dự án */}
@@ -52,7 +52,7 @@ export default function AboutSection() {
               <span className="h-2 w-2 rounded-full bg-coral" />
               {aboutContent.eyebrow}
             </p>
-            <h2 className="section-title mt-4 !leading-[1.08] lg:!text-[2.5rem]">
+            <h2 className="section-title mt-4 !leading-[1.08] lg:!text-[2.25rem]">
               {/* Xuống dòng sau dấu phẩy như ảnh mẫu: "A Little Space," / "A Big Connection." */}
               {aboutContent.title.split(', ').map((part, i, arr) => (
                 <span key={part} className="block">{i < arr.length - 1 ? `${part},` : part}</span>
@@ -73,30 +73,31 @@ export default function AboutSection() {
           <div className="lg:col-span-4">
             <figure className="relative mx-auto max-w-[18rem] rotate-1 rounded-md bg-paper p-3.5 pb-5 shadow-lift transition-transform duration-500 hover:rotate-0 sm:max-w-md">
               <div className="washi absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-1 rounded-sm" aria-hidden="true" />
-              <img src="./assets/team-cover.webp" alt="7 thành viên Nhóm 14 trước biển ULIS – Đại học Ngoại ngữ" className="aspect-[4/3] w-full object-cover" loading="lazy" />
+              <img src="./assets/team-cover.webp" alt="7 thành viên Nhóm 14 trước biển ULIS – Đại học Ngoại ngữ" className="aspect-[5/4] w-full object-cover" loading="lazy" />
               <figcaption className="mt-3.5 whitespace-nowrap text-center font-accent text-lg italic text-cocoa sm:text-xl">Listen. Share. Connect ♡</figcaption>
             </figure>
           </div>
 
-          {/* Tại sao chúng ta cần được lắng nghe? — số liệu giữ nguyên font, chữ mô tả to (anh chốt 12/12) */}
+          {/* Tại sao chúng ta cần được lắng nghe? — số liệu giữ nguyên font, chữ mô tả to (anh chốt 12/12).
+              13/12: thu gọn thẻ (tiêu đề 1 dòng, bớt khoảng đệm) để cao gần bằng cột chữ, ba cột cân nhau. */}
           <div className="md:col-span-2 lg:col-span-4">
-            <div className="rounded-[2rem] border border-line bg-paper/70 p-6 shadow-soft sm:p-8">
-              <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
-                <h3 className="text-sm font-bold uppercase tracking-[0.16em] text-cocoa sm:text-base">{surveyStats.heading}</h3>
+            <div className="rounded-[2rem] border border-line bg-paper/70 p-6 shadow-soft">
+              <div className="flex items-center justify-between gap-3 border-b border-line pb-3.5">
+                <h3 className="text-[13px] font-bold uppercase tracking-[0.1em] text-cocoa sm:text-sm">{surveyStats.heading}</h3>
                 <Sparkles className="h-5 w-5 shrink-0 text-rosy-deep" aria-hidden="true" />
               </div>
               <div className="divide-y divide-line">
                 {surveyStats.highlights.map((s) => (
-                  <div key={s.value} className="py-6">
-                    <p className="text-5xl font-extrabold tracking-tight text-rosy-deep sm:text-6xl" data-tabular-nums>
+                  <div key={s.value} className="py-4">
+                    <p className="text-5xl font-extrabold leading-none tracking-tight text-rosy-deep sm:text-[3.25rem]" data-tabular-nums>
                       {s.value}
                     </p>
-                    <p className="mt-2 text-[15px] leading-relaxed text-cocoa sm:mt-3 sm:text-lg">{s.label}</p>
+                    <p className="mt-2 text-[15px] leading-snug text-cocoa sm:text-[17px]">{s.label}</p>
                   </div>
                 ))}
               </div>
-              <p className="text-sm italic text-cocoa-muted">{surveyStats.source}</p>
-              <button type="button" onClick={() => setChartsOpen(true)} className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-rosy-deep hover:underline">
+              <p className="border-t border-line pt-3.5 text-[13px] italic leading-snug text-cocoa-muted">{surveyStats.source}</p>
+              <button type="button" onClick={() => setChartsOpen(true)} className="mt-1 -mb-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-rosy-deep hover:underline">
                 <BarChart3 className="h-4 w-4" />
                 Xem biểu đồ
               </button>
@@ -105,7 +106,7 @@ export default function AboutSection() {
         </div>
 
         {/* 3 giá trị cốt lõi — bấm để xem thêm */}
-        <div className="mt-10 grid gap-3 sm:mt-16 md:grid-cols-3 md:gap-5">
+        <div className="mt-10 grid gap-3 sm:mt-12 md:grid-cols-3 md:gap-5">
           {coreValues.map((v) => {
             const Icon = valueIcons[v.key];
             return (
@@ -113,7 +114,7 @@ export default function AboutSection() {
                 key={v.key}
                 type="button"
                 onClick={() => setOpenValue(v)}
-                className="card tappable group flex items-center gap-4 p-4 text-left md:block md:p-7"
+                className="card tappable group flex items-center gap-4 p-4 text-left md:block md:p-6"
               >
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-blush text-rosy-deep transition-colors group-hover:bg-rosy-deep group-hover:text-white">
                   <Icon className="h-6 w-6" />
@@ -133,7 +134,7 @@ export default function AboutSection() {
         </div>
 
         {/* Đội ngũ 7 thành viên */}
-        <div id="team" className="mt-14 sm:mt-20">
+        <div id="team" className="mt-14 sm:mt-16">
           <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
               <p className="eyebrow">Đội ngũ phát triển dự án · 7 thành viên Nhóm 14</p>

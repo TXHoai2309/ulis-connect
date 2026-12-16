@@ -41,7 +41,7 @@ function StatusPill({ ep }) {
       On Air
     </span>
   ) : (
-    <span className="inline-flex items-center rounded-full bg-sand px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-cocoa-muted">Sắp lên sóng</span>
+    <span className="inline-flex items-center rounded-full bg-sand px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-cocoa-muted">Sắp phát sóng</span>
   );
 }
 
@@ -98,7 +98,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
   };
 
   return (
-    <section id="podcast" className="relative bg-blush py-9 sm:py-20">
+    <section id="podcast" className="relative bg-blush py-9 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="reveal mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -142,7 +142,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
                 </div>
               </div>
             </div>
-            <div className="p-5 sm:p-7">
+            <div className="p-5 sm:p-6">
               <p className="text-sm font-semibold text-rosy-deep">{featured.theme}</p>
               <h3 className="mt-1.5 text-xl font-bold leading-snug sm:text-[1.7rem]">{featured.title}</h3>
               <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted sm:hidden">{featured.shortDesc}</p>
@@ -205,7 +205,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
         </div>
 
         {/* Khung cảm nhận đi theo số đang nghe (= số ở ô lớn) — khách yêu cầu 16/12/2026. Mở Hòm thư, chọn sẵn "Cảm nhận Số 0X". */}
-        <div className="reveal mt-8 flex flex-col gap-5 rounded-[2rem] border border-line bg-paper p-6 shadow-soft sm:mt-10 sm:p-8 md:flex-row md:items-center md:justify-between">
+        <div className="reveal mt-8 flex flex-col gap-5 rounded-[2rem] border border-line bg-paper p-6 shadow-soft sm:mt-10 sm:p-7 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
             <p className="text-[13px] font-medium text-rosy-deep">Cảm nhận {featured.badge}</p>
             <h3 className="mt-1 text-xl font-bold leading-snug text-cocoa sm:text-2xl">Những rung cảm và những điều ngọt ngào đầu tiên gửi đến ULIS Connect</h3>
@@ -242,7 +242,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
                 <ReleaseDate ep={detailEpisode} fallback />
                 <button type="button" onClick={() => share(detailEpisode)} className="btn-ghost !px-4 !py-2.5">
                   <Share2 className="h-4 w-4" />
-                  Chia sẻ số này
+                  Chia sẻ tập này
                 </button>
               </div>
               <PlayerControls track={detailEpisode} />

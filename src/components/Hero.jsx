@@ -40,20 +40,21 @@ function IntroPlayer({ compact = false, slim = false }) {
           aria-label="Thanh thời lượng lời giới thiệu"
         />
         <span className="shrink-0 text-xs font-medium text-cocoa-muted" data-tabular-nums>
-          {projectIntro.audio ? `${formatTime(current ? currentTime : 0)} / ${current ? formatTime(duration) : '--:--'}` : 'Sắp lên sóng'}
+          {projectIntro.audio ? `${formatTime(current ? currentTime : 0)} / ${current ? formatTime(duration) : '--:--'}` : 'Sắp phát sóng'}
         </span>
       </div>
     </div>
   );
 }
 
+/** Máy tính: thẻ gọn trong cột chữ, ngay dưới hai nút (bản DuyBinh, anh chốt giữ 13/12) — không che ảnh bên phải. */
 function IntroCard({ onRead }) {
   const { playTrack, isCurrent, isPlaying, isLoading, currentTime, duration, seek } = usePlayer();
   const hasAudio = Boolean(projectIntro.audio);
   const current = isCurrent(projectIntro);
   const playing = current && isPlaying;
   const progress = current && duration ? (currentTime / duration) * 100 : 0;
-  const meta = !hasAudio ? 'Sắp lên sóng' : current && duration ? `${formatTime(currentTime)} / ${formatTime(duration)}` : 'Nghe lời giới thiệu';
+  const meta = !hasAudio ? 'Sắp phát sóng' : current && duration ? `${formatTime(currentTime)} / ${formatTime(duration)}` : 'Nghe lời giới thiệu';
 
   return (
     <div className="flex w-full max-w-[32rem] items-center gap-3 rounded-2xl border border-line bg-paper p-2 shadow-soft">
@@ -62,7 +63,7 @@ function IntroCard({ onRead }) {
         onClick={() => playTrack(projectIntro)}
         disabled={!hasAudio}
         className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-rosy-deep text-white transition-transform hover:bg-rosy-ink active:scale-[.985] disabled:cursor-not-allowed disabled:bg-sand disabled:text-cocoa-muted"
-        aria-label={!hasAudio ? 'Audio lời giới thiệu sắp lên sóng' : playing ? 'Tạm dừng lời giới thiệu' : 'Nghe lời giới thiệu dự án'}
+        aria-label={!hasAudio ? 'Audio lời giới thiệu sắp phát sóng' : playing ? 'Tạm dừng lời giới thiệu' : 'Nghe lời giới thiệu dự án'}
       >
         {current && isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : playing ? <Pause className="h-5 w-5 fill-current" /> : <Play className="ml-0.5 h-5 w-5 fill-current" />}
       </button>
@@ -96,14 +97,10 @@ function IntroCard({ onRead }) {
 }
 
 /** Thanh phát "Miêu tả dự án" — giữ đúng kiểu thanh phát Số 01 của bản cũ (ảnh trong file Ý kiến),
- *  chỉ đổi nội dung: "Bỏ mục Số 1 thay bằng MIÊU TẢ DỰ ÁN: (Thu âm audio)". */
-function IntroBar({ onRead, stacked = false }) {
+ *  chỉ đổi nội dung: "Bỏ mục Số 1 thay bằng MIÊU TẢ DỰ ÁN: (Thu âm audio)".
+ *  Điện thoại / máy tính bảng: nằm dưới ảnh đầu trang để không che tách trà (nhận xét khách 13/12). */
+function IntroBar({ onRead }) {
   const { toggleMute, muted } = usePlayer();
-
-  // Máy tính: thẻ gọn nằm trong cột chữ, dưới hai nút — không che micro, tai nghe, bình hoa bên phải ảnh.
-  // Một hàng gọn kiểu thẻ nghe của StoryCorps: nút phát · nhãn + tên bài · Đọc.
-  // Thanh tua mảnh chỉ hiện khi đang nghe (chưa có audio thì không để thanh tua trống, bấm không ra gì).
-  if (stacked) return <IntroCard onRead={onRead} />;
 
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-line bg-paper/90 px-2.5 py-2 shadow-soft backdrop-blur sm:gap-4 sm:px-4 sm:py-2.5">
@@ -143,22 +140,24 @@ export default function Hero({ onOpenVoice }) {
 
   return (
     <section id="hero" className="grain relative overflow-x-clip bg-shell">
-      {/* Cao đủ một màn hình (trừ thanh menu). Ảnh phủ toàn bộ làm nền, chữ đè lên ảnh ở mọi cỡ màn hình;
-          thanh phát Miêu tả dự án: máy tính nằm trong cột chữ, điện thoại nằm sát đáy (anh chốt 12/12). */}
-      <div className="relative flex flex-col lg:min-h-[calc(100svh-4.5rem)]">
+      {/* Máy tính: khung ảnh đúng tỉ lệ ảnh gốc (1920×823) nên ảnh hiện trọn, không bị cắt micro, tai nghe,
+          tách trà, bình hoa (nhận xét khách 13/12). Chữ đặt trên nửa trái là tường trống.
+          Điện thoại: ảnh làm nền sau chữ, dải ảnh rõ phía dưới canh vào tai nghe – tách trà – bình hoa. */}
+      {/* Chiều cao = chiều rộng × 823/1920 (≈ 42,86vw), tối thiểu 34rem để đủ chỗ cho chữ + thẻ giới thiệu ở màn 1024px */}
+      <div className="relative flex flex-col lg:h-[max(34rem,42.86vw)]">
         <img
           src="./assets/hero-wide.webp"
           srcSet="./assets/hero-wide-sm.webp 960w, ./assets/hero-wide.webp 1920w"
           sizes="(min-width: 1024px) 100vw, 200vw"
-          alt="Góc phòng thu podcast ấm áp với micro, tai nghe và tách trà bên cửa sổ"
-          className="absolute inset-0 h-full w-full object-cover object-[80%_60%] sm:object-[85%_60%] lg:object-[70%_50%]"
+          alt="Góc phòng thu podcast ấm áp với micro, tai nghe, tách trà và bình hoa bên cửa sổ"
+          className="absolute inset-0 h-full w-full object-cover object-[93%_100%] sm:object-[90%_100%] lg:object-[100%_50%]"
           fetchpriority="high"
         />
         {/* Điện thoại, máy tính bảng: lớp Seashell phủ đều để chữ đè lên ảnh vẫn đọc rõ */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,245,238,0.88)_0%,rgba(255,245,238,0.78)_52%,rgba(255,245,238,0)_74%)] lg:hidden" aria-hidden="true" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,245,238,0.9)_0%,rgba(255,245,238,0.8)_50%,rgba(255,245,238,0)_70%)] lg:hidden" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-4 pt-6 sm:px-6 sm:pt-10 lg:justify-center lg:px-8 lg:py-10">
-          <div className="lg:max-w-[38rem]">
+          <div className="lg:max-w-[32rem] xl:max-w-[38rem]">
             {/* Dòng On air: viết thường 13px, không giãn chữ — cùng kiểu nhãn với thẻ thanh phát (anh chốt 12/12) */}
             <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] font-medium sm:gap-x-2">
               <span className="inline-flex items-center gap-2 text-rosy-deep">
@@ -170,7 +169,7 @@ export default function Hero({ onOpenVoice }) {
             </p>
 
             {/* Khẩu hiệu khách chốt 16/12/2026, giữ font cũ cho đồng nhất (anh chốt 16/12) */}
-            <h1 className="mt-4 text-[2.125rem] sm:mt-5 font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.125rem]">
+            <h1 className="mt-4 text-[2.125rem] sm:mt-5 font-extrabold leading-[1.06] tracking-tight sm:text-[2.75rem] lg:text-[2.75rem]">
               <span className="font-accent font-semibold italic text-rosy-deep">Your stories,</span>
               <br />
               Our empathy
@@ -196,20 +195,20 @@ export default function Hero({ onOpenVoice }) {
               </button>
             </div>
 
-            {/* Máy tính: thanh phát Miêu tả dự án nằm ngay dưới hai nút, cùng cột chữ */}
+            {/* Máy tính: thẻ Giới thiệu dự án ngay dưới hai nút, cùng cột chữ */}
             <div className="mt-8 hidden lg:block">
-              <IntroBar stacked onRead={() => setIntroOpen(true)} />
+              <IntroCard onRead={() => setIntroOpen(true)} />
             </div>
           </div>
         </div>
 
-        {/* Điện thoại / máy tính bảng: dải ảnh rõ (micro, tai nghe) giữa hai nút và thanh phát */}
-        <div className="h-[46vw] sm:h-[30vw] lg:hidden" aria-hidden="true" />
+        {/* Điện thoại / máy tính bảng: dải ảnh rõ (tai nghe, tách trà, bình hoa) dưới hai nút */}
+        <div className="h-[44vw] sm:h-[30vw] lg:hidden" aria-hidden="true" />
+      </div>
 
-        {/* Điện thoại / máy tính bảng: thanh phát dài, thon, sát đáy phần đầu trang (dưới dải ảnh nên không che) */}
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-4 sm:px-6 sm:pb-6 lg:hidden">
-          <IntroBar onRead={() => setIntroOpen(true)} />
-        </div>
+      {/* Điện thoại / máy tính bảng: thanh Giới thiệu dự án nằm ngay dưới ảnh, không đè lên tách trà */}
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-4 py-4 sm:px-6 sm:py-6 lg:hidden">
+        <IntroBar onRead={() => setIntroOpen(true)} />
       </div>
 
       <Sheet open={introOpen} onClose={() => setIntroOpen(false)} eyebrow={projectIntro.badge} title="ULIS Connect — một góc nhỏ để được lắng nghe" size="lg">
