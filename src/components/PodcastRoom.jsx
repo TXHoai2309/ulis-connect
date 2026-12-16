@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Play, Pause, Share2, CalendarDays, ArrowRight, Loader2, Sparkles, PenLine } from 'lucide-react';
 import { podcastEpisodes } from '../data/projectData';
 import { siteConfig } from '../config';
@@ -58,9 +58,25 @@ function ReleaseDate({ ep, fallback = false }) {
 }
 
 export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoice }) {
-  const { isCurrent, isPlaying, notify } = usePlayer();
-  const featured = podcastEpisodes.find((e) => e.isFeatured) || podcastEpisodes[0];
-  const others = podcastEpisodes.filter((e) => e.id !== featured.id);
+  const { track, isCurrent, isPlaying, notify } = usePlayer();
+  // Thứ tự hiển thị: ô đầu = ô lớn. Phát số nào thì số đó lên ô lớn, số đang ở ô lớn lùi về chỗ cũ của nó (khách yêu cầu 16/12/2026).
+  const [order, setOrder] = useState(() => {
+    const first = podcastEpisodes.find((e) => e.isFeatured) || podcastEpisodes[0];
+    return [first.id, ...podcastEpisodes.filter((e) => e.id !== first.id).map((e) => e.id)];
+  });
+  useEffect(() => {
+    if (!track || track.kind !== 'episode') return;
+    setOrder((prev) => {
+      const i = prev.indexOf(track.id);
+      if (i <= 0) return prev;
+      const next = [...prev];
+      [next[0], next[i]] = [next[i], next[0]];
+      return next;
+    });
+  }, [track]);
+  const byId = (id) => podcastEpisodes.find((e) => e.id === id);
+  const featured = byId(order[0]);
+  const others = order.slice(1).map(byId);
   const rowRef = useRef(null);
 
   // Mở thẳng một tập khi link chia sẻ có dạng ...#so-02
@@ -80,8 +96,6 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
     if (result === 'copied') notify('Đã sao chép liên kết — dán vào Zalo hoặc Messenger để chia sẻ nhé!');
     if (result === 'failed') notify(`Trình duyệt không cho sao chép. Bạn chép tay liên kết này nhé: ${url}`);
   };
-
-  const featuredPlaying = isCurrent(featured) && isPlaying;
 
   return (
     <section id="podcast" className="relative bg-blush py-9 sm:py-20">
@@ -111,9 +125,9 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
           >
             <div className="relative px-5 pt-5 sm:px-7 sm:pt-7">
               <div className="relative">
-                {/* Đĩa than ló ra phía sau, quay khi đang phát */}
+                {/* Đĩa than ló ra phía sau, đứng yên (anh chốt 16/12/2026: không quay khi phát) */}
                 <div
-                  className={`absolute -right-3 top-1/2 hidden h-[78%] aspect-square -translate-y-1/2 rounded-full shadow-soft sm:block ${featuredPlaying ? 'animate-spinSlow' : ''}`}
+                  className="absolute -right-3 top-1/2 hidden h-[78%] aspect-square -translate-y-1/2 rounded-full shadow-soft sm:block"
                   style={{ backgroundImage: 'repeating-radial-gradient(circle, #4a3434 0 2px, #5c4242 2px 4px)' }}
                   aria-hidden="true"
                 >
@@ -122,7 +136,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
                 <div className="relative aspect-[16/10] overflow-hidden rounded-2xl sm:w-[88%]">
                   <img src={featured.coverImg} alt={featured.title} className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${featured.imgPos || ''}`} loading="lazy" />
                   <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-                    <span className="rounded-full bg-rosy-deep px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Số 01 · Nổi bật</span>
+                    <span className="rounded-full bg-rosy-deep px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">{featured.badge} · Nổi bật</span>
                     <StatusPill ep={featured} />
                   </div>
                 </div>
@@ -190,16 +204,18 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
           </div>
         </div>
 
-        {/* Mục mới theo nhận xét khách 12/12: sinh viên viết cảm nhận về Số 01 (mở Hòm thư, chọn sẵn "Cảm nhận Số 01") */}
+        {/* Khung cảm nhận đi theo số đang nghe (= số ở ô lớn) — khách yêu cầu 16/12/2026. Mở Hòm thư, chọn sẵn "Cảm nhận Số 0X". */}
         <div className="reveal mt-8 flex flex-col gap-5 rounded-[2rem] border border-line bg-paper p-6 shadow-soft sm:mt-10 sm:p-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[13px] font-medium text-rosy-deep">Cảm nhận Số 01</p>
+            <p className="text-[13px] font-medium text-rosy-deep">Cảm nhận {featured.badge}</p>
             <h3 className="mt-1 text-xl font-bold leading-snug text-cocoa sm:text-2xl">Những rung cảm và những điều ngọt ngào đầu tiên gửi đến ULIS Connect</h3>
             <p className="mt-2 text-sm leading-relaxed text-cocoa-muted sm:text-[15px]">
-              Bạn đã nghe Số 01 “{featured.title}”? Viết vài dòng cảm nhận cho nhóm nhé, ẩn danh nếu bạn muốn.
+              Bạn đang nghe Tập {featured.episodeNumber} “{featured.title}”
+              <br />
+              Viết cảm nhận gửi đến U-Podcast, sử dụng tính năng ẩn danh nếu bạn ưu tiên sự riêng tư.
             </p>
           </div>
-          <button type="button" onClick={() => onOpenVoice?.('Cảm nhận Số 01')} className="btn-primary shrink-0 self-start md:self-auto">
+          <button type="button" onClick={() => onOpenVoice?.(`Cảm nhận ${featured.badge}`)} className="btn-primary shrink-0 self-start md:self-auto">
             <PenLine className="h-4 w-4" />
             Viết cảm nhận
           </button>

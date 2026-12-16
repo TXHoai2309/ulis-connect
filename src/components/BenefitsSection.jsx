@@ -82,11 +82,21 @@ export default function BenefitsSection({ onOpenRegister }) {
         </div>
       </div>
 
-      <Sheet open={!!open} onClose={() => setOpen(null)} eyebrow={open?.tag} title={open?.title} size="sm">
+      <Sheet open={!!open} onClose={() => setOpen(null)} eyebrow={open?.tag} title={open?.sheetTitle || open?.title} size="sm">
         {open && (
           <>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-cocoa">{open.description}</p>
-            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">{open.more}</p>
+            {open.sheet ? (
+              open.sheet.map((para, i) => (
+                <p key={i} className={`text-sm sm:text-[15px] leading-relaxed text-cocoa ${i ? 'mt-3' : ''}`}>
+                  {para.split(/\*\*(.+?)\*\*/).map((part, j) => (j % 2 ? <strong key={j} className="font-bold">{part}</strong> : part))}
+                </p>
+              ))
+            ) : (
+              <>
+                <p className="text-sm sm:text-[15px] leading-relaxed text-cocoa">{open.description}</p>
+                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">{open.more}</p>
+              </>
+            )}
             {open.cta && (
               <button
                 type="button"

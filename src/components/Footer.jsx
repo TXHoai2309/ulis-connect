@@ -23,7 +23,7 @@ export default function Footer({ onOpenRegister }) {
                   ULIS Connect
                   <span className="rounded-full border border-white/30 px-2 py-0.5 text-xs font-semibold normal-case tracking-normal text-white/90">U-Podcast</span>
                 </p>
-                <p className="font-accent text-sm sm:text-base italic text-rosy-soft">Your Voice, Our Connection.</p>
+                <p className="font-accent text-sm sm:text-base italic text-rosy-soft">Your stories, Our empathy</p>
               </div>
             </div>
             <dl className="mt-6 space-y-4 text-sm leading-relaxed text-white/90 sm:text-base lg:mt-5 lg:space-y-3 lg:text-[15px]">

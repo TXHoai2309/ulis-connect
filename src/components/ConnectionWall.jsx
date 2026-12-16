@@ -84,15 +84,21 @@ export default function ConnectionWall({ onOpenVoice }) {
         {/* Thẻ số liệu — tách riêng khỏi các thẻ trên */}
         <div className="reveal mt-10 rounded-[2rem] bg-rosy-deep p-6 text-white shadow-lift sm:mt-14 sm:p-10">
           <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-4 lg:pr-2">
               <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/85">
                 <Sparkles className="h-4 w-4" />
                 Khảo sát của dự án
               </p>
-              <h3 className="mt-2 text-2xl font-bold leading-snug text-white sm:text-3xl">Những con số từ khảo sát ULISers</h3>
+              {/* Tiêu đề to hơn, chạm gần vạch chia để nối sang phần số liệu (khách 16/12) */}
+              <h3 className="mt-2 text-[1.75rem] font-bold leading-tight text-white sm:text-[2.125rem] lg:text-[2.25rem]">Những con số từ Khảo sát ý kiến của ULISers</h3>
+              <p className="mt-3 text-[15px] leading-snug text-white/85 sm:text-base">
+                Những quan điểm được ULISers chia sẻ
+                <br />
+                ULIS Connect luôn sẵn sàng lắng nghe
+              </p>
             </div>
             {/* Bố cục theo ảnh mẫu trong nhận xét khách 12/12: dòng nguồn ở trên; mỗi số có tiêu đề ngắn + mô tả */}
-            <div className="lg:col-span-8 lg:border-l lg:border-white/20 lg:pl-10">
+            <div className="lg:col-span-8 lg:border-l lg:border-white/30 lg:pl-8">
               <p className="text-sm text-white/80">{surveyStats.source}</p>
               <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 sm:gap-6">
                 {wallStats.map((s) => (

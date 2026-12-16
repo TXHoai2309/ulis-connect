@@ -1,72 +1,59 @@
-// "Hôm nay bạn thấy thế nào?" (gợi ý tập podcast) + bài hít thở 4-7-8 trong cửa sổ nhỏ.
+// "Hôm nay tâm trạng của bạn thế nào?" (gợi ý tập podcast) + bài hít thở 4-7-8 trong cửa sổ nhỏ.
 // Hai ý làm thêm, khách đồng ý 11/12/2026 ("làm sáng tạo miễn phù hợp với page").
 // Theo góp ý rà soát 11/12: không đứng thành section riêng nữa — đặt gọn trong THE PODCAST ROOM.
 import React, { useEffect, useRef, useState } from 'react';
-import { Wind, Play, Pause, Square, Loader2, Volume2, VolumeX, BookOpenText } from 'lucide-react';
+import { Wind, Play, Pause, Square, Loader2, BookOpenText } from 'lucide-react';
 import { moods, podcastEpisodes } from '../data/projectData';
 import { trackEvent } from '../lib/analytics';
 import { usePlayer, formatTime } from '../lib/player';
 import Sheet from './ui/Sheet';
 
-/** Thanh phát số podcast được gợi ý — làm giống thanh "Miêu tả dự án" bản cũ (khách yêu cầu, anh chốt 12/12):
- *  ảnh bìa · nhãn + tên số · nút phát · thanh tua · thời gian/"Sắp lên sóng" · loa · Đọc (mở chi tiết số). */
+/** Thanh phát số podcast được gợi ý — gọn một hàng, cùng kiểu thẻ "Giới thiệu dự án" ở đầu trang (anh chốt 16/12):
+ *  nút phát · nhãn + thời gian · tên số · (thanh tua mảnh khi đang nghe) · Đọc. */
 function EpisodeBar({ ep, onRead }) {
-  const { playTrack, isCurrent, isPlaying, isLoading, currentTime, duration, seek, toggleMute, muted } = usePlayer();
+  const { playTrack, isCurrent, isPlaying, isLoading, currentTime, duration, seek } = usePlayer();
+  const hasAudio = Boolean(ep.audio);
   const current = isCurrent(ep);
   const playing = current && isPlaying;
   const progress = current && duration ? (currentTime / duration) * 100 : 0;
+  const meta = !hasAudio ? 'Sắp lên sóng' : current && duration ? `${formatTime(currentTime)} / ${formatTime(duration)}` : 'Nghe số này';
 
   return (
-    <div className="flex flex-1 items-center gap-3 rounded-2xl border border-line bg-paper/90 px-2.5 py-2 shadow-soft sm:gap-4 sm:px-4 sm:py-2.5">
-      <img src={ep.coverImg} alt="" className="h-10 w-10 shrink-0 rounded-xl object-cover sm:h-11 sm:w-11" loading="lazy" />
-      <div className="min-w-0 flex-1 lg:w-[34%] lg:flex-none">
-        <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-rosy-deep">
-          <span className="h-1.5 w-1.5 rounded-full bg-coral animate-onair" />
-          {ep.badge}
+    <div className="flex w-full max-w-[32rem] items-center gap-3 rounded-2xl border border-line bg-paper p-2 shadow-soft">
+      <button
+        type="button"
+        onClick={() => playTrack(ep)}
+        disabled={!hasAudio}
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-rosy-deep text-white transition-transform hover:bg-rosy-ink active:scale-[.985] disabled:cursor-not-allowed disabled:bg-sand disabled:text-cocoa-muted"
+        aria-label={!hasAudio ? `${ep.title} sắp lên sóng` : playing ? `Tạm dừng ${ep.title}` : `Nghe ${ep.title}`}
+      >
+        {current && isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : playing ? <Pause className="h-5 w-5 fill-current" /> : <Play className="ml-0.5 h-5 w-5 fill-current" />}
+      </button>
+      <div className="min-w-0 flex-1">
+        <p className="text-[13px] font-medium text-rosy-deep">
+          {ep.badge} <span className="text-cocoa-muted" data-tabular-nums>· {meta}</span>
         </p>
         <p className="truncate text-sm font-semibold text-cocoa" title={ep.title}>
           {ep.title}
         </p>
-      </div>
-      <div className="flex shrink-0 items-center gap-1.5 lg:min-w-0 lg:flex-1 lg:gap-2">
-        <button
-          type="button"
-          onClick={() => playTrack(ep)}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-rosy-deep text-white shadow-button transition-transform hover:bg-rosy-ink active:scale-95"
-          aria-label={playing ? `Tạm dừng ${ep.title}` : `Nghe ${ep.title}`}
-        >
-          {current && isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : playing ? <Pause className="h-5 w-5 fill-current" /> : <Play className="ml-0.5 h-5 w-5 fill-current" />}
-        </button>
-        <div className="hidden min-w-0 flex-1 items-center gap-3 lg:flex">
+        {current && duration > 0 && (
           <input
             type="range"
             min="0"
-            max={current && duration ? duration : 1}
+            max={duration}
             step="0.1"
-            value={current ? currentTime : 0}
-            disabled={!current || !duration}
+            value={currentTime}
             onChange={(e) => seek(Number(e.target.value))}
             style={{ '--progress': `${progress}%` }}
-            className="range w-full"
+            className="range mt-1.5 w-full"
             aria-label={`Thanh thời lượng ${ep.title}`}
           />
-          <span className="shrink-0 text-xs font-medium text-cocoa-muted" data-tabular-nums>
-            {ep.audio ? `${formatTime(current ? currentTime : 0)} / ${current ? formatTime(duration) : '--:--'}` : 'Sắp lên sóng'}
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={toggleMute}
-          className="hidden h-11 w-11 shrink-0 place-items-center rounded-full text-cocoa-muted transition-colors hover:bg-blush hover:text-cocoa lg:grid"
-          aria-label={muted ? 'Bật tiếng' : 'Tắt tiếng'}
-        >
-          {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
-        </button>
-        <button type="button" onClick={onRead} className="btn-ghost shrink-0 !min-h-[44px] !px-3 !py-2" aria-label={`Đọc giới thiệu ${ep.title}`}>
-          <BookOpenText className="h-4 w-4" />
-          <span className="hidden xl:inline">Đọc</span>
-        </button>
+        )}
       </div>
+      <button type="button" onClick={onRead} className="btn-ghost shrink-0 !min-h-[44px] !px-3 !py-2" aria-label={`Đọc giới thiệu ${ep.title}`}>
+        <BookOpenText className="h-4 w-4" />
+        Đọc
+      </button>
     </div>
   );
 }
@@ -173,7 +160,7 @@ function Breathing() {
   );
 }
 
-/** Thanh "Hôm nay bạn thấy thế nào?" gọn, đặt trên danh sách tập trong THE PODCAST ROOM. */
+/** Thanh "Hôm nay tâm trạng của bạn thế nào?" gọn, đặt trên danh sách tập trong THE PODCAST ROOM. */
 export default function MoodBar({ onOpenEpisode }) {
   const [mood, setMood] = useState(null);
   const [breathOpen, setBreathOpen] = useState(false);
@@ -183,8 +170,8 @@ export default function MoodBar({ onOpenEpisode }) {
     <div className="reveal mb-8 rounded-[1.75rem] border border-line bg-paper/80 p-5 shadow-soft sm:p-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1">
-          <p className="text-lg font-bold text-cocoa">Hôm nay bạn thấy thế nào?</p>
-          <p className="mt-0.5 text-sm text-cocoa-muted">Chọn điều gần với bạn nhất, tụi mình gợi ý một số podcast hợp tâm trạng.</p>
+          <p className="text-lg font-bold text-cocoa">Hôm nay tâm trạng của bạn thế nào?</p>
+          <p className="mt-0.5 text-sm text-cocoa-muted">Mỗi lựa chọn là một món quà nhỏ. Hãy chọn điều gần với bạn nhất, chúng mình sẽ luôn đồng hành cùng bạn.</p>
           <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Chọn tâm trạng">
             {moods.map((m) => (
               <button

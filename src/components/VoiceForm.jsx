@@ -64,7 +64,7 @@ export default function VoiceForm({ popup = false, open = true, defaultType, onC
   useEffect(() => {
     if (!open) return;
     // Mở bằng nút thường sau lần chọn sẵn: trả loại thư về mặc định
-    setForm((f) => ({ ...f, type: defaultType || (f.type === 'Cảm nhận Số 01' ? voiceTypes[0] : f.type) }));
+    setForm((f) => ({ ...f, type: defaultType || (f.type.startsWith('Cảm nhận Số') ? voiceTypes[0] : f.type) }));
   }, [open, defaultType]);
 
   // Ô viết thư ngắn lúc đầu, viết tới đâu giãn tới đó (tối đa ~14 dòng, sau đó mới cuộn bên trong)
@@ -167,7 +167,7 @@ export default function VoiceForm({ popup = false, open = true, defaultType, onC
           <div>
             <label htmlFor={`${uid}-type`} className="field-label">Bạn muốn gửi</label>
             <select id={`${uid}-type`} className="field" value={form.type} onChange={(e) => set('type', e.target.value)}>
-              {voiceTypes.map((t) => (
+              {(defaultType && !voiceTypes.includes(defaultType) ? [...voiceTypes, defaultType] : voiceTypes).map((t) => (
                 <option key={t}>{t}</option>
               ))}
             </select>

@@ -169,11 +169,16 @@ export default function Hero({ onOpenVoice }) {
               <span className="text-cocoa-muted">A podcast space for ULIS students</span>
             </p>
 
+            {/* Khẩu hiệu khách chốt 16/12/2026, giữ font cũ cho đồng nhất (anh chốt 16/12) */}
             <h1 className="mt-4 text-[2.125rem] sm:mt-5 font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.125rem]">
-              <span className="font-accent font-semibold italic text-rosy-deep">Your Voice,</span>
+              <span className="font-accent font-semibold italic text-rosy-deep">Your stories,</span>
               <br />
-              Our Connection.
+              Our empathy
             </h1>
+
+            <p className="mt-3 max-w-xl font-accent text-base font-medium italic leading-snug text-rosy-deep sm:text-lg">
+              {projectInfo.tagline}
+            </p>
 
             {/* Khẩu hiệu gộp vào đầu đoạn giới thiệu (in đậm) cho phần đầu trang bớt rối */}
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-cocoa sm:mt-5 sm:text-base lg:text-cocoa-muted">
