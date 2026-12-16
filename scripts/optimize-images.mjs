@@ -36,9 +36,9 @@ const oldImages = [
   ['ulis_ep2.jpg', 'ep2.webp', 1100],
   ['ulis_ep3.jpg', 'ep3.webp', 1100],
   ['ulis_ep4.jpg', 'ep4.webp', 1100],
-  ['phong-thu-talkshow-16-12.webp', 'talkshow.webp', 1000], // anh thay 16/12/2026 (ảnh cũ: ulis_talkshow.jpg)
+  ['ulis_talkshow.jpg', 'talkshow.webp', 1000],
   // Ảnh Unsplash (giấy phép miễn phí, dùng thương mại được) — anh chọn 11/12/2026
-  ['unsplash-PdKvBaN44UM-phong-thu-sang.jpg', 'studio-talk.webp', 1100], // thẻ "Trải nghiệm phòng thu"
+  ['phong-thu-talkshow-16-12.webp', 'studio-talk.webp', 1100], // anh chốt 16/12/2026 // thẻ "Trải nghiệm phòng thu"
   ['survey_pressure.png', 'survey-pressure.webp', 1200],
   ['survey_causes.png', 'survey-causes.webp', 1200],
   ['survey_listening_need.png', 'survey-listening-need.webp', 1400],
