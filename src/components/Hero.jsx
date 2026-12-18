@@ -3,6 +3,7 @@ import { Play, Pause, Mail, BookOpenText, Loader2, Volume2, VolumeX } from 'luci
 import { projectInfo, projectIntro } from '../data/projectData';
 import { usePlayer, formatTime } from '../lib/player';
 import Sheet from './ui/Sheet';
+import Marquee from './ui/Marquee';
 
 function IntroPlayer({ compact = false, slim = false }) {
   const { playTrack, isCurrent, isPlaying, isLoading, currentTime, duration, seek } = usePlayer();
@@ -68,12 +69,11 @@ function IntroCard({ onRead }) {
         {current && isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : playing ? <Pause className="h-5 w-5 fill-current" /> : <Play className="ml-0.5 h-5 w-5 fill-current" />}
       </button>
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] font-medium text-rosy-deep">
+        <p className="text-[14px] font-medium text-rosy-deep">
           {projectIntro.badge} <span className="text-cocoa-muted" data-tabular-nums>· {meta}</span>
         </p>
-        <p className="truncate text-sm font-semibold text-cocoa" title={projectIntro.title}>
-          {projectIntro.title}
-        </p>
+        {/* Tên bài dài hơn khung → chữ chạy ngang (khách chọn 18/12) */}
+        <Marquee text={projectIntro.title} className="text-sm font-semibold text-cocoa" />
         {current && duration > 0 && (
           <input
             type="range"
@@ -106,13 +106,11 @@ function IntroBar({ onRead }) {
     <div className="flex items-center gap-3 rounded-2xl border border-line bg-paper/90 px-2.5 py-2 shadow-soft backdrop-blur sm:gap-4 sm:px-4 sm:py-2.5">
       <img src={projectIntro.coverImg} alt="Nhóm 14 thực hiện dự án ULIS Connect" className="h-10 w-10 shrink-0 rounded-xl object-cover sm:h-11 sm:w-11" loading="lazy" />
       <div className="min-w-0 flex-1 sm:w-[34%] sm:flex-none">
-        <p className="flex items-center gap-1.5 text-[13px] font-medium text-rosy-deep">
+        <p className="flex items-center gap-1.5 text-[14px] font-medium text-rosy-deep">
           <span className="h-1.5 w-1.5 rounded-full bg-coral animate-onair" />
           {projectIntro.badge}
         </p>
-        <p className="truncate text-sm font-semibold text-cocoa" title={projectIntro.title}>
-          {projectIntro.title}
-        </p>
+        <Marquee text={projectIntro.title} className="text-sm font-semibold text-cocoa" />
       </div>
       <div className="flex shrink-0 items-center gap-1.5 sm:min-w-0 sm:flex-1 sm:gap-2">
         <div className="sm:min-w-0 sm:flex-1">
@@ -159,7 +157,7 @@ export default function Hero({ onOpenVoice }) {
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-4 pt-6 sm:px-6 sm:pt-10 lg:justify-center lg:px-8 lg:py-10">
           <div className="lg:max-w-[32rem] xl:max-w-[38rem]">
             {/* Dòng On air: viết thường 13px, không giãn chữ — cùng kiểu nhãn với thẻ thanh phát (anh chốt 12/12) */}
-            <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] font-medium sm:gap-x-2">
+            <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[14px] font-medium sm:gap-x-2">
               <span className="inline-flex items-center gap-2 text-rosy-deep">
                 <span className="h-2 w-2 rounded-full bg-coral animate-onair" />
                 On air
@@ -185,11 +183,11 @@ export default function Hero({ onOpenVoice }) {
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3 lg:mt-6">
-              <a href="#podcast" className="btn-primary !px-4 sm:!px-6">
-                Khám phá các số podcast
+              <a href="#podcast" className="btn-primary !px-4 max-sm:!text-[14px] sm:!px-6">
+                Khám phá các tập podcast
                 <Play className="hidden h-4 w-4 fill-current sm:block" />
               </a>
-              <button type="button" onClick={onOpenVoice} className="btn-ghost !bg-paper/90 !px-4 sm:!px-6">
+              <button type="button" onClick={onOpenVoice} className="btn-ghost !bg-paper/90 !px-4 max-sm:!text-[14px] sm:!px-6">
                 Gửi tâm sự
                 <Mail className="hidden h-4 w-4 sm:block" />
               </button>
@@ -218,7 +216,7 @@ export default function Hero({ onOpenVoice }) {
             <IntroPlayer compact />
           </div>
         )}
-        <div className="space-y-4 text-sm sm:text-[15px] leading-relaxed text-cocoa">
+        <div className="space-y-4 text-sm sm:text-[16px] leading-relaxed text-cocoa">
           {projectIntro.paragraphs.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}

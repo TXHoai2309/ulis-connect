@@ -14,6 +14,11 @@ export const projectInfo = {
   heroIntro:
     'Có những điều bạn muốn nói mà chưa biết bắt đầu từ đâu, có những câu chuyện chưa tìm được người nghe. U\u2060-\u2060Podcast là góc phòng thu nhỏ của sinh viên ULIS, nơi câu chuyện của bạn được kể và được lắng nghe.',
   group: 'Nhóm 14 – Lớp Công nghệ thông tin và truyền thông (ULIS - VNU)',
+  // Bảo quyền audio ở chân trang — khách muốn thêm 18/12/2026. Câu chữ do bên mình soạn, CHỜ KHÁCH DUYỆT.
+  audioCopyright: {
+    title: 'Bản quyền audio',
+    text: 'Toàn bộ audio podcast trên trang thuộc bản quyền của U-Podcast – Nhóm 14. Vui lòng không tải xuống, sao chép, cắt ghép hoặc đăng lại dưới bất kỳ hình thức nào khi chưa được nhóm đồng ý. Nếu muốn chia sẻ, bạn hãy gửi đường link của trang nhé.',
+  },
   location: {
     studio: 'Tầng 3 – Tòa A6, Trường Đại học Ngoại ngữ – ĐHQGHN',
     address: 'Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội',
@@ -50,7 +55,8 @@ export const projectIntro = {
 
 export const aboutContent = {
   eyebrow: 'Về dự án',
-  title: 'A Little Space, A Big Connection.',
+  title: 'A Comforting Space, Meaningful Moments Together.', // khách đổi 18/12/2026
+  titleVi: 'Một không gian thân thuộc, nơi chúng ta cùng nhau tạo nên những khoảnh khắc ý nghĩa.', // bản dịch nhỏ dưới tiêu đề (khách 18/12)
   subtitle: 'LẮNG NGHE – CHIA SẺ – KẾT NỐI',
   // Nhận xét khách 13/12: đoạn giới thiệu theo chữ của khách, chỉ bỏ cụm "thông qua hình thức cố vấn tâm lý riêng tư"
   // (người lắng nghe là bạn bè đồng trang lứa, không phải cố vấn tâm lý — tránh hứa quá khả năng của nhóm).
@@ -118,11 +124,12 @@ export const coreValues = [
 
 // Số liệu — lấy từ mục 6 bản Đề xuất (khảo sát 70 sinh viên ULIS).
 export const surveyStats = {
-  heading: 'Vì sao cần được lắng nghe?',
-  source: 'Nguồn: Khảo sát thực trạng từ ý kiến của 70 sinh viên ULIS.',
+  // Chữ khách gửi 18/12/2026 (bỏ chữ "tạo nên" thừa trong "nguyên nhân tạo nên gây áp lực" — khách đồng ý)
+  heading: 'Vì sao sinh viên có nhu cầu được lắng nghe?',
+  source: 'Nguồn: Khảo sát ý kiến của 70 sinh viên ULIS.',
   highlights: [
-    { value: '91,4%', label: 'Sinh viên cho biết học tập là một trong những nguồn gây áp lực.' },
-    { value: '67,2%', label: 'Sinh viên thường xuyên hoặc rất thường xuyên có nhu cầu được lắng nghe, chia sẻ cảm xúc khi chịu áp lực.' },
+    { value: '91,4%', label: 'Sinh viên cho biết học tập là một trong những nguyên nhân gây áp lực trong cuộc sống.' },
+    { value: '67,2%', label: 'Sinh viên thường xuyên hoặc rất thường xuyên mong muốn có người lắng nghe và chia sẻ những cảm xúc của mình khi gặp áp lực.' },
   ],
   // 4 biểu đồ vẽ bằng code (thay ảnh chụp Google Forms, anh chốt 13/12). Số liệu đọc từ ảnh gốc
   // public/assets/survey-*.webp: count = số bạn chọn trên tổng 70.
@@ -197,47 +204,48 @@ export const benefitsList = [
   {
     id: 1,
     tag: '01 · An toàn & riêng tư',
-    title: 'Không gian an toàn & Bảo mật', // khách đổi 16/12/2026
-    description: 'Tự do bộc bạch những áp lực trong học tập, công việc và trong cuộc sống với lựa chọn gửi thư bằng chế độ ẩn danh.',
-    highlight: 'Ẩn danh (nếu bạn chọn)',
+    // Tiêu đề, mô tả, nhãn 4 thẻ: chữ khách gửi 18/12/2026
+    title: 'Một không gian để bạn an tâm chia sẻ',
+    description: 'Mỗi người đều có những câu chuyện, suy nghĩ và áp lực riêng mà đôi khi không dễ dàng nói ra. Tại đây, bạn có thể thoải mái gửi gắm tâm tư về học tập, công việc hay cuộc sống thông qua Hòm thư lắng nghe, với lựa chọn gửi thư ẩn danh để bảo vệ sự riêng tư.',
+    highlight: 'Chia sẻ ẩn danh nếu bạn muốn',
     // Cửa sổ "Xem thêm" — khách gửi 16/12/2026. **chữ** = in đậm.
     sheetTitle: 'Không gian sẻ chia an toàn và bảo mật',
     sheet: [
       'ULIS Connect tạo điều kiện để sinh viên thoải mái chia sẻ những áp lực, khó khăn trong học tập, công việc và cuộc sống thông qua hình thức gửi thư ẩn danh.',
-      'Bạn chỉ cần lựa chọn chế độ **“Ẩn danh”** khi gửi tâm sự, không cần cung cấp họ tên hay địa chỉ email. Mọi nội dung được bảo mật và chỉ nhóm thực hiện dự án tiếp cận. Những chia sẻ chỉ được sử dụng trong các số podcast khi có sự đồng ý của người gửi, nhằm tôn trọng quyền riêng tư và bảo đảm sự an toàn trong quá trình chia sẻ.',
+      'Bạn chỉ cần lựa chọn chế độ **“Ẩn danh”** khi gửi tâm sự, không cần cung cấp họ tên hay địa chỉ email. Mọi nội dung được bảo mật và chỉ nhóm thực hiện dự án tiếp cận. Những chia sẻ chỉ được sử dụng trong các tập podcast khi có sự đồng ý của người gửi, nhằm tôn trọng quyền riêng tư và bảo đảm sự an toàn trong quá trình chia sẻ.',
     ],
     theme: 'rosy',
   },
   {
     id: 2,
     tag: '02 · Thấu cảm',
-    title: 'Được lắng nghe & Thấu hiểu không phán xét',
-    description: 'Nơi đây, những lúc bạn thấy chênh vênh hay yếu lòng đều được vỗ về và sẻ chia bằng những lời tâm tình nhẹ nhàng.', // nhận xét khách 13/12
+    title: 'Lắng nghe bằng sự chân thành, không phán xét',
+    description: 'Dù bạn đang vui vẻ, lo lắng, chông chênh hay gặp phải những chuyện khó nói, mọi cảm xúc đều xứng đáng được lắng nghe và tôn trọng. Đây là nơi bạn có thể thoải mái bày tỏ suy nghĩ, được sẻ chia và tìm thấy sự đồng cảm từ những người sẵn sàng lắng nghe mình.',
     more: 'Bạn không cần phải tỏ ra ổn mọi lúc. ULIS Connect là một nơi đủ ấm áp để bạn đặt nỗi lo xuống, được lắng nghe trọn vẹn và không bị đánh giá.',
-    highlight: 'Một nơi an toàn cho ULISers',
+    highlight: 'Một góc nhỏ dành cho ULISers',
     theme: 'paper',
   },
   {
     id: 3,
     tag: '03 · Đồng hành',
-    title: 'Góc nhìn đồng hành từ Chuyên gia & Cộng đồng',
-    description: 'Không chỉ trút bầu tâm sự, bạn còn nhận được lời khuyên thiết thực từ các chuyên gia về tâm lý, thầy cô Khoa Tâm lý – Giáo dục khai phóng và Trung tâm UPC.',
+    title: 'Không chỉ lắng nghe, mà còn cùng bạn tìm lời giải đáp',
+    description: 'Đôi khi, một lời khuyên đúng lúc hay một góc nhìn khác cũng có thể giúp chúng ta nhìn nhận vấn đề theo cách mới. Thông qua sự đồng hành của các chuyên gia tâm lý, thầy cô và cộng đồng, ULIS Connect mong muốn mang đến những chia sẻ thiết thực, giúp bạn từng bước tháo gỡ khó khăn và tìm ra hướng đi phù hợp.',
     more: 'Dự án phối hợp cùng Trung tâm Tư vấn & Phát triển cá nhân (UPC) và Khoa Tâm lý – Giáo dục khai phóng để những lời khuyên trên sóng vừa gần gũi, vừa đúng chuyên môn.',
     // Cửa sổ "Xem thêm" — khách gửi 16/12/2026
     sheet: [
       'Không chỉ là một nơi để giãi bày tâm sự, bạn còn được lắng nghe những lời khuyên và góc nhìn hữu ích từ các chuyên gia tâm lý, thầy cô và cộng đồng sinh viên.',
       'Dự án phối hợp cùng Trung tâm Tư vấn & Phát triển cá nhân (UPC) và Khoa Tâm lý - Giáo dục khai phóng, mang đến những chia sẻ vừa gần gũi, dễ tiếp nhận, vừa có cơ sở chuyên môn.',
     ],
-    highlight: 'Phối hợp cùng Khoa TL-GDKP & UPC',
+    highlight: 'Đồng hành cùng Khoa TL-GDKP & UPC',
     theme: 'sand',
   },
   {
     id: 4,
     tag: '04 · Trải nghiệm thực tế',
-    title: 'Trải nghiệm Phòng thu Podcast thực tế',
-    description: 'Cơ hội trực tiếp ngồi trước micro ngay trong khuôn viên ULIS để kể câu chuyện của chính mình và kết nối với những người bạn đồng điệu.',
+    title: 'Cất lên tiếng nói của chính bạn tại phòng thu Podcast',
+    description: 'Không chỉ dừng lại ở việc gửi những dòng tâm sự, bạn còn có cơ hội trực tiếp trải nghiệm không gian phòng thu Podcast ngay tại ULIS. Hãy thử ngồi trước micro, kể câu chuyện của mình và chia sẻ những điều bạn muốn gửi đến mọi người. Biết đâu, câu chuyện tưởng chừng rất riêng ấy lại có thể chạm đến và tiếp thêm động lực cho một người bạn khác.',
     more: 'Phòng thu đặt tại Tầng 3 – Tòa A6, Trường Đại học Ngoại ngữ – ĐHQGHN. Đăng ký trước để nhóm sắp xếp lịch và hỗ trợ bạn từ khâu chuẩn bị đến lúc lên sóng.',
-    highlight: 'Phòng thu Tầng 3 – Tòa A6',
+    highlight: 'Phòng thu tầng 3 – Tòa A6',
     theme: 'deep',
     cta: true,
   },
@@ -252,7 +260,7 @@ export const podcastEpisodes = [
     id: 1,
     kind: 'episode',
     episodeNumber: '01',
-    badge: 'Số 01',
+    badge: 'Tập 01',
     isFeatured: true,
     title: 'Tân sinh viên: Những lần đầu mới mẻ hay lạc lõng?',
     releaseDate: '09/10/2026',
@@ -263,15 +271,19 @@ export const podcastEpisodes = [
     audio: './audio/so-01.mp3', // file "Tập 1" anh gửi 16/12/2026
     shortDesc: 'Những bỡ ngỡ, trải nghiệm và khó khăn của sinh viên năm nhất khi bước vào đại học.',
     description:
-      'Số phát sóng đầu tiên chia sẻ những trải nghiệm, bỡ ngỡ và khó khăn thường gặp của sinh viên năm nhất khi bước vào môi trường đại học — những "lần đầu" vừa mới mẻ, vừa có lúc thấy lạc lõng.',
-    points: ['Những bỡ ngỡ đầu tiên ở môi trường đại học', 'Cảm giác lạc lõng và cách tìm thấy sự kết nối', 'Câu chuyện thật từ Hòm thư lắng nghe'],
+      'Bước vào giảng đường đại học là bắt đầu một hành trình mới với vô vàn trải nghiệm đáng nhớ, nơi tuổi trẻ được thỏa sức khám phá, dám thử sức với những điều chưa từng làm và nuôi dưỡng những ước mơ, hoài bão của riêng mình. Thế nhưng, bên cạnh sự nhiệt huyết ấy, cũng có những lúc ta cảm thấy bỡ ngỡ, chông chênh và đôi khi lạc lõng giữa một môi trường xa lạ. Chính vì thế, trong tập podcast này, hãy cùng ULIS Connect lắng nghe những câu chuyện và cảm xúc chân thật ấy – những điều mà có lẽ nhiều người trong chúng ta cũng từng trải qua.',
+    points: [
+      { title: 'Những bỡ ngỡ khi mới bước chân vào đại học', question: 'Điều gì khiến những ngày đầu đại học trở nên đáng nhớ, nhưng cũng không ít lần khiến chúng ta bối rối?' },
+      { title: 'Những lúc thấy lạc lõng và cách tìm lại sự kết nối', question: 'Làm thế nào để vượt qua cảm giác cô đơn, chủ động mở lòng và tìm thấy những người đồng hành?' },
+      { title: 'Những câu chuyện được gửi về từ Hòm thư lắng nghe', question: 'Đằng sau những lời nhắn ẩn danh là những tâm sự, nỗi niềm nào mà có thể bạn cũng từng muốn nói ra?' },
+    ],
     moods: ['new'],
   },
   {
     id: 2,
     kind: 'episode',
     episodeNumber: '02',
-    badge: 'Số 02',
+    badge: 'Tập 02',
     title: 'Họ ổn, còn mình thì sao?',
     releaseDate: '25/10/2026',
     dateConfirmed: false,
@@ -279,16 +291,21 @@ export const podcastEpisodes = [
     coverImg: './assets/ep2.webp',
     audio: './audio/so-02.mp3', // 18/12/2026: bản đầy đủ "Tập 2" (27:21) khách gửi, thay bản 8:53 cũ
     shortDesc: 'Áp lực học tập, sự so sánh bản thân và nỗi sợ bị bỏ lại phía sau.',
+    // Hai đoạn, cách nhau bằng \n\n. Bỏ chữ "đồng thời" thứ hai bị lặp (khách đồng ý 18/12).
     description:
-      'Podcast mang chủ đề áp lực học tập, sự so sánh bản thân và tâm lý sợ bị bỏ lại phía sau; kết hợp những câu chuyện thực tế từ sinh viên và góc nhìn chuyên môn.',
-    points: ['Áp lực học tập trong đời sống đại học', 'Khi thấy "ai cũng ổn, trừ mình"', 'Nhìn lại nhịp đi riêng của bản thân'],
+      'Những năm tháng đại học là hành trình của những đổi thay, khi mỗi người dần trưởng thành qua những trải nghiệm và lựa chọn của riêng mình. Có người đã bắt đầu đi làm, tích lũy kinh nghiệm và thử sức với những cơ hội mới; cũng có người vẫn đang dành thời gian cho việc học, khám phá bản thân và tìm kiếm hướng đi phù hợp. Giữa những hành trình ấy, khi nhìn thấy bạn bè liên tục tiến về phía trước, đôi khi chúng ta không khỏi tự hỏi liệu mình có đang chậm hơn hay bỏ lỡ điều gì đó.\n\nVậy làm thế nào để đối diện với những khó khăn trên hành trình trưởng thành, đồng thời cân bằng giữa học tập và trải nghiệm, và tìm thấy hướng đi phù hợp với chính mình?',
+    points: [
+      { title: 'Áp lực đồng trang lứa', question: 'Vì sao chúng ta dễ cảm thấy mình đang tụt lại phía sau khi nhìn vào những thành tựu của người khác?' },
+      { title: 'Học tập và trải nghiệm', question: 'Nên ưu tiên việc học, trau dồi kiến thức hay chủ động tìm kiếm cơ hội đi làm từ sớm?' },
+      { title: 'Chủ động với hành trình riêng', question: 'Làm thế nào để xác định mục tiêu, lựa chọn cơ hội phù hợp và xây dựng lộ trình phát triển cho bản thân?' },
+    ],
     moods: ['study', 'compare'],
   },
   {
     id: 3,
     kind: 'episode',
     episodeNumber: '03',
-    badge: 'Số 03',
+    badge: 'Tập 03',
     title: 'Tuy gần mà xa…?',
     releaseDate: '02/11/2026',
     dateConfirmed: false,
@@ -297,15 +314,19 @@ export const podcastEpisodes = [
     audio: './audio/so-03.mp3', // 18/12/2026: "Tập 3" (33:16) khách gửi
     shortDesc: 'Tình bạn, tình cảm và những khoảng cách trong các mối quan hệ.',
     description:
-      'Podcast mang chủ đề tình bạn, tình cảm và những khoảng cách trong các mối quan hệ ở môi trường đại học; chia sẻ cách thấu hiểu, giao tiếp và xây dựng những kết nối lành mạnh.',
-    points: ['Những khoảng cách vô hình trong tình bạn', 'Thấu hiểu và giao tiếp chân thành', 'Xây dựng những kết nối lành mạnh'],
+      'Có những tình bạn từng gắn bó qua những buổi học chung, những cuộc hẹn sau giờ học hay những câu chuyện chẳng đầu chẳng cuối. Nhưng khi mỗi người dần có lịch trình và mối quan tâm riêng, những cuộc trò chuyện cũng thưa dần, khoảng cách đôi khi xuất hiện ngay cả khi chúng ta vẫn ở rất gần nhau. Vậy điều gì khiến những người từng thân thiết dần trở nên xa cách? Làm thế nào để thấu hiểu, chia sẻ và giữ gìn sự gắn kết khi mỗi người có một nhịp sống riêng? Hãy cùng U-Podcast tìm câu trả lời và khám phá cách xây dựng những kết nối chân thành, bền lâu hơn.',
+    points: [
+      { title: 'Những khoảng cách vô hình trong tình bạn', question: 'Vì sao những người từng thân thiết lại dần ít chia sẻ, ít gặp gỡ và trở nên xa cách?' },
+      { title: 'Thấu hiểu và giao tiếp chân thành', question: 'Làm thế nào để chủ động trò chuyện, lắng nghe và tháo gỡ những hiểu lầm trong tình bạn?' },
+      { title: 'Xây dựng những kết nối lành mạnh', question: 'Làm sao để duy trì tình bạn, tôn trọng sự khác biệt và giữ gìn sự gắn kết dù mỗi người có một nhịp sống riêng?' },
+    ],
     moods: ['relationship', 'lonely'],
   },
   {
     id: 4,
     kind: 'episode',
     episodeNumber: '04',
-    badge: 'Số 04',
+    badge: 'Tập 04',
     title: 'Gia nhập thị trường lao động sớm có phải là điều đúng đắn?',
     releaseDate: '10/11/2026',
     dateConfirmed: false,
@@ -315,83 +336,90 @@ export const podcastEpisodes = [
     audio: './audio/so-04.mp3', // 18/12/2026: bản đầy đủ "Tập 4" (24:21) khách gửi, thay bản 11:27 cũ
     shortDesc: 'Đi làm sớm: cơ hội, thách thức và cách cân bằng với việc học.',
     description:
-      'Podcast mang chủ đề cơ hội và thách thức khi sinh viên đi làm sớm, cách cân bằng giữa học tập và công việc cũng như định hướng phát triển nghề nghiệp trong tương lai.',
-    points: ['Đi làm thêm: được và mất', 'Cân bằng giữa giảng đường và công việc', 'Định hướng nghề nghiệp cho sinh viên Ngoại ngữ'],
+      'Thị trường lao động ngày càng mở ra nhiều cơ hội, nhưng cũng đặt ra không ít thách thức cho sinh viên, đặc biệt là những bạn đang chuẩn bị bước vào môi trường làm việc. Giữa những yêu cầu về kinh nghiệm, kỹ năng và khả năng thích nghi, sinh viên cần chuẩn bị những gì để không bỏ lỡ các cơ hội nghề nghiệp? Liệu đi làm từ sớm có thực sự là lợi thế, hay đôi khi việc tập trung trau dồi kiến thức và kỹ năng mới là lựa chọn phù hợp hơn? Hãy cùng U-Podcast tìm hiểu về thị trường lao động, khám phá những cơ hội việc làm và nhìn nhận rõ hơn hành trang cần thiết để tự tin bước vào con đường nghề nghiệp.',
+    points: [
+      { title: 'Đi làm thêm: Được và mất', question: 'Đi làm từ khi còn ngồi trên giảng đường mang lại những kinh nghiệm gì? Liệu cơ hội kiếm thêm thu nhập có đi kèm với những đánh đổi?' },
+      { title: 'Cân bằng giữa giảng đường và công việc', question: 'Làm thế nào để vừa đảm bảo việc học, vừa tích lũy kinh nghiệm làm việc mà không bị quá tải?' },
+      { title: 'Định hướng nghề nghiệp cho sinh viên Ngoại ngữ', question: 'Sinh viên Ngoại ngữ có những cơ hội việc làm nào trên thị trường lao động? Cần chuẩn bị những kỹ năng gì để đáp ứng yêu cầu tuyển dụng?' },
+    ],
     moods: ['future', 'lost'],
   },
 ];
 
 // "Hôm nay tâm trạng của bạn thế nào?" → gợi ý tập podcast (khách đồng ý 11/12, đổi tên theo nhận xét 13/12 và 16/12).
 export const moods = [
-  { key: 'study', emoji: '📚', label: 'Áp lực học tập', reply: 'Deadline, điểm số, thi cử… bạn đã cố gắng nhiều rồi đấy. Thử nghe số này nhé:' },
-  { key: 'compare', emoji: '🏅', label: 'Kỳ vọng về thành tích', reply: 'Kỳ vọng từ gia đình, thầy cô hay chính bạn đôi khi thật nặng. Số này dành cho những lúc như thế:' },
-  { key: 'lost', emoji: '🌫️', label: 'Mất phương hướng', reply: 'Thấy lạc lối một chút cũng không sao. Số này có thể giúp bạn tìm lại hướng đi:' },
+  { key: 'study', emoji: '📚', label: 'Áp lực học tập', reply: 'Deadline, điểm số, thi cử… bạn đã cố gắng nhiều rồi đấy. Thử nghe tập này nhé:' },
+  { key: 'compare', emoji: '🏅', label: 'Kỳ vọng về thành tích', reply: 'Kỳ vọng từ gia đình, thầy cô hay chính bạn đôi khi thật nặng. Tập này dành cho những lúc như thế:' },
+  { key: 'lost', emoji: '🌫️', label: 'Mất phương hướng', reply: 'Thấy lạc lối một chút cũng không sao. Tập này có thể giúp bạn tìm lại hướng đi:' },
   { key: 'lonely', emoji: '🫧', label: 'Cảm giác cô đơn', reply: 'Cô đơn giữa giảng đường đông người là cảm giác nhiều ULISers từng trải qua. Nghe cùng tụi mình nhé:' },
   { key: 'relationship', emoji: '💬', label: 'Mối quan hệ', reply: 'Những khoảng cách trong các mối quan hệ đôi khi chỉ cần một cuộc trò chuyện. Gợi ý cho bạn:' },
-  { key: 'future', emoji: '🧭', label: 'Định hướng tương lai', reply: 'Chưa rõ hướng đi cũng không sao cả. Số này có thể giúp bạn nhìn rõ hơn:' },
+  { key: 'future', emoji: '🧭', label: 'Định hướng tương lai', reply: 'Chưa rõ hướng đi cũng không sao cả. Tập này có thể giúp bạn nhìn rõ hơn:' },
   { key: 'new', emoji: '🌱', label: 'Tân sinh viên', reply: 'Chào mừng bạn đến ULIS! Những bỡ ngỡ đầu tiên ai cũng từng có:' },
 ];
 
-// Connection Wall — 3 thẻ sinh viên + 2 thẻ chuyên gia/giảng viên (anh giữ lại 3 thẻ sinh viên 13/12).
-// isSample: true = web ghi rõ "Minh họa". Có cảm nhận thật (người viết đồng ý cho đăng) thì thay chữ rồi xóa dòng isSample.
-// Thẻ chuyên gia / giảng viên: chỉ ghi chức danh chung, không ghi họ tên.
+// Connection Wall — 6 cảm nhận thật khách gửi 18/12/2026 (thay toàn bộ thẻ cũ, bỏ 2 thẻ chuyên gia/giảng viên — khách chốt).
+// 3 bạn ghi tên đã đồng ý để tên công khai (khách xác nhận 18/12). badge: nhãn nhỏ trên thẻ.
+// isSample: true = web ghi rõ "Minh họa" (hiện không còn thẻ nào là minh họa).
 export const testimonialsData = [
   {
     id: 'fb-1',
-    isSample: true,
-    author: 'Sinh viên ẩn danh – K60',
-    badge: 'Đã gửi tâm sự ẩn danh',
+    author: 'Sinh viên ẩn danh – K60, ULIS',
+    badge: 'Cảm nhận về sự đồng cảm',
     rating: 5,
     note: 'blush',
     rotate: '-rotate-2',
     quote:
-      'Mình đã rất hồi hộp khi lá thư giấu tên của mình được đọc lên trong Số 01. Nghe xong mình thấy nhẹ lòng hẳn, vì hóa ra có rất nhiều bạn K60 cũng đang bỡ ngỡ giống mình.',
+      'Có những chuyện mình nghĩ chỉ bản thân mới gặp phải, nên thường chọn cách giữ trong lòng. Nhưng khi nghe những câu chuyện được chia sẻ trong podcast, mình nhận ra hóa ra cũng có rất nhiều người đang trải qua những cảm xúc giống mình. Cảm giác ấy khiến mình nhẹ lòng hơn, như thể có ai đó đang thực sự hiểu mình.',
   },
   {
     id: 'fb-2',
-    isSample: true,
-    author: 'Sinh viên ẩn danh – K60',
-    badge: 'Đã gửi tâm sự ẩn danh',
+    author: 'Sinh viên ẩn danh – K59, ULIS',
+    badge: 'Cảm nhận về nội dung podcast',
     rating: 5,
     note: 'sand',
     rotate: 'rotate-1',
     quote:
-      'Lần đầu mình nghe hết một tập podcast mà không thấy dài. Nội dung gần gũi, giọng kể ấm áp, chạm đúng những điều tụi mình hay giữ trong lòng. Chúc ULIS Connect ngày càng lan tỏa!',
+      'Điều mình thích ở ULIS Connect là những câu chuyện không quá xa vời mà rất gần với cuộc sống sinh viên: chuyện học tập, các mối quan hệ, áp lực đồng trang lứa hay cả những lúc mất phương hướng. Mình không cảm thấy đang nghe một bài diễn thuyết, mà giống như đang ngồi trò chuyện cùng một người bạn. Có những điều nghe xong mới thấy mình cần dành thời gian để lắng nghe chính mình hơn.',
   },
   {
     id: 'fb-3',
-    isSample: true,
-    author: 'Nguyễn Minh Hằng – K59',
-    badge: 'Tập yêu thích: Số 02',
+    author: 'Sinh viên ẩn danh – K58, ULIS',
+    badge: 'Cảm nhận về ý nghĩa dự án',
     rating: 5,
     note: 'cream',
     rotate: '-rotate-1',
     quote:
-      'Dự án mang lại giá trị tinh thần rất tích cực cho sinh viên Ngoại ngữ. Mình thích nhất Số 02 "Họ ổn, còn mình thì sao?" — nghe xong mình bớt so sánh bản thân với bạn bè hơn hẳn.',
+      'Là sinh viên, đôi khi chúng mình quá quen với việc phải tỏ ra ổn, phải cố gắng và phải theo kịp mọi người. Mình nghĩ một không gian như ULIS Connect thực sự cần thiết, bởi không phải lúc nào chúng ta cũng cần lời khuyên hay giải pháp. Đôi khi, chỉ cần có một nơi để nói ra những điều khó nói và biết rằng câu chuyện của mình được tôn trọng cũng đã là một sự an ủi rất lớn.',
   },
   {
     id: 'fb-4',
-    isSample: true,
-    author: 'Góc nhìn chuyên gia tâm lý',
-    badge: 'Góc nhìn chuyên gia',
+    author: 'Nguyễn Hải Yến – K58',
+    badge: 'Khoa NN&VH Hàn',
     rating: 5,
     note: 'paper',
     rotate: 'rotate-1',
-    isExpert: true,
     quote:
-      'Mô hình phòng thu Podcast điều hành bởi U-Podcast, kết hợp với Hòm thư lắng nghe, mang đến cho sinh viên không gian chia sẻ những câu chuyện, tâm tư và khó khăn trong cuộc sống. Với cơ chế ẩn danh và bảo mật, ULISers có thể thoải mái gửi gắm tâm sự, đặt câu hỏi và tìm kiếm sự hỗ trợ tâm lý khi cần thiết.',
+      'Mình thấy thích nhất là phần gửi chia sẻ ẩn danh. Có những chuyện không hẳn là quá nghiêm trọng nhưng cũng không biết kể với ai, nên việc chia sẻ hết những nỗi lòng mà không cần để tên khiến mình thoải mái hơn. Mình hy vọng sẽ có nhiều bạn sinh viên cũng sẽ mạnh dạn chia sẻ câu chuyện của mình cho U-Podcast để có thể tìm thấy được sự đồng cảm như mình.',
   },
   {
     id: 'fb-5',
-    isSample: true,
-    author: 'Giảng viên Khoa Tâm lý – Giáo dục khai phóng',
-    badge: 'Góc nhìn giảng viên',
+    author: 'Nguyễn Bảo Trung – K59',
+    badge: 'Khoa NN&VH Trung',
     rating: 5,
     note: 'blush',
     rotate: '-rotate-1',
-    isExpert: true,
     quote:
-      'Thông qua những tập podcast được tổ chức chuyên nghiệp, U-Podcast cung cấp kiến thức và trải nghiệm về tâm lý học đường được truyền tải dưới hình thức những cuộc trò chuyện gần gũi, dễ tiếp cận. Bên cạnh đó, dự án còn chú trọng bảo mật thông tin và tạo cơ hội để sinh viên kết nối, chia sẻ và nhận được sự hỗ trợ phù hợp.',
+      'Khi truy cập vào web thì điều mình ấn tượng đó là giao diện web khá dễ nhìn, các mục được chia tương đối rõ ràng nên không mất nhiều thời gian để tìm nội dung muốn xem. Mình thích cách thiết kế vì nhìn khá nhẹ nhàng, không bị rối mắt và vẫn thẩm mỹ, có gu. Mình nghĩ web có thể bổ sung thêm bộ lọc hoặc thanh tìm kiếm để tìm podcast nhanh hơn trong tương lai nếu số lượng tập được cập nhật nhiều lên.',
+  },
+  {
+    id: 'fb-6',
+    author: 'Hoàng Thùy Dương – K59',
+    badge: 'Khoa NN&VH Anh',
+    rating: 5,
+    note: 'sand',
+    rotate: 'rotate-2',
+    quote:
+      'Trước đây tớ cũng có nghe podcast nhưng chủ yếu là nghe trên Spotify chứ chưa từng trải nghiệm một mô hình như thế này. Tớ thấy việc thiết kế một góc nghe podcast riêng khá mới mẻ với sinh viên Ngoại ngữ như chúng mình. Các nội dung mà U-Podcast làm tớ thấy khá bất ngờ vì có những câu chuyện rất giống với những gì mình từng trải qua. Cảm ơn các bạn vì đã tạo ra một không gian hữu ích để tụi mình có thể được thoải mái chia sẻ câu chuyện của bản thân!',
   },
 ];
 
@@ -444,7 +472,7 @@ export const facultyOptions = [
   'Khác',
 ];
 
-// Loại thư "Cảm nhận Số 0X" được thêm tự động khi mở form từ khung cảm nhận trong THE PODCAST ROOM.
+// Loại thư "Cảm nhận Tập 0X" được thêm tự động khi mở form từ khung cảm nhận trong THE PODCAST ROOM.
 export const voiceTypes = ['Tâm sự', 'Câu hỏi', 'Đề xuất', 'Cảm nhận về podcast'];
 export const voiceTopics = ['Học tập', 'Tình bạn', 'Tình cảm', 'Gia đình', 'Tương lai', 'Khác'];
 

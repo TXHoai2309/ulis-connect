@@ -1,6 +1,6 @@
 // Liên hệ — Footer 3 cột (file Ý kiến, Section 7).
 import React from 'react';
-import { MapPin, Phone, Mail, UserRound, ArrowUp, CalendarHeart } from 'lucide-react';
+import { MapPin, Phone, Mail, UserRound, ArrowUp, CalendarHeart, Headphones } from 'lucide-react';
 import { projectInfo } from '../data/projectData';
 import { siteConfig } from '../config';
 
@@ -26,7 +26,7 @@ export default function Footer({ onOpenRegister }) {
                 <p className="font-accent text-sm sm:text-base italic text-rosy-soft">Your stories, Our empathy</p>
               </div>
             </div>
-            <dl className="mt-6 space-y-4 text-sm leading-relaxed text-white/90 sm:text-base lg:mt-5 lg:space-y-3 lg:text-[15px]">
+            <dl className="mt-6 space-y-4 text-sm leading-relaxed text-white/90 sm:text-base lg:mt-5 lg:space-y-3 lg:text-[16px]">
               <div>
                 <dt className="font-semibold text-white">Đơn vị thực hiện</dt>
                 <dd>{projectInfo.group}</dd>
@@ -47,7 +47,7 @@ export default function Footer({ onOpenRegister }) {
           {/* Cột 2 — Liên lạc trực tiếp */}
           <div className="md:col-span-4">
             <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Thông tin liên lạc</h3>
-            <ul className="mt-5 space-y-4 text-sm leading-relaxed text-white/90 sm:text-base lg:mt-4 lg:space-y-3 lg:text-[15px]">
+            <ul className="mt-5 space-y-4 text-sm leading-relaxed text-white/90 sm:text-base lg:mt-4 lg:space-y-3 lg:text-[16px]">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-rosy-soft" />
                 <span>
@@ -108,6 +108,14 @@ export default function Footer({ onOpenRegister }) {
             </a>
           </div>
         </div>
+
+        {/* Bảo quyền audio — dòng cuối cùng của trang (khách muốn thêm 18/12, anh chọn để ở chân trang) */}
+        <p className="mt-6 flex gap-2.5 rounded-2xl bg-white/[0.06] px-4 py-3 text-sm leading-relaxed text-white/75 lg:mt-5">
+          <Headphones className="mt-0.5 h-4 w-4 shrink-0 text-rosy-soft" aria-hidden="true" />
+          <span>
+            <strong className="font-semibold text-white/90">{projectInfo.audioCopyright.title}:</strong> {projectInfo.audioCopyright.text}
+          </span>
+        </p>
       </div>
     </footer>
   );

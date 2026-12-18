@@ -34,7 +34,7 @@ function NoteCard({ card, onOpen }) {
             {badgeOf(card)}
           </span>
         </div>
-        <p className="mt-4 line-clamp-5 lg:line-clamp-none text-sm sm:text-[15px] leading-relaxed text-cocoa">“{card.quote}”</p>
+        <p className="mt-4 line-clamp-5 lg:line-clamp-none text-sm sm:text-[16px] leading-relaxed text-cocoa">“{card.quote}”</p>
         <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-rosy-deep lg:hidden">
           Đọc đầy đủ <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </span>
@@ -47,15 +47,13 @@ function NoteCard({ card, onOpen }) {
 export default function ConnectionWall({ onOpenVoice }) {
   const [open, setOpen] = useState(null);
   const rowRef = useRef(null);
-  const students = testimonialsData.filter((c) => !c.isExpert);
-  const experts = testimonialsData.filter((c) => c.isExpert);
 
   return (
     <section id="connection-wall" className="linen relative py-9 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="reveal mb-7 flex sm:mb-10 flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-3xl">
-            <p className="eyebrow">Sau những số ON AIR, ULISers và Chuyên gia nói gì?</p>
+            <p className="eyebrow">Sau những tập ON AIR, ULISers nói gì?</p>
             <h2 className="section-title mt-3">THE CONNECTION WALL: YOU ARE NOT ALONE.</h2>
             <p className="mt-3 font-accent text-xl italic text-rosy-deep">Bạn không phải người duy nhất đang trải qua những điều đó.</p>
           </div>
@@ -65,16 +63,11 @@ export default function ConnectionWall({ onOpenVoice }) {
           </button>
         </div>
 
-        {/* Bức tường bưu thiếp cảm xúc: 3 thẻ sinh viên + 2 thẻ chuyên gia/giảng viên */}
-        {/* Điện thoại: vuốt ngang · Máy tính: 3 thẻ trên + 2 thẻ dưới */}
-        <div ref={rowRef} className="snap-row -mx-4 flex gap-5 overflow-x-auto px-4 pb-4 pt-3 md:mx-0 md:grid md:grid-cols-6 md:gap-7 md:overflow-visible md:px-0 md:pb-0">
-          {students.map((c) => (
-            <div key={c.id} className="w-[82%] shrink-0 md:col-span-2 md:w-auto">
-              <NoteCard card={c} onOpen={setOpen} />
-            </div>
-          ))}
-          {experts.map((c) => (
-            <div key={c.id} className="w-[82%] shrink-0 md:col-span-3 md:w-auto">
+        {/* Bức tường bưu thiếp cảm xúc: 6 cảm nhận thật của sinh viên (khách gửi 18/12) */}
+        {/* Điện thoại: vuốt ngang · Máy tính bảng, máy tính: 2 hàng × 3 thẻ */}
+        <div ref={rowRef} className="snap-row -mx-4 flex gap-5 overflow-x-auto px-4 pb-4 pt-3 md:mx-0 md:grid md:grid-cols-3 md:gap-7 md:overflow-visible md:px-0 md:pb-0">
+          {testimonialsData.map((c) => (
+            <div key={c.id} className="w-[82%] shrink-0 md:w-auto">
               <NoteCard card={c} onOpen={setOpen} />
             </div>
           ))}
@@ -91,7 +84,7 @@ export default function ConnectionWall({ onOpenVoice }) {
               </p>
               {/* Tiêu đề to hơn, chạm gần vạch chia để nối sang phần số liệu (khách 16/12) */}
               <h3 className="mt-2 text-[1.75rem] font-bold leading-tight text-white sm:text-[2.125rem] lg:text-[2.25rem]">Những con số từ Khảo sát ý kiến của ULISers</h3>
-              <p className="mt-3 text-[15px] leading-snug text-white/85 sm:text-base">
+              <p className="mt-3 text-[16px] leading-snug text-white/85 sm:text-base">
                 Những quan điểm được ULISers chia sẻ
                 <br />
                 ULIS Connect luôn sẵn sàng lắng nghe
@@ -107,7 +100,7 @@ export default function ConnectionWall({ onOpenVoice }) {
                       {s.value}
                     </p>
                     <p className="mt-3 text-base font-bold text-white sm:text-lg">{s.title}</p>
-                    <p className="mt-1 text-sm leading-snug text-white/85 sm:text-[15px]">{s.label}</p>
+                    <p className="mt-1 text-sm leading-snug text-white/85 sm:text-[16px]">{s.label}</p>
                   </div>
                 ))}
               </div>

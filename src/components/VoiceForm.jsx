@@ -64,7 +64,7 @@ export default function VoiceForm({ popup = false, open = true, defaultType, onC
   useEffect(() => {
     if (!open) return;
     // Mở bằng nút thường sau lần chọn sẵn: trả loại thư về mặc định
-    setForm((f) => ({ ...f, type: defaultType || (f.type.startsWith('Cảm nhận Số') ? voiceTypes[0] : f.type) }));
+    setForm((f) => ({ ...f, type: defaultType || (f.type.startsWith('Cảm nhận Tập') ? voiceTypes[0] : f.type) }));
   }, [open, defaultType]);
 
   // Ô viết thư ngắn lúc đầu, viết tới đâu giãn tới đó (tối đa ~14 dòng, sau đó mới cuộn bên trong)
@@ -199,7 +199,7 @@ export default function VoiceForm({ popup = false, open = true, defaultType, onC
             value={form.content}
             onChange={(e) => set('content', e.target.value)}
             placeholder={
-              form.type.startsWith('Cảm nhận Số')
+              form.type.startsWith('Cảm nhận Tập')
                 ? `${form.type.replace('Cảm nhận ', '')} đọng lại trong bạn điều gì? Một câu chuyện, một cảm xúc hay một lời nhắn gửi đến nhóm đều được nhé.`
                 : 'Cứ viết tự nhiên như đang kể với một người bạn. Điều gì đang khiến bạn bận lòng?'
             }

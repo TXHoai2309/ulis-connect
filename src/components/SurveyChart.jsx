@@ -154,7 +154,7 @@ export default function SurveyChart({ chart, total }) {
   return (
     <figure className="flex h-full flex-col rounded-2xl border border-line bg-paper p-5 sm:p-6">
       <figcaption>
-        <p className="text-[15px] font-semibold leading-snug text-cocoa sm:text-base">{chart.title}</p>
+        <p className="text-[16px] font-semibold leading-snug text-cocoa sm:text-base">{chart.title}</p>
         <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <span className="text-4xl font-extrabold tracking-tight text-rosy-deep" data-tabular-nums>{chart.value}</span>
           <span className="text-sm text-cocoa-muted">{chart.note}</span>

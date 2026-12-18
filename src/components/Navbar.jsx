@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Menu, Mail, CalendarHeart, ChevronRight } from 'lucide-react';
 import Sheet from './ui/Sheet';
 
-// Thứ tự menu theo file Ý kiến: Trang chủ | Về dự án | Lợi ích | Các số Podcast | Cảm nhận ULISers | Liên hệ + nút "Gửi tâm sự"
+// Thứ tự menu theo file Ý kiến: Trang chủ | Về dự án | Lợi ích | Các tập Podcast | Cảm nhận ULISers | Liên hệ + nút "Gửi tâm sự"
 export const navLinks = [
   { label: 'Trang chủ', href: '#hero' },
   { label: 'Về dự án', href: '#about' },
   { label: 'Lợi ích', href: '#benefits' },
-  { label: 'Các số Podcast', href: '#podcast' },
+  { label: 'Các tập Podcast', href: '#podcast' },
   { label: 'Cảm nhận ULISers', href: '#connection-wall' },
   { label: 'Liên hệ', href: '#footer' },
 ];
@@ -52,7 +52,7 @@ export default function Navbar({ onOpenVoice, onOpenRegister }) {
             <img src="./assets/logo-rosy.svg" alt="" className="h-12 w-auto transition-transform duration-300 group-hover:scale-105" />
             <span className="flex flex-col leading-tight">
               <span className="flex items-center gap-1.5">
-                <span className="text-sm sm:text-[15px] font-extrabold uppercase tracking-wide text-cocoa">ULIS Connect</span>
+                <span className="text-sm sm:text-[16px] font-extrabold uppercase tracking-wide text-cocoa">ULIS Connect</span>
                 <span className="hidden rounded-full border border-rosy/50 bg-blush px-2 py-0.5 text-xs font-semibold text-rosy-deep sm:inline-block lg:hidden 2xl:inline-block">
                   U-Podcast
                 </span>

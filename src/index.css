@@ -74,7 +74,7 @@
   }
 
   .field {
-    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-base leading-6 text-cocoa lg:py-2.5 placeholder:text-cocoa-muted/70 transition-colors focus:border-rosy-deep focus:outline-none focus:ring-2 focus:ring-rosy/25 sm:text-[15px]; /* điện thoại phải ≥16px, nếu không iPhone tự phóng to khi gõ */
+    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-base leading-6 text-cocoa lg:py-2.5 placeholder:text-cocoa-muted/70 transition-colors focus:border-rosy-deep focus:outline-none focus:ring-2 focus:ring-rosy/25 sm:text-[16px]; /* điện thoại phải ≥16px, nếu không iPhone tự phóng to khi gõ */
   }
 
   .field[aria-invalid='true'] {
@@ -255,3 +255,21 @@
 .sheet-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 10px; }
 .sheet-scroll::-webkit-scrollbar-thumb { background: #e8cfcb; border-radius: 9999px; }
 .sheet-scroll::-webkit-scrollbar-thumb:hover { background: #bc8f8f; }
+
+/* Chữ chạy ngang (ui/Marquee.jsx): hai lượt chữ nối đuôi nhau, trượt sang trái đúng một lượt rồi lặp lại liền mạch.
+   Hai mép mờ dần cho chữ không bị cắt cụt. Rê chuột vào thì dừng. */
+.marquee { overflow: hidden; white-space: nowrap; }
+.marquee.is-running {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%);
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee var(--marquee-duration, 12s) linear infinite;
+}
+.marquee-track > span { padding-right: var(--marquee-gap, 48px); }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

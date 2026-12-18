@@ -16,7 +16,7 @@ function EpisodeBar({ ep, onRead }) {
   const current = isCurrent(ep);
   const playing = current && isPlaying;
   const progress = current && duration ? (currentTime / duration) * 100 : 0;
-  const meta = !hasAudio ? 'Sắp phát sóng' : current && duration ? `${formatTime(currentTime)} / ${formatTime(duration)}` : 'Nghe số này';
+  const meta = !hasAudio ? 'Sắp phát sóng' : current && duration ? `${formatTime(currentTime)} / ${formatTime(duration)}` : 'Nghe tập này';
 
   return (
     <div className="flex w-full max-w-[32rem] items-center gap-3 rounded-2xl border border-line bg-paper p-2 shadow-soft">
@@ -30,7 +30,7 @@ function EpisodeBar({ ep, onRead }) {
         {current && isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : playing ? <Pause className="h-5 w-5 fill-current" /> : <Play className="ml-0.5 h-5 w-5 fill-current" />}
       </button>
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] font-medium text-rosy-deep">
+        <p className="text-[14px] font-medium text-rosy-deep">
           {ep.badge} <span className="text-cocoa-muted" data-tabular-nums>· {meta}</span>
         </p>
         <p className="truncate text-sm font-semibold text-cocoa" title={ep.title}>
@@ -118,7 +118,7 @@ function Breathing() {
 
   return (
     <div className="flex flex-col items-center text-center">
-      <p className="max-w-sm text-sm sm:text-[15px] text-cocoa-muted">
+      <p className="max-w-sm text-sm sm:text-[16px] text-cocoa-muted">
         Nhịp thở 4-7-8: hít vào 4 giây, giữ 7 giây, thở ra 8 giây. Làm 3 vòng, khoảng một phút. Đây là bài thư giãn nhẹ, không thay thế tư vấn tâm lý.
       </p>
 
@@ -174,7 +174,7 @@ export default function MoodBar({ onOpenEpisode }) {
         <div className="min-w-0">
           {/* Tên mục + câu dẫn theo nhận xét khách 13/12 */}
           <p className="text-lg font-bold text-cocoa sm:text-xl">Hôm nay tâm trạng của bạn thế nào?</p>
-          <p className="mt-0.5 text-sm text-cocoa-muted sm:text-[15px]">Mỗi lựa chọn là một món quà nhỏ. Hãy chọn điều gần với bạn nhất, chúng mình sẽ luôn đồng hành cùng bạn.</p>
+          <p className="mt-0.5 text-sm text-cocoa-muted sm:text-[16px]">Mỗi lựa chọn là một món quà nhỏ. Hãy chọn điều gần với bạn nhất, chúng mình sẽ luôn đồng hành cùng bạn.</p>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:col-span-2 lg:row-start-2" role="group" aria-label="Chọn tâm trạng">
           {moods.map((m) => (

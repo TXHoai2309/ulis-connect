@@ -39,8 +39,12 @@ export default {
         accent: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        // Cỡ nhỏ nhất của trang là 12px (SPEC §5.2)
-        xs: ['0.75rem', { lineHeight: '1.1rem' }],
+        // Khách 18/12: "tăng cỡ chữ cả page, không quá to không quá nhỏ" → chữ thân bài +1px mỗi bậc
+        // (13 / 15 / 17 / 19px). Tiêu đề (xl trở lên) giữ nguyên. Cỡ nhỏ nhất của trang là 13px.
+        xs: ['0.8125rem', { lineHeight: '1.2rem' }],
+        sm: ['0.9375rem', { lineHeight: '1.4rem' }],
+        base: ['1.0625rem', { lineHeight: '1.6rem' }],
+        lg: ['1.1875rem', { lineHeight: '1.75rem' }],
       },
       // Giãn dòng "relaxed" 1.625 → 1.55: Be Vietnam Pro bè ngang, giãn dòng ít đi cho trang gọn hơn (anh chốt 13/12)
       lineHeight: {

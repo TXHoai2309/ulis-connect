@@ -53,7 +53,8 @@ export default function VoiceBox() {
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-cocoa-muted">
             Đừng ngần ngại chia sẻ bất cứ điều gì đang khiến bạn băn khoăn, những câu hỏi chưa có lời giải đáp với chúng mình nhé!
           </p>
-          <MailboxArt className="mx-auto mt-6 w-full max-w-[9rem] sm:max-w-[14rem] lg:mx-0 lg:mt-8 lg:max-w-[15rem]" />
+          {/* Khách 18/12: tăng kích cỡ hòm thư (trước: 9 / 14 / 15rem) */}
+          <MailboxArt className="mx-auto mt-6 w-full max-w-[13rem] sm:max-w-[19rem] lg:mx-0 lg:mt-8 lg:max-w-[22rem]" />
         </div>
 
         <div className="lg:col-span-7">

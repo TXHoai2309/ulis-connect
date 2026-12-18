@@ -121,7 +121,7 @@ export default function Sheet({
               )}
               <div className="min-w-0 flex-1">
                 {/* Dòng nhỏ trên tiêu đề: viết thường, không giãn chữ (nhận xét khách 12/12: "đang bị viết cách xa") */}
-                {eyebrow && <p className="mb-1 text-[13px] font-medium text-rosy-deep">{eyebrow}</p>}
+                {eyebrow && <p className="mb-1 text-[14px] font-medium text-rosy-deep">{eyebrow}</p>}
                 {title && (
                   <h3 id={titleId} className="text-xl font-bold leading-snug sm:text-2xl">
                     {title}

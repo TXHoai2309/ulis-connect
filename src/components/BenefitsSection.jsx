@@ -26,7 +26,7 @@ export default function BenefitsSection({ onOpenRegister }) {
             </p>
             <h2 className="section-title mt-3">Quyền lợi dành cho ULISers</h2>
           </div>
-          <p className="max-w-md text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">
+          <p className="max-w-md text-sm sm:text-[16px] leading-relaxed text-cocoa-muted">
             Bốn giá trị cốt lõi làm nên một trạm dừng tinh thần: đủ riêng tư để giãi bày tâm tư, đủ chuyên môn để tháo gỡ khúc mắc.
           </p>
         </div>
@@ -36,7 +36,8 @@ export default function BenefitsSection({ onOpenRegister }) {
           {benefitsList.map((item, idx) => {
             const Icon = icons[idx];
             const t = themes[item.theme];
-            const span = idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+            // Mô tả mới dài (khách 18/12) → 4 thẻ rộng bằng nhau (2 × 2) cho chữ dài tương đương, không thẻ nào trống chân
+            const span = 'md:col-span-6';
             return (
               <div
                 key={item.id}
@@ -48,13 +49,13 @@ export default function BenefitsSection({ onOpenRegister }) {
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
-                    <span className={`text-[13px] font-bold uppercase tracking-[0.12em] sm:text-sm ${t.tag}`}>{item.tag}</span>
+                    <span className={`text-[14px] font-bold uppercase tracking-[0.12em] sm:text-sm ${t.tag}`}>{item.tag}</span>
                     <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-2xl sm:h-12 sm:w-12 ${t.icon}`}>
                       <Icon className="h-6 w-6" />
                     </span>
                   </div>
                   <h3 className={`mt-1 text-lg font-bold leading-snug sm:mt-4 sm:text-2xl ${t.title}`}>{item.title}</h3>
-                  <p className={`mt-2 text-[15px] leading-relaxed sm:mt-3 sm:text-base ${t.text}`}>{item.description}</p>
+                  <p className={`mt-2 text-[16px] leading-relaxed sm:mt-3 sm:text-base ${t.text}`}>{item.description}</p>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className={`hidden rounded-full px-3.5 py-1.5 text-sm font-semibold sm:inline-block ${t.pill}`}>{item.highlight}</span>
@@ -87,14 +88,14 @@ export default function BenefitsSection({ onOpenRegister }) {
           <>
             {open.sheet ? (
               open.sheet.map((para, i) => (
-                <p key={i} className={`text-sm sm:text-[15px] leading-relaxed text-cocoa ${i ? 'mt-3' : ''}`}>
+                <p key={i} className={`text-sm sm:text-[16px] leading-relaxed text-cocoa ${i ? 'mt-3' : ''}`}>
                   {para.split(/\*\*(.+?)\*\*/).map((part, j) => (j % 2 ? <strong key={j} className="font-bold">{part}</strong> : part))}
                 </p>
               ))
             ) : (
               <>
-                <p className="text-sm sm:text-[15px] leading-relaxed text-cocoa">{open.description}</p>
-                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">{open.more}</p>
+                <p className="text-sm sm:text-[16px] leading-relaxed text-cocoa">{open.description}</p>
+                <p className="mt-3 text-sm sm:text-[16px] leading-relaxed text-cocoa-muted">{open.more}</p>
               </>
             )}
             {open.cta && (

@@ -32,8 +32,8 @@ export default function Activities({ onOpenRegister }) {
               <div className="flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
                 <div>
                   <h3 className="text-xl font-bold leading-snug sm:text-2xl">{a.title}</h3>
-                  <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">{a.description}</p>
-                  <ul className="mt-4 space-y-2 text-sm sm:text-[15px] text-cocoa">
+                  <p className="mt-2 text-sm sm:text-[16px] leading-relaxed text-cocoa-muted">{a.description}</p>
+                  <ul className="mt-4 space-y-2 text-sm sm:text-[16px] text-cocoa">
                     <li className="flex gap-2.5">
                       <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-rosy-deep" />
                       {a.time}

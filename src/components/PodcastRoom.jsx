@@ -27,7 +27,7 @@ function PlayButton({ ep, size = 'md' }) {
         playTrack(ep);
       }}
       className={`grid ${dim} shrink-0 place-items-center rounded-full shadow-button transition-transform active:scale-95 ${ep.audio ? 'bg-rosy-deep text-white hover:bg-rosy-ink' : 'bg-paper text-rosy-deep ring-1 ring-rosy/50'}`}
-      aria-label={playing ? `Tạm dừng Số ${ep.episodeNumber}` : `Nghe Số ${ep.episodeNumber}`}
+      aria-label={playing ? `Tạm dừng Tập ${ep.episodeNumber}` : `Nghe Tập ${ep.episodeNumber}`}
     >
       {current && isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : playing ? <Pause className="h-5 w-5 fill-current" /> : <Play className="ml-0.5 h-5 w-5 fill-current" />}
     </button>
@@ -90,8 +90,8 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
 
   const share = async (ep) => {
     const url = `${siteConfig.siteUrl}${epHash(ep)}`;
-    const text = `ULIS Connect · Số ${ep.episodeNumber}: ${ep.title}`;
-    trackEvent(`chia-se-so-${ep.episodeNumber}`, `Chia sẻ Số ${ep.episodeNumber}`);
+    const text = `ULIS Connect · Tập ${ep.episodeNumber}: ${ep.title}`;
+    trackEvent(`chia-se-so-${ep.episodeNumber}`, `Chia sẻ Tập ${ep.episodeNumber}`);
     const result = await shareLink({ title: text, url });
     if (result === 'copied') notify('Đã sao chép liên kết — dán vào Zalo hoặc Messenger để chia sẻ nhé!');
     if (result === 'failed') notify(`Trình duyệt không cho sao chép. Bạn chép tay liên kết này nhé: ${url}`);
@@ -104,10 +104,11 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
           <div>
             <p className="eyebrow">
               <span className="h-2 w-2 rounded-full bg-coral animate-onair" />
-              Các số Podcast
+              Các tập Podcast
             </p>
             <h2 className="section-title mt-3">THE PODCAST ROOM</h2>
-            <p className="mt-3 max-w-2xl text-sm sm:text-base text-cocoa-muted">Những câu chuyện gần gũi, những tâm tư chưa từng được kể.</p>
+            {/* Câu dẫn khách gửi 18/12/2026 */}
+            <p className="mt-3 max-w-2xl text-sm sm:text-base text-cocoa-muted">Từ những câu chuyện trên giảng đường đến những tâm sự chân thành gắn liền với các mối quan tâm trong cuộc sống.</p>
           </div>
           <SoundWave active={isPlaying} bars={20} className="hidden h-9 md:flex" barClassName="bg-rosy" />
         </div>
@@ -115,7 +116,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
         <MoodBar onOpenEpisode={setDetailEpisode} />
 
         <div className="grid gap-5 lg:grid-cols-12">
-          {/* Số 01 — tập nổi bật nhất */}
+          {/* Tập 01 — tập nổi bật nhất */}
           <article
             role="button"
             tabIndex={0}
@@ -145,8 +146,9 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
             <div className="p-5 sm:p-6">
               <p className="text-sm font-semibold text-rosy-deep">{featured.theme}</p>
               <h3 className="mt-1.5 text-xl font-bold leading-snug sm:text-[1.7rem]">{featured.title}</h3>
-              <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted sm:hidden">{featured.shortDesc}</p>
-              <p className="mt-3 hidden text-sm sm:text-[15px] leading-relaxed text-cocoa-muted sm:block">{featured.description}</p>
+              <p className="mt-2 text-sm sm:text-[16px] leading-relaxed text-cocoa-muted sm:hidden">{featured.shortDesc}</p>
+              {/* Mô tả dài (khách 18/12) → thẻ lớn chỉ hiện đoạn đầu, tối đa 4 dòng; đọc đủ trong cửa sổ chi tiết */}
+              <p className="mt-3 hidden text-sm sm:text-[16px] leading-relaxed text-cocoa-muted sm:line-clamp-4">{featured.description.split('\n\n')[0]}</p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 {featured.audio && <PlayButton ep={featured} size="lg" />}
                 <button
@@ -165,7 +167,7 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
             </div>
           </article>
 
-          {/* Số 02 – 04 */}
+          {/* Tập 02 – 04 */}
           <div className="min-w-0 lg:col-span-5">
           <div ref={rowRef} className="snap-row -mx-4 flex gap-4 overflow-x-auto px-4 pb-2 lg:mx-0 lg:h-full lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
             {others.map((ep) => (
@@ -200,16 +202,17 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
               </article>
             ))}
           </div>
-          <CarouselDots rowRef={rowRef} count={others.length} label="Chuyển giữa các số podcast" className="lg:hidden" />
+          <CarouselDots rowRef={rowRef} count={others.length} label="Chuyển giữa các tập podcast" className="lg:hidden" />
           </div>
         </div>
 
-        {/* Khung cảm nhận đi theo số đang nghe (= số ở ô lớn) — khách yêu cầu 16/12/2026. Mở Hòm thư, chọn sẵn "Cảm nhận Số 0X". */}
+        {/* Khung cảm nhận đi theo số đang nghe (= số ở ô lớn) — khách yêu cầu 16/12/2026. Mở Hòm thư, chọn sẵn "Cảm nhận Tập 0X". */}
         <div className="reveal mt-8 flex flex-col gap-5 rounded-[2rem] border border-line bg-paper p-6 shadow-soft sm:mt-10 sm:p-7 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[13px] font-medium text-rosy-deep">Cảm nhận {featured.badge}</p>
-            <h3 className="mt-1 text-xl font-bold leading-snug text-cocoa sm:text-2xl">Những rung cảm và những điều ngọt ngào đầu tiên gửi đến ULIS Connect</h3>
-            <p className="mt-2 text-sm leading-relaxed text-cocoa-muted sm:text-[15px]">
+            <p className="text-[14px] font-medium text-rosy-deep">Cảm nhận {featured.badge}</p>
+            {/* Tiêu đề khách đổi 18/12/2026 */}
+            <h3 className="mt-1 text-xl font-bold leading-snug text-cocoa sm:text-2xl">Những rung cảm và cảm xúc, kỷ niệm cùng trải nghiệm đáng nhớ gửi gắm đến hòm thư của ULIS Connect</h3>
+            <p className="mt-2 text-sm leading-relaxed text-cocoa-muted sm:text-[16px]">
               Bạn đang nghe Tập {featured.episodeNumber} “{featured.title}”
               <br />
               Viết cảm nhận gửi đến U-Podcast, sử dụng tính năng ẩn danh nếu bạn ưu tiên sự riêng tư.
@@ -246,20 +249,28 @@ export default function PodcastRoom({ detailEpisode, setDetailEpisode, onOpenVoi
                 </button>
               </div>
               <PlayerControls track={detailEpisode} />
-              <p className="text-sm sm:text-[15px] leading-relaxed text-cocoa">{detailEpisode.description}</p>
+              <div className="space-y-3 text-sm sm:text-[16px] leading-relaxed text-cocoa">
+                {detailEpisode.description.split('\n\n').map((para) => (
+                  <p key={para.slice(0, 24)}>{para}</p>
+                ))}
+              </div>
               <div>
                 <p className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-rosy-deep">
                   <Sparkles className="h-4 w-4" />
-                  Trong số này
+                  Nội dung chính trong tập {detailEpisode.episodeNumber.replace(/^0/, '')}
                 </p>
-                <ul className="grid gap-2.5 sm:grid-cols-3">
+                {/* Mỗi ý: tiêu đề + câu hỏi gợi mở (khách 18/12). Câu hỏi dài nên xếp dọc, không chia 3 cột */}
+                <ol className="grid gap-2.5">
                   {detailEpisode.points.map((p, i) => (
-                    <li key={p} className="flex gap-2.5 rounded-2xl bg-blush/60 p-3.5 text-sm leading-snug text-cocoa">
+                    <li key={p.title} className="flex gap-3 rounded-2xl bg-blush/60 p-3.5 sm:p-4">
                       <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-rosy-deep text-xs font-bold text-white">{i + 1}</span>
-                      {p}
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold leading-snug text-cocoa sm:text-base">{p.title}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-cocoa-muted">{p.question}</p>
+                      </div>
                     </li>
                   ))}
-                </ul>
+                </ol>
               </div>
             </div>
           </div>

@@ -53,12 +53,14 @@ export default function AboutSection() {
               {aboutContent.eyebrow}
             </p>
             <h2 className="section-title mt-4 !leading-[1.08] lg:!text-[2.25rem]">
-              {/* Xuống dòng sau dấu phẩy như ảnh mẫu: "A Little Space," / "A Big Connection." */}
+              {/* Xuống dòng sau dấu phẩy: "A Comforting Space," / "Meaningful Moments Together." */}
               {aboutContent.title.split(', ').map((part, i, arr) => (
                 <span key={part} className="block">{i < arr.length - 1 ? `${part},` : part}</span>
               ))}
             </h2>
-            <p className="mt-5 text-[15px] leading-relaxed text-cocoa-muted sm:text-base">
+            {/* Bản dịch tiếng Việt cỡ nhỏ dưới tiêu đề (khách 18/12) */}
+            <p className="mt-2.5 font-accent text-sm italic leading-snug text-rosy-deep sm:text-base">{aboutContent.titleVi}</p>
+            <p className="mt-5 text-[16px] leading-relaxed text-cocoa-muted sm:text-base">
               <strong className="font-bold text-cocoa">ULIS Connect</strong> {aboutContent.intro}
             </p>
             <blockquote className="mt-6 border-l-2 border-rosy-deep pl-4">
@@ -83,7 +85,7 @@ export default function AboutSection() {
           <div className="md:col-span-2 lg:col-span-4">
             <div className="rounded-[2rem] border border-line bg-paper/70 p-6 shadow-soft">
               <div className="flex items-center justify-between gap-3 border-b border-line pb-3.5">
-                <h3 className="text-[13px] font-bold uppercase tracking-[0.1em] text-cocoa sm:text-sm">{surveyStats.heading}</h3>
+                <h3 className="text-[14px] font-bold uppercase tracking-[0.1em] text-cocoa sm:text-sm">{surveyStats.heading}</h3>
                 <Sparkles className="h-5 w-5 shrink-0 text-rosy-deep" aria-hidden="true" />
               </div>
               <div className="divide-y divide-line">
@@ -92,11 +94,11 @@ export default function AboutSection() {
                     <p className="text-5xl font-extrabold leading-none tracking-tight text-rosy-deep sm:text-[3.25rem]" data-tabular-nums>
                       {s.value}
                     </p>
-                    <p className="mt-2 text-[15px] leading-snug text-cocoa sm:text-[17px]">{s.label}</p>
+                    <p className="mt-2 text-[16px] leading-snug text-cocoa sm:text-[18px]">{s.label}</p>
                   </div>
                 ))}
               </div>
-              <p className="border-t border-line pt-3.5 text-[13px] italic leading-snug text-cocoa-muted">{surveyStats.source}</p>
+              <p className="border-t border-line pt-3.5 text-[14px] italic leading-snug text-cocoa-muted">{surveyStats.source}</p>
               <button type="button" onClick={() => setChartsOpen(true)} className="mt-1 -mb-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-rosy-deep hover:underline">
                 <BarChart3 className="h-4 w-4" />
                 Xem biểu đồ
@@ -122,7 +124,7 @@ export default function AboutSection() {
                 <span className="block min-w-0 flex-1">
                   <span className="block text-lg font-bold text-cocoa md:mt-4 md:text-xl">{v.title}</span>
                   <span className="mt-0.5 block text-sm font-semibold text-rosy-deep md:mt-1">{v.subtitle}</span>
-                  <span className="mt-2 hidden text-sm sm:text-[15px] leading-relaxed text-cocoa-muted md:block">{v.desc}</span>
+                  <span className="mt-2 hidden text-sm sm:text-[16px] leading-relaxed text-cocoa-muted md:block">{v.desc}</span>
                   <span className="mt-4 hidden items-center gap-1 text-sm font-semibold text-rosy-deep md:inline-flex">
                     Xem thêm <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
@@ -140,7 +142,7 @@ export default function AboutSection() {
               <p className="eyebrow">Đội ngũ phát triển dự án · 7 thành viên Nhóm 14</p>
               <h3 className="mt-2 text-2xl font-bold sm:text-3xl">Những cá nhân tạo nên mỗi tiếng nói</h3>
             </div>
-            <p className="hidden max-w-md text-sm sm:text-[15px] text-cocoa-muted md:block">Những sinh viên ULIS cùng chung tâm huyết tạo nên một góc phòng thu ấm áp và an toàn cho cộng đồng.</p>
+            <p className="hidden max-w-md text-sm sm:text-[16px] text-cocoa-muted md:block">Những sinh viên ULIS cùng chung tâm huyết tạo nên một góc phòng thu ấm áp và an toàn cho cộng đồng.</p>
           </div>
 
           <div ref={teamRef} className="snap-row -mx-4 mt-6 flex gap-4 sm:mt-8 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 md:grid-cols-4 lg:grid-cols-7">
@@ -152,7 +154,7 @@ export default function AboutSection() {
                 className="card tappable flex w-[11.5rem] shrink-0 flex-col items-center px-4 pb-5 pt-6 text-center sm:w-auto lg:px-2 xl:px-3"
               >
                 <Avatar member={m} />
-                <p className="mt-4 text-sm sm:text-[15px] font-bold leading-snug text-cocoa">{m.name}</p>
+                <p className="mt-4 text-sm sm:text-[16px] font-bold leading-snug text-cocoa">{m.name}</p>
                 <p className="mt-1 line-clamp-3 text-sm font-medium leading-snug text-rosy-deep">{m.role}</p>
                 <p className="mt-2 text-xs text-cocoa-muted">{m.major}</p>
               </button>
@@ -169,7 +171,7 @@ export default function AboutSection() {
             <p className="text-base font-semibold text-rosy-deep">{openValue.subtitle}</p>
             {openValue.detail ? (
               // Nội dung chi tiết theo nhận xét khách 12/12: các ý có tiêu đề in đậm, đánh số nếu cần
-              <ol className="mt-3 space-y-3 text-sm leading-relaxed sm:text-[15px]">
+              <ol className="mt-3 space-y-3 text-sm leading-relaxed sm:text-[16px]">
                 {openValue.detail.items.map((it, i) => (
                   <li key={it.text.slice(0, 24)} className={`flex gap-2.5 ${it.muted ? 'text-cocoa-muted' : 'text-cocoa'}`}>
                     {openValue.detail.numbered && (
@@ -184,8 +186,8 @@ export default function AboutSection() {
               </ol>
             ) : (
               <>
-                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-cocoa">{openValue.desc}</p>
-                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-cocoa-muted">{openValue.more}</p>
+                <p className="mt-3 text-sm sm:text-[16px] leading-relaxed text-cocoa">{openValue.desc}</p>
+                <p className="mt-3 text-sm sm:text-[16px] leading-relaxed text-cocoa-muted">{openValue.more}</p>
               </>
             )}
           </>
@@ -198,7 +200,7 @@ export default function AboutSection() {
           <div className="text-center">
             <Avatar member={openMember} size="lg" />
             <p className="mt-5 text-lg font-bold text-rosy-deep">{openMember.role}</p>
-            <p className="mt-1 text-sm sm:text-[15px] text-cocoa-muted">Ngành {openMember.major} · ULIS</p>
+            <p className="mt-1 text-sm sm:text-[16px] text-cocoa-muted">Ngành {openMember.major} · ULIS</p>
             {openMember.isLeader && <p className="mt-3 inline-flex rounded-full bg-blush px-3 py-1 text-sm font-semibold text-rosy-deep">Nhóm trưởng dự án</p>}
           </div>
         )}

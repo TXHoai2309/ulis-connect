@@ -14,7 +14,7 @@ export const formatTime = (secs) => {
 };
 
 export const trackLabel = (t) =>
-  t ? (t.kind === 'episode' ? `Số ${t.episodeNumber}: ${t.title}` : t.title) : '';
+  t ? (t.kind === 'episode' ? `Tập ${t.episodeNumber}: ${t.title}` : t.title) : '';
 
 export function PlayerProvider({ children }) {
   const audioRef = useRef(null);
