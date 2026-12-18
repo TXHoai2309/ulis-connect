@@ -277,7 +277,7 @@ export const podcastEpisodes = [
     dateConfirmed: false,
     theme: 'Áp lực học tập & so sánh bản thân',
     coverImg: './assets/ep2.webp',
-    audio: './audio/so-02.mp3', // 16/12/2026: khách báo audio Số 02 và Số 04 bị gắn đổi chỗ, đã đổi lại
+    audio: './audio/so-02.mp3', // 18/12/2026: bản đầy đủ "Tập 2" (27:21) khách gửi, thay bản 8:53 cũ
     shortDesc: 'Áp lực học tập, sự so sánh bản thân và nỗi sợ bị bỏ lại phía sau.',
     description:
       'Podcast mang chủ đề áp lực học tập, sự so sánh bản thân và tâm lý sợ bị bỏ lại phía sau; kết hợp những câu chuyện thực tế từ sinh viên và góc nhìn chuyên môn.',
@@ -294,7 +294,7 @@ export const podcastEpisodes = [
     dateConfirmed: false,
     theme: 'Tình bạn, tình cảm & kết nối',
     coverImg: './assets/ep3.webp',
-    audio: '', // 16/12/2026: chưa có audio Số 03 (bản 20 giây cũ đã gỡ)
+    audio: './audio/so-03.mp3', // 18/12/2026: "Tập 3" (33:16) khách gửi
     shortDesc: 'Tình bạn, tình cảm và những khoảng cách trong các mối quan hệ.',
     description:
       'Podcast mang chủ đề tình bạn, tình cảm và những khoảng cách trong các mối quan hệ ở môi trường đại học; chia sẻ cách thấu hiểu, giao tiếp và xây dựng những kết nối lành mạnh.',
@@ -312,7 +312,7 @@ export const podcastEpisodes = [
     theme: 'Định hướng nghề nghiệp & đi làm thêm',
     coverImg: './assets/ep4.webp',
     imgPos: 'object-top',
-    audio: './audio/so-04.mp3', // 16/12/2026: chuyển từ file cũ của Số 02 sang (khách báo nhầm audio)
+    audio: './audio/so-04.mp3', // 18/12/2026: bản đầy đủ "Tập 4" (24:21) khách gửi, thay bản 11:27 cũ
     shortDesc: 'Đi làm sớm: cơ hội, thách thức và cách cân bằng với việc học.',
     description:
       'Podcast mang chủ đề cơ hội và thách thức khi sinh viên đi làm sớm, cách cân bằng giữa học tập và công việc cũng như định hướng phát triển nghề nghiệp trong tương lai.',
