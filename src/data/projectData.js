@@ -311,7 +311,7 @@ export const podcastEpisodes = [
     dateConfirmed: false,
     theme: 'Tình bạn, tình cảm & kết nối',
     coverImg: './assets/ep3.webp',
-    audio: './audio/so-03.mp3', // 18/12/2026: "Tập 3" (33:16) khách gửi
+    audio: './audio/so-03.mp3', // 18/12/2026: "Tập 3 (Bản chỉnh sửa)" (33:06) khách gửi, thay bản 33:16
     shortDesc: 'Tình bạn, tình cảm và những khoảng cách trong các mối quan hệ.',
     description:
       'Có những tình bạn từng gắn bó qua những buổi học chung, những cuộc hẹn sau giờ học hay những câu chuyện chẳng đầu chẳng cuối. Nhưng khi mỗi người dần có lịch trình và mối quan tâm riêng, những cuộc trò chuyện cũng thưa dần, khoảng cách đôi khi xuất hiện ngay cả khi chúng ta vẫn ở rất gần nhau. Vậy điều gì khiến những người từng thân thiết dần trở nên xa cách? Làm thế nào để thấu hiểu, chia sẻ và giữ gìn sự gắn kết khi mỗi người có một nhịp sống riêng? Hãy cùng U-Podcast tìm câu trả lời và khám phá cách xây dựng những kết nối chân thành, bền lâu hơn.',
